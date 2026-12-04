@@ -274,20 +274,9 @@ public partial class MainWindow
     {
         if (IoBusy) { Tell("идёт операция: пути не меняются", refused: true); return; }
         var held = source ? _source : _target;
-        IStorageFolder? from = null;
-        try
-        {
-            var start = await FolderExists(held) ? held : Path.GetDirectoryName(held);
-            if (!string.IsNullOrEmpty(start) && await FolderExists(start)) from = await StorageProvider.TryGetFolderFromPathAsync(start);
-        }
-        catch { }
-        var picked = await StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions
-        {
-            Title = Lang.T(source ? "Папка-источник" : "Папка назначения"), AllowMultiple = false, SuggestedStartLocation = from,
-        });
+        var path = await PathDialogs.OpenFolder(StorageProvider, Lang.T(source ? "Папка-источник" : "Папка назначения"), held);
         // A run that started while the picker stood open keeps the folders it began with.
-        if (IoBusy) return;
-        if (picked.Count == 0 || picked[0].TryGetLocalPath() is not { } path) return;
+        if (IoBusy || path is null) return;
         Choose(source, path);
     }
 

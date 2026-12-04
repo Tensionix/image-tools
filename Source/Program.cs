@@ -15,6 +15,12 @@ class Program
     [STAThread]
     public static int Main(string[] args)
     {
+        if (args.Length > 0 && Is(args[0], "--pick-path"))
+        {
+            if (args.Length != 4 || !Core.FolderPickerRequest.Supports(args[1]) || string.IsNullOrWhiteSpace(args[3])) return 2;
+            Picker = new Core.FolderPickerRequest(args[1], args[2], args[3]);
+            return RunDesktop(Array.Empty<string>());
+        }
         bool selfTest = false;
         for (int i = 0; i < args.Length; i++)
         {
@@ -46,7 +52,13 @@ class Program
 
         // A window that fell left its files of a run behind: they go before this one makes its own.
         Core.Paths.DropDeadSessions();
+        return RunDesktop(args);
+    }
 
+    internal static Core.FolderPickerRequest? Picker { get; private set; }
+
+    static int RunDesktop(string[] args)
+    {
         // Before anything is said: a start that fails speaks the language of the window too.
         try { Core.Lang.Set(Core.Settings.Load().LanguageInUse); } catch { }
 
@@ -61,7 +73,8 @@ class Program
         catch (Exception error)
         {
             // The window never came up: the reason goes into logs\gui-startup-TIME.log and is shown.
-            Core.Guard.StartFailed(error);
+            if (Picker is null) Core.Guard.StartFailed(error);
+            else Console.Error.WriteLine(error.Message);
             return 1;
         }
     }

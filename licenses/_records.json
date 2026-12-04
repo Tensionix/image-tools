@@ -185,7 +185,7 @@
     "name": "build",
     "version": "1.6.1",
     "license": "MIT",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -196,9 +196,9 @@
   },
   {
     "name": "click",
-    "version": "8.5.0",
+    "version": "8.5.1",
     "license": "BSD-3-Clause",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -211,7 +211,7 @@
     "name": "colorama",
     "version": "0.4.6",
     "license": "License :: OSI Approved :: BSD License",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -264,7 +264,7 @@
     "name": "img2pdf",
     "version": "0.6.3",
     "license": "License :: OSI Approved :: GNU Lesser General Public License v3 (LGPLv3)",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -277,7 +277,7 @@
     "name": "iniconfig",
     "version": "2.3.1",
     "license": "MIT",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -366,9 +366,9 @@
   },
   {
     "name": "lxml",
-    "version": "6.1.3",
+    "version": "6.2.1",
     "license": "BSD-3-Clause",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -510,7 +510,7 @@
   },
   {
     "name": "Microsoft.NETCore.App.Runtime.win-x64",
-    "version": "10.0.14",
+    "version": "10.0.15",
     "license": "MIT",
     "source": "dotnet-package",
     "license_files": [
@@ -732,9 +732,9 @@
   },
   {
     "name": "numpy",
-    "version": "2.5.4",
+    "version": "2.5.5",
     "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -761,9 +761,9 @@
   },
   {
     "name": "packaging",
-    "version": "26.3",
+    "version": "26.4",
     "license": "Apache-2.0 OR BSD-2-Clause",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -776,9 +776,9 @@
   },
   {
     "name": "pikepdf",
-    "version": "10.17.0",
+    "version": "10.18.3",
     "license": "MPL-2.0",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -803,7 +803,7 @@
     "name": "pillow",
     "version": "13.0.0",
     "license": "MIT-CMU",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -814,34 +814,33 @@
   },
   {
     "name": "pillow_heif",
-    "version": "1.8.1",
+    "version": "1.9.0",
     "license": "BSD-3-Clause",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
-    "license_fingerprint": "adbb6161e33dbca0c2c59f0a8b8b9f501d51e8eb0436ef7c8303e4e7141a246b",
+    "license_fingerprint": "0d79ab21760a5d124038e8d4ef94e9e7a39ea9567723860809a022ece9684e47",
     "legal_document_hashes": [
-      "7c5eab5b0bc4ed21688891149081b38432b2bbe8e8b49c12708a8ddcf7d700d8",
-      "9e2635f155b00af5a46cb2f2c9b052072ec546d59837ee74efc9cba2cbb83f3d"
+      "9e2635f155b00af5a46cb2f2c9b052072ec546d59837ee74efc9cba2cbb83f3d",
+      "9f02c84b28a25746433eb8cc92ddcec3fbe31429d457cfb468bd436775b1d9f2"
     ]
   },
   {
     "name": "pip",
-    "version": "26.2.2",
+    "version": "26.3",
     "license": "MIT",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
-    "license_fingerprint": "8046bf7158e104c73acea8360fb24abf0244a321c6ad8c398e359a7f34ed3b58",
+    "license_fingerprint": "a93cc95b836cf2abc391f42ccb3f4d074eb67a669b7dee812368407db19c21cb",
     "legal_document_hashes": [
       "130e3a64d5fdd5d096a752694634a7d9df284469de86e5732100268041e3d686",
       "1a9a4f0e3d479a27240ddd59a9137a66ab4a0f9dfdc8ca6188cc0bfd85187f04",
       "1b22b049b5267d6dfc23a67bf4a84d8ec04b9fdfb1a51d360e42b4342c8b4154",
       "29e0fd62e929850e86eb28c3fdccf0cefdf4fa94879011cffb3d0d4bed6d4db6",
       "33be7b7e8fa4fd19b1760e1a8ed8a668bdab852c91b692dd41424bcb725a9fca",
-      "4eb1fb1705e2def898e81bcba19c3aac80620d27ba3569d6a6df7b4629d1b5c2",
       "634300a669d49aeae65b12c6c48c924c51a4cdf3d1ff086dc3456dc8bcaa2104",
       "808e10c8a6ab8deb149ff9b3fb19f447a808094606d712a9ca57fead3552599d",
       "81932e77fef4cec306da54caf7d4d221dfd0f6fb6da214c712e36cb95ac47906",
@@ -856,14 +855,15 @@
       "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
       "deed7c17a4318158190a3ea239cc879a5a50271cebb98ae7025f48fbe58dca15",
       "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7",
-      "f388fd38cad13112c1dc0f669bbe80e7f84541edbafb72f3030d2ca7642c3c9d"
+      "f388fd38cad13112c1dc0f669bbe80e7f84541edbafb72f3030d2ca7642c3c9d",
+      "f8998e1ed3151771c2fbc899ccf0e18b0817d425dff4983eb0fede4e48db47e4"
     ]
   },
   {
     "name": "pip-tools",
-    "version": "7.6.2",
+    "version": "7.7.0",
     "license": "BSD-3-Clause",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -876,7 +876,7 @@
     "name": "pluggy",
     "version": "1.7.0",
     "license": "MIT",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -889,7 +889,7 @@
     "name": "Pygments",
     "version": "2.21.0",
     "license": "BSD-2-Clause",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -903,7 +903,7 @@
     "name": "pymupdf",
     "version": "1.28.2",
     "license": "Dual Licensed - GNU AFFERO GPL 3.0 or Artifex Commercial License",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -916,7 +916,7 @@
     "name": "pyproject_hooks",
     "version": "1.3.3",
     "license": "MIT",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -929,7 +929,7 @@
     "name": "pytest",
     "version": "9.2.0",
     "license": "MIT",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -953,9 +953,9 @@
   },
   {
     "name": "PyYAML",
-    "version": "6.0.3",
+    "version": "6.0.4",
     "license": "MIT",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -966,9 +966,9 @@
   },
   {
     "name": "rawpy",
-    "version": "0.27.1",
+    "version": "0.28.0",
     "license": "MIT",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -1009,7 +1009,7 @@
     "name": "setuptools",
     "version": "84.2.1",
     "license": "MIT",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -1510,7 +1510,7 @@
     "name": "tqdm",
     "version": "4.70.1",
     "license": "MPL-2.0 AND MIT",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -1523,7 +1523,7 @@
     "name": "wheel",
     "version": "0.48.0",
     "license": "MIT",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],

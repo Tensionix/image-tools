@@ -36,7 +36,7 @@ Until `SOURCE` and `TARGET` are chosen, an operation reads `input\` and writes i
 
 **Header.** On the left - the name and the version, and the badges of what the engine can do on this machine (`HEIC`, `AVIF`, `RAW`, `WORD`, `POWERPOINT`). On the right - `THREADS` (how many pictures are processed at once), the service buttons `FORMATS`, `PROJECT INFO`, `DOCTOR`, the language `RU`/`EN`, the theme (Audion Code Dark, Audion Vault Dark, Audion Dark, Audion Light), `SETTINGS` (colours, fonts and sizes of the window) and `ABOUT`. The language and the theme change without a restart.
 
-**Sections.** The row of large buttons under the header: `CONVERT`, `PDF`, `TRANSFORM`, `CUT`, `SIZE`, `DPI`, `COLOUR`, `PHOTO SHEET`, `SHEETS AND MARKS`. Under the name of a section - a line of what it holds.
+**Sections.** The row under the header holds `CONVERT`, `PDF`, `TRANSFORM`, `CROP`, `SIZE`, `DPI`, `COLOUR`, `PHOTO SHEET` and `SHEETS AND MARKS`. Under the name of a section - a line of what it holds.
 
 **A page.** The operations of a section are the large buttons at the top of its page. An operation with settings opens a form; its run button stands at the right of the head of the form, next to the return of the fields to their defaults. The operations over documents wear a frame of their own and the marks of the formats they take: Word - DOCX, PowerPoint - PPTX, Acrobat - PDF. The `Quick` block at the bottom of the page holds the operations of the section without settings: one press - one run.
 
@@ -77,7 +77,7 @@ Quick operations:
 
 ### PDF
 
-- `Images to PDF` - a PDF of images: `All images into one PDF` or `Separate PDFs by folder`, `PNG lossless` or JPG 75/90 %. `Do not change DPI` keeps the size of the pages by the DPI of the sources; an own DPI changes the physical size of the pages, not the pixels.
+- `Images to PDF` offers `All images into one PDF`, `One PDF per image`, and `Separate PDFs by folder`. Choose `PNG lossless` or JPG 75/90 %. `Do not change DPI` sizes pages using the source DPI. `PDF DPI` sets the physical page size using the chosen resolution.
 - `PDF export` - pages through their embedded rasters or rendered at a DPI (up to 1200).
 - `Extract embedded` - the embedded raster objects in their own format or in chosen formats, into one folder or into folders named after the PDF; a TIFF can be written beside a PNG.
 - `Turn pages` - turns the named pages (`1-3, 7`). The page is not redrawn: text stays text, pictures keep every pixel.
@@ -95,18 +95,18 @@ Every copy of a PDF is checked (pages, text, the place of the pictures) before i
 ### TRANSFORM
 
 - `Turn by angle` - any angle with fractions of a degree; the canvas grows, stays, or the corners of the fill are cut.
-- `Trim border` - removes a solid border by the colour of the corners.
-- `Smart crop white` - crops a white background to the meaningful pixels.
 - `Margins` - margins around a picture in millimetres of a chosen colour; millimetres are counted by the density of the picture, or by the DPI of the form when it has none.
-
-`Safety margin, mm = 0` cuts exactly along the found contour; a larger value keeps the source background around the result by the DPI of the picture (300 without one). A PDF can be built right after a crop: `Embedded PNG` lossless or `Embedded JPG 75%` for a compact PDF.
+- `Split...` - strips or a grid of rectangles, up to 100 parts: `name_01.png`, `name_02.png` and so on.
+- `Split into frames` - a picture of several frames (a multi-page TIFF, an animated GIF, WebP or APNG, MPO) into lossless PNG frames, in a folder of its name; an animation leaves `frames.json` with its pauses.
 
 Quick operations: `90° clockwise`, `90° counter-clockwise`, `Turn 180°`, `Mirror left-right`, `Mirror top-bottom`. A JPEG is turned without loss (jpegtran) when its sides are whole numbers of its JPEG blocks; otherwise it is written again at quality 95, and the journal names it.
 
-### CUT
+### CROP
 
-- `Split...` - strips or a grid of rectangles, up to 100 parts: `name_01.png`, `name_02.png` and so on.
-- `Split into frames` - a picture of several frames (a multi-page TIFF, an animated GIF, WebP or APNG, MPO) into lossless PNG frames, in a folder of its name; an animation leaves `frames.json` with its pauses.
+- `Trim border` samples the background from the top-left pixel and keeps the bounding box of all pixels that differ from it by more than the tolerance in any RGB channel.
+- `Smart crop white` finds the same bounding box using pure white (`RGB 255, 255, 255`) as the background colour.
+
+`Safety margin, mm = 0` crops to the detected rectangle. A larger value keeps some of the original background based on the image DPI, with a fallback of 300 DPI. A PDF can be built after cropping with `Embedded PNG` for lossless output or `Embedded JPG 75%` for a smaller file.
 
 ### SIZE
 
@@ -134,6 +134,8 @@ In `Fit`, `Target MB` is a limit for every file; a normal result is about `0.8-1
 - `DPI only for roll` - a DPI written without touching pixels.
 - `Check DPI` - for DOCX, PPTX and PDF: a line for every placed picture - pixels, the size of the placement, the resolution and the number the picture states of itself - and the total "how many below the threshold". The documents are not changed; the table is in the `RESULT` card and in the report.
 - `Raise to DPI` - a copy of the document with its pictures at the threshold or above. Only the pictures change: the text, the pages, the place and size of the placements stay. Word and PowerPoint are told not to compress the pictures back.
+
+In Fit to roll and DPI, select one or more of JPG, PNG and TIFF. When several formats are selected, each gets its own subfolder. A single format goes directly into the Target.
 
 ### COLOUR
 
@@ -216,7 +218,7 @@ The engine can be called directly as well:
 runtime\python.exe system_core\main.py plotter-size --input input --output output\plotter_roll_fit --to png --side short --target-mm 900
 runtime\python.exe system_core\main.py plotter-dpi-only --input input --output output\plotter_dpi_only --to png --dpi 300
 runtime\python.exe system_core\main.py smart-crop-white --input input --output output\smart_crop_white --to png --tolerance 10 --safety-margin-mm 0
-runtime\python.exe system_core\main.py images-to-pdf --input input --output output\images.pdf --bundle folders --mode lossless
+runtime\python.exe system_core\main.py images-to-pdf --input input --output output\images --bundle files --mode lossless
 ```
 
 ## Before Release

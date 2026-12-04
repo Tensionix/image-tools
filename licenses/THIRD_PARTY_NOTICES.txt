@@ -110,21 +110,21 @@ BUNDLED COMPONENTS
 15. build
    Version: 1.6.1
    License: MIT
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
    Legal documents: L-aaf9a29ca590
 
 16. click
-   Version: 8.5.0
+   Version: 8.5.1
    License: BSD-3-Clause
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
    Legal documents: L-9a8ad106a394
 
 17. colorama
    Version: 0.4.6
    License: License :: OSI Approved :: BSD License
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
    Legal documents: L-cac35c02686e
 
@@ -152,14 +152,14 @@ BUNDLED COMPONENTS
 21. img2pdf
    Version: 0.6.3
    License: License :: OSI Approved :: GNU Lesser General Public License v3 (LGPLv3)
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
    Legal documents: L-6557adc4bc1d, L-605e9047a563 (supplied)
 
 22. iniconfig
    Version: 2.3.1
    License: MIT
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
    Legal documents: L-3409fa91f7ac
 
@@ -206,9 +206,9 @@ BUNDLED COMPONENTS
    Legal documents: L-b495047bd93a
 
 29. lxml
-   Version: 6.1.3
+   Version: 6.2.1
    License: BSD-3-Clause
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
    Legal documents: L-8fc2b5681335, L-388fa99f3bde
 
@@ -283,7 +283,7 @@ BUNDLED COMPONENTS
    Legal documents: L-6b39d18b4151
 
 40. Microsoft.NETCore.App.Runtime.win-x64
-   Version: 10.0.14
+   Version: 10.0.15
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
@@ -402,86 +402,86 @@ BUNDLED COMPONENTS
    Legal documents: L-d7f83bbea326
 
 57. numpy
-   Version: 2.5.4
+   Version: 2.5.5
    License: BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
-   Legal documents: L-4a765ceefcdd, L-1900269b4c2f, L-a7a1034ce101, L-f419e9908876, L-a85ca13fdf90, L-b8b1fae5894c, L-d7e9361b9533, L-9d4098846018, L-c17011467b4f, L-6f5828a57223, L-ef21afaad4bb, L-a14cc25e10d4, L-82606ac1b37d, L-5f6ed77cd032, L-f7b14309e5f5, L-211e7d737d61, L-3f2c1ffa7638
+   Legal documents: L-4a765ceefcdd, L-1900269b4c2f, L-f419e9908876, L-a7a1034ce101, L-a85ca13fdf90, L-a14cc25e10d4, L-5f6ed77cd032, L-ef21afaad4bb, L-d7e9361b9533, L-6f5828a57223, L-9d4098846018, L-82606ac1b37d, L-3f2c1ffa7638, L-b8b1fae5894c, L-f7b14309e5f5, L-211e7d737d61, L-c17011467b4f
 
 58. packaging
-   Version: 26.3
+   Version: 26.4
    License: Apache-2.0 OR BSD-2-Clause
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
-   Legal documents: L-cad1ef5bd340, L-b70e7e9b742f, L-bb28c48e3e07
+   Legal documents: L-cad1ef5bd340, L-bb28c48e3e07, L-b70e7e9b742f
 
 59. pikepdf
-   Version: 10.17.0
+   Version: 10.18.3
    License: MPL-2.0
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
-   Legal documents: L-1f256ecad192, L-50e6751797c5, L-845efc77857d, L-0be42a401909, L-605e9047a563, L-657443fd2340, L-51fff42ed29e, L-ba6bceebcba0, L-d796a2cbecdc, L-86057e027dad, L-28e85c5aa4af, L-75815e3bf648, L-116b4e8ee088
+   Legal documents: L-1f256ecad192, L-86057e027dad, L-28e85c5aa4af, L-605e9047a563, L-75815e3bf648, L-ba6bceebcba0, L-116b4e8ee088, L-657443fd2340, L-51fff42ed29e, L-50e6751797c5, L-0be42a401909, L-d796a2cbecdc, L-845efc77857d
 
 60. pillow
    Version: 13.0.0
    License: MIT-CMU
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
    Legal documents: L-3160b208998d
 
 61. pillow_heif
-   Version: 1.8.1
+   Version: 1.9.0
    License: BSD-3-Clause
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
-   Legal documents: L-9e2635f155b0, L-7c5eab5b0bc4
+   Legal documents: L-9e2635f155b0, L-9f02c84b28a2
 
 62. pip
-   Version: 26.2.2
+   Version: 26.3
    License: MIT
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
-   Legal documents: L-deed7c17a431, L-b80816b0d530, L-a8ad31b1c3f4, L-e93716da6b9c, L-1a9a4f0e3d47, L-a9d66f1d526d, L-81932e77fef4, L-cad1ef5bd340, L-f388fd38cad1, L-33be7b7e8fa4, L-808e10c8a6ab, L-130e3a64d5fd, L-29e0fd62e929, L-b70e7e9b742f, L-86da0f01aeae, L-1b22b049b526, L-86eeee87be2a, L-bb28c48e3e07, L-634300a669d4, L-9e9824923444, L-4eb1fb1705e2
+   Legal documents: L-86eeee87be2a, L-e93716da6b9c, L-808e10c8a6ab, L-a8ad31b1c3f4, L-1a9a4f0e3d47, L-9e9824923444, L-cad1ef5bd340, L-bb28c48e3e07, L-b70e7e9b742f, L-86da0f01aeae, L-29e0fd62e929, L-a9d66f1d526d, L-1b22b049b526, L-81932e77fef4, L-f388fd38cad1, L-deed7c17a431, L-b80816b0d530, L-33be7b7e8fa4, L-130e3a64d5fd, L-f8998e1ed315, L-634300a669d4
 
 63. pip-tools
-   Version: 7.6.2
+   Version: 7.7.0
    License: BSD-3-Clause
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
    Legal documents: L-075f22737ed9
 
 64. pluggy
    Version: 1.7.0
    License: MIT
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
    Legal documents: L-d6b65e6c213a
 
 65. Pygments
    Version: 2.21.0
    License: BSD-2-Clause
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
-   Legal documents: L-a9d66f1d526d, L-ea74b9158f45
+   Legal documents: L-ea74b9158f45, L-a9d66f1d526d
 
 66. pymupdf
    Version: 1.28.2
    License: Dual Licensed - GNU AFFERO GPL 3.0 or Artifex Commercial License
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
    Legal documents: L-35a118c0313e, L-605e9047a563 (supplied)
 
 67. pyproject_hooks
    Version: 1.3.3
    License: MIT
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
    Legal documents: L-1b22b049b526
 
 68. pytest
    Version: 9.2.0
    License: MIT
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
    Legal documents: L-ca836a5f9ecc
 
@@ -493,16 +493,16 @@ BUNDLED COMPONENTS
    Legal documents: L-f6fa51e9cc3f
 
 70. PyYAML
-   Version: 6.0.3
+   Version: 6.0.4
    License: MIT
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
    Legal documents: L-8d3928f9dc44
 
 71. rawpy
-   Version: 0.27.1
+   Version: 0.28.0
    License: MIT
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
    Legal documents: L-2cc0e98a169e, L-af2955ab33fd
 
@@ -523,9 +523,9 @@ BUNDLED COMPONENTS
 74. setuptools
    Version: 84.2.1
    License: MIT
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
-   Legal documents: L-86da0f01aeae, L-6557adc4bc1d, L-b80816b0d530, L-5a57cb4db85e, L-cad1ef5bd340, L-30c236186791, L-b70e7e9b742f, L-29e0fd62e929, L-9755a1851966, L-09f1c8c9e941, L-bb28c48e3e07, L-458502e12d97, L-2dddf0881829, L-09c9bcea95ca
+   Legal documents: L-458502e12d97, L-9755a1851966, L-5a57cb4db85e, L-09f1c8c9e941, L-cad1ef5bd340, L-bb28c48e3e07, L-b70e7e9b742f, L-29e0fd62e929, L-b80816b0d530, L-30c236186791, L-2dddf0881829, L-09c9bcea95ca, L-86da0f01aeae, L-6557adc4bc1d
 
 75. SkiaSharp
    Version: 3.119.4
@@ -782,14 +782,14 @@ BUNDLED COMPONENTS
 111. tqdm
    Version: 4.70.1
    License: MPL-2.0 AND MIT
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
    Legal documents: L-fcff87c3a47c
 
 112. wheel
    Version: 0.48.0
    License: MIT
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
    Legal documents: L-30c236186791
 
@@ -799,10 +799,10 @@ None registered.
 CONSOLIDATED LEGAL DOCUMENTS
 ================================================================================
 
-[L-075f22737ed9] LICENSE_1.txt
+[L-075f22737ed9] LICENSE
 SHA256: 075f22737ed9245d386a23968c7ec906f66dfb7af35c3ff920aabd165a8ae920
 Components: pip-tools
-Captured from: pip-tools-7.6.2/LICENSE_1.txt
+Captured from: pip-tools-7.7.0/LICENSE
 --------------------------------------------------------------------------------
 BSD 3-Clause License
 
@@ -835,10 +835,10 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ================================================================================
 
-[L-09c9bcea95ca] NOTICE_3.txt
+[L-09c9bcea95ca] NOTICE_1.txt
 SHA256: 09c9bcea95ca086f8bc5bed174e40bc835b297d40fb5f86bbbb570fe0a5581a7
 Components: setuptools
-Captured from: setuptools-84.2.1/NOTICE_3.txt
+Captured from: setuptools-84.2.1/NOTICE_1.txt
 --------------------------------------------------------------------------------
 The code contained in this directory was automatically generated using the
 following command:
@@ -1281,10 +1281,10 @@ Exhibit B - "Incompatible With Secondary Licenses" Notice
 
 ================================================================================
 
-[L-09f1c8c9e941] LICENSE_16.txt
+[L-09f1c8c9e941] LICENSE_3.txt
 SHA256: 09f1c8c9e941af3e584d59641ea9b87d83c0cb0fd007eb5ef391a7e2643c1a46
 Components: setuptools
-Captured from: setuptools-84.2.1/LICENSE_16.txt
+Captured from: setuptools-84.2.1/LICENSE_3.txt
 --------------------------------------------------------------------------------
 Copyright (c) 2012 Erik Rose
 
@@ -1308,10 +1308,10 @@ SOFTWARE.
 
 ================================================================================
 
-[L-0be42a401909] README_1md
+[L-0be42a401909] README.md
 SHA256: 0be42a401909f54caf44ec78f90fd3b4af0da4aacf1a540d9652d924120fe60b
 Components: pikepdf
-Captured from: pikepdf-10.17.0/README_1md
+Captured from: pikepdf-10.18.3/README.md
 --------------------------------------------------------------------------------
 <!-- SPDX-FileCopyrightText: 2026 James R. Barlow -->
 <!-- SPDX-License-Identifier: MPL-2.0 -->
@@ -1455,10 +1455,10 @@ THE SOFTWARE.
 
 ================================================================================
 
-[L-116b4e8ee088] microsoft-visual-cpp-runtime_1txt
+[L-116b4e8ee088] microsoft-visual-cpp-runtime.txt
 SHA256: 116b4e8ee0885dbc69828206586d7ecf05abe1bd66aaad26b4db7b22840d5012
 Components: pikepdf
-Captured from: pikepdf-10.17.0/microsoft-visual-cpp-runtime_1txt
+Captured from: pikepdf-10.18.3/microsoft-visual-cpp-runtime.txt
 --------------------------------------------------------------------------------
 Microsoft Visual C++ Runtime Files
 ==================================
@@ -1497,10 +1497,10 @@ terms, which are the only binding statement of them.
 
 ================================================================================
 
-[L-130e3a64d5fd] LICENSE_5txt
+[L-130e3a64d5fd] LICENSE_2txt
 SHA256: 130e3a64d5fdd5d096a752694634a7d9df284469de86e5732100268041e3d686
 Components: pip
-Captured from: pip-26.2.2/LICENSE_5txt
+Captured from: pip-26.3/LICENSE_2txt
 --------------------------------------------------------------------------------
 MIT License
 
@@ -1559,10 +1559,10 @@ THE SOFTWARE.
 
 ================================================================================
 
-[L-1900269b4c2f] LICENSE_9md
+[L-1900269b4c2f] LICENSE.md
 SHA256: 1900269b4c2f0ff0c7ad01ecf13f5ded5610968a0cf1fb6bc3a83bccc2b4c38d
 Components: numpy
-Captured from: numpy-2.5.4/LICENSE_9md
+Captured from: numpy-2.5.5/LICENSE.md
 --------------------------------------------------------------------------------
 **This software is dual-licensed under the The University of Illinois/NCSA
 Open Source License (NCSA) and The 3-Clause BSD License**
@@ -1638,10 +1638,10 @@ the component code.
 
 ================================================================================
 
-[L-1a9a4f0e3d47] LICENSE_1md
+[L-1a9a4f0e3d47] LICENSE.md
 SHA256: 1a9a4f0e3d479a27240ddd59a9137a66ab4a0f9dfdc8ca6188cc0bfd85187f04
 Components: pip
-Captured from: pip-26.2.2/LICENSE_1md
+Captured from: pip-26.3/LICENSE.md
 --------------------------------------------------------------------------------
 BSD 3-Clause License
 
@@ -1677,10 +1677,10 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ================================================================================
 
-[L-1b22b049b526] LICENSE_23.txt
+[L-1b22b049b526] LICENSE_6.txt
 SHA256: 1b22b049b5267d6dfc23a67bf4a84d8ec04b9fdfb1a51d360e42b4342c8b4154
 Components: pip, pyproject_hooks
-Captured from: pip-26.2.2/LICENSE_23.txt
+Captured from: pip-26.3/LICENSE_6.txt
 --------------------------------------------------------------------------------
 The MIT License (MIT)
 
@@ -1739,10 +1739,10 @@ THE SOFTWARE.
 
 ================================================================================
 
-[L-1f256ecad192] LICENSE_1txt
+[L-1f256ecad192] LICENSE.txt
 SHA256: 1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5
 Components: pikepdf
-Captured from: pikepdf-10.17.0/LICENSE_1txt
+Captured from: pikepdf-10.18.3/LICENSE.txt
 --------------------------------------------------------------------------------
 Mozilla Public License Version 2.0
 ==================================
@@ -2120,10 +2120,10 @@ Exhibit B - "Incompatible With Secondary Licenses" Notice
 
 ================================================================================
 
-[L-211e7d737d61] LICENSE_17md
+[L-211e7d737d61] LICENSE_8md
 SHA256: 211e7d737d6179a08f791ebb0a99897ce7cd2457410c542876d125576edfe910
 Components: numpy
-Captured from: numpy-2.5.4/LICENSE_17md
+Captured from: numpy-2.5.5/LICENSE_8md
 --------------------------------------------------------------------------------
 BSD 3-Clause License
 
@@ -2156,10 +2156,10 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ================================================================================
 
-[L-28e85c5aa4af] GCC-exception-3.1_1txt
+[L-28e85c5aa4af] GCC-exception-3.1.txt
 SHA256: 28e85c5aa4af9b4f1dfe6b4817aa3eefb3eaaee7fd735045016f29ccf50276a1
 Components: pikepdf
-Captured from: pikepdf-10.17.0/GCC-exception-3.1_1txt
+Captured from: pikepdf-10.18.3/GCC-exception-3.1.txt
 --------------------------------------------------------------------------------
 GCC RUNTIME LIBRARY EXCEPTION
 
@@ -2236,10 +2236,10 @@ requirements of the license of GCC.
 
 ================================================================================
 
-[L-29e0fd62e929] LICENSE_21.txt
+[L-29e0fd62e929] LICENSE_4.txt
 SHA256: 29e0fd62e929850e86eb28c3fdccf0cefdf4fa94879011cffb3d0d4bed6d4db6
 Components: pip, setuptools
-Captured from: pip-26.2.2/LICENSE_21.txt
+Captured from: pip-26.3/LICENSE_4.txt
 --------------------------------------------------------------------------------
 MIT License
 
@@ -2265,10 +2265,10 @@ SOFTWARE.
 
 ================================================================================
 
-[L-2cc0e98a169e] LICENSE_1.txt
+[L-2cc0e98a169e] LICENSE
 SHA256: 2cc0e98a169e1a9927dee3c82d59dfac898a2aad5a1fcdd295db40c2f2fed516
 Components: rawpy
-Captured from: rawpy-0.27.1/LICENSE_1.txt
+Captured from: rawpy-0.28.0/LICENSE
 --------------------------------------------------------------------------------
 The MIT License (MIT)
 
@@ -2294,10 +2294,10 @@ SOFTWARE.
 
 ================================================================================
 
-[L-2dddf0881829] NOTICE_2.txt
+[L-2dddf0881829] NOTICE
 SHA256: 2dddf08818297a3b89d43d95ff659d8da85741108c9136dfa3a4d856c0623bd8
 Components: setuptools
-Captured from: setuptools-84.2.1/NOTICE_2.txt
+Captured from: setuptools-84.2.1/NOTICE
 --------------------------------------------------------------------------------
 The following files include code from opensource projects
 (either as direct copies or modified versions):
@@ -2312,10 +2312,10 @@ The following files include code from opensource projects
 
 ================================================================================
 
-[L-30c236186791] LICENSE_1txt
+[L-30c236186791] LICENSE.txt
 SHA256: 30c23618679108f3e8ea1d2a658c7ca417bdfc891c98ef1a89fa4ff0c9828654
 Components: setuptools, wheel
-Captured from: setuptools-84.2.1/LICENSE_1txt
+Captured from: setuptools-84.2.1/LICENSE.txt
 --------------------------------------------------------------------------------
 MIT License
 
@@ -2341,10 +2341,10 @@ OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
 
-[L-3160b208998d] LICENSE_1.txt
+[L-3160b208998d] LICENSE
 SHA256: 3160b208998d0cc0b51da8dbac0c904b59f1521d89b4e0308be7e91253b42241
 Components: pillow
-Captured from: pillow-13.0.0/LICENSE_1.txt
+Captured from: pillow-13.0.0/LICENSE
 --------------------------------------------------------------------------------
 The Python Imaging Library (PIL) is
 
@@ -3978,10 +3978,10 @@ freely, subject to the following restrictions:
 
 ================================================================================
 
-[L-33be7b7e8fa4] LICENSE_20.txt
+[L-33be7b7e8fa4] LICENSE_11.txt
 SHA256: 33be7b7e8fa4fd19b1760e1a8ed8a668bdab852c91b692dd41424bcb725a9fca
 Components: pip
-Captured from: pip-26.2.2/LICENSE_20.txt
+Captured from: pip-26.3/LICENSE_11.txt
 --------------------------------------------------------------------------------
 The MIT License (MIT)
 
@@ -4007,10 +4007,10 @@ THE SOFTWARE.
 
 ================================================================================
 
-[L-3409fa91f7ac] LICENSE_1.txt
+[L-3409fa91f7ac] LICENSE
 SHA256: 3409fa91f7ace557894632676656e32264fe5ef7581535725dc9a23774551bd4
 Components: iniconfig
-Captured from: iniconfig-2.3.1/LICENSE_1.txt
+Captured from: iniconfig-2.3.1/LICENSE
 --------------------------------------------------------------------------------
 The MIT License (MIT)
 
@@ -4036,19 +4036,19 @@ SOFTWARE.
 
 ================================================================================
 
-[L-35a118c0313e] COPYING_1.txt
+[L-35a118c0313e] COPYING
 SHA256: 35a118c0313e258dd0079a4d6dfe3cc8ee961785683a721067a164718ef38851
 Components: pymupdf
-Captured from: pymupdf-1.28.2/COPYING_1.txt
+Captured from: pymupdf-1.28.2/COPYING
 --------------------------------------------------------------------------------
 Dual Licensed - GNU AFFERO GPL 3.0 or Artifex Commercial License
 
 ================================================================================
 
-[L-388fa99f3bde] LICENSES_1txt
+[L-388fa99f3bde] LICENSES.txt
 SHA256: 388fa99f3bde4447cd5a4cbb114037be026854db6cfe89e112691c1d8abdcf3c
 Components: lxml
-Captured from: lxml-6.1.3/LICENSES_1txt
+Captured from: lxml-6.2.1/LICENSES.txt
 --------------------------------------------------------------------------------
 lxml is copyright Infrae and distributed under the BSD license (see
 doc/licenses/BSD.txt), with the following exceptions:
@@ -4180,10 +4180,10 @@ ings in this Software without prior written authorization from him.
 
 ================================================================================
 
-[L-3f2c1ffa7638] COPYING_1.txt
+[L-3f2c1ffa7638] COPYING
 SHA256: 3f2c1ffa76383a55ae0aac01c9737cd70050dff63e1f026694fbe9d662573c98
 Components: numpy
-Captured from: numpy-2.5.4/COPYING_1.txt
+Captured from: numpy-2.5.5/COPYING
 --------------------------------------------------------------------------------
 BSD Zero Clause License
 
@@ -4463,10 +4463,10 @@ purpose.
 
 ================================================================================
 
-[L-458502e12d97] LICENSE_17.txt
+[L-458502e12d97] LICENSE
 SHA256: 458502e12d97bbf64438606a20044aa85eb05fb0a8a807bb35dbec253fd1fc04
 Components: setuptools
-Captured from: setuptools-84.2.1/LICENSE_17.txt
+Captured from: setuptools-84.2.1/LICENSE
 --------------------------------------------------------------------------------
 Apache License
 Version 2.0, January 2004
@@ -4544,10 +4544,10 @@ limitations under the License.
 
 ================================================================================
 
-[L-4a765ceefcdd] LICENSE_3.txt
+[L-4a765ceefcdd] LICENSE
 SHA256: 4a765ceefcddd40d6518f2f22f0fe2c6d532890be821d8bb1f2c21ebafed8817
 Components: numpy
-Captured from: numpy-2.5.4/LICENSE_3.txt
+Captured from: numpy-2.5.5/LICENSE
 --------------------------------------------------------------------------------
 * Copyright (c) 2006, University of Georgia and Pierre G.F. Gerard-Marchant
 * All rights reserved.
@@ -4576,906 +4576,10 @@ Captured from: numpy-2.5.4/LICENSE_3.txt
 
 ================================================================================
 
-[L-4eb1fb1705e2] AUTHORS_1txt
-SHA256: 4eb1fb1705e2def898e81bcba19c3aac80620d27ba3569d6a6df7b4629d1b5c2
-Components: pip
-Captured from: pip-26.2.2/AUTHORS_1txt
---------------------------------------------------------------------------------
-@Switch01
-A_Rog
-Aakanksha Agrawal
-Aarni Koskela
-abdul rawoof
-Abdul Rawoof Khan
-Abhinav Sagar
-ABHYUDAY PRATAP SINGH
-abs51295
-AceGentile
-Adam Chainz
-Adam Tse
-Adam Turner
-Adam Wentz
-admin
-Adolfo Ochagavía
-Adrien Morison
-Agus
-ahayrapetyan
-Ahilya
-AinsworthK
-Akash Srivastava
-Alan Yee
-Albert Tugushev
-Albert-Guan
-albertg
-Alberto Sottile
-Aleks Bunin
-Ales Erjavec
-Alessandro Molina
-Alethea Flowers
-Alex Gaynor
-Alex Grönholm
-Alex Hedges
-Alex Loosley
-Alex Morega
-Alex Stachowiak
-Alexander Regueiro
-Alexander Shtyrov
-Alexandre Conrad
-Alexey Popravka
-Aleš Erjavec
-Alli
-Aman
-Ami Fischman
-Ananya Maiti
-Anatoly Techtonik
-Anders Kaseorg
-Andre Aguiar
-Andrea Corna
-Andreas Lutro
-Andrei Geacar
-Andrew Gaul
-Andrew Shymanel
-Andrey Bienkowski
-Andrey Bulgakov
-Andrés Delfino
-Andy Freeland
-Andy Kluger
-Ani Hayrapetyan
-Aniruddha Basak
-Anish Tambe
-Anrs Hu
-Anthony Sottile
-Antoine Lambert
-Antoine Musso
-Anton Ovchinnikov
-Anton Patrushev
-Anton Zelenov
-Antonio Alvarado Hernandez
-Antony Lee
-Antti Kaihola
-Anubhav Patel
-Anudit Nagar
-Anuj Godase
-AQNOUCH Mohammed
-AraHaan
-Aren Siekmeier
-arena
-arenasys
-Arindam Choudhury
-Armin Ronacher
-Arnon Yaari
-Artem
-Arun Babu Neelicattu
-Ashley Manton
-Ashwin Ramaswami
-atse
-Atsushi Odagiri
-Avinash Karhana
-Avner Cohen
-Awit (Ah-Wit) Ghirmai
-Baptiste Mispelon
-Barney Gale
-barneygale
-Bartek Ogryczak
-Bastian Venthur
-Ben Bodenmiller
-Ben Darnell
-Ben Hoyt
-Ben Mares
-Ben Rosser
-Bence Nagy
-Benjamin Peterson
-Benjamin VanEvery
-Benoit Pierre
-Berker Peksag
-Bernard
-Bernard Tyers
-Bernardo B. Marques
-Bernhard M. Wiedemann
-Bertil Hatt
-Bhavam Vidyarthi
-Blazej Michalik
-Bogdan Opanchuk
-BorisZZZ
-Brad Erickson
-Bradley Ayers
-Bradley Reynolds
-Branch Vincent
-Brandon L. Reiss
-Brandt Bucher
-Brannon Dorsey
-Brett Randall
-Brett Rosen
-Brian Cristante
-Brian Rosner
-briantracy
-BrownTruck
-Bruno Oliveira
-Bruno Renié
-Bruno S
-Bstrdsmkr
-Buck Golemon
-burrows
-Bussonnier Matthias
-bwoodsend
-c22
-Caleb Brown
-Caleb Martinez
-Calvin Smith
-Carl Meyer
-Carlos Liam
-Carol Willing
-Carter Thayer
-Cass
-Chandrasekhar Atina
-Charlie Marsh
-charwick
-Chih-Hsuan Yen
-Chris Brinker
-Chris Hunt
-Chris Jerdonek
-Chris Kuehl
-Chris Markiewicz
-Chris McDonough
-Chris Pawley
-Chris Pryer
-Chris Wolfe
-Christian Clauss
-Christian Heimes
-Christian Oudard
-Christoph Reiter
-Christopher Hunt
-Christopher Snyder
-chrysle
-cjc7373
-Clark Boylan
-Claudio Jolowicz
-Clay McClure
-Cody
-Cody Soyland
-Colin Watson
-Collin Anderson
-Connor Osborn
-Cooper Lees
-Cooper Ry Lees
-Cory Benfield
-Cory Wright
-Craig Kerstiens
-Cristian Sorinel
-Cristina
-Cristina Muñoz
-ctg123
-Curtis Doty
-cytolentino
-Daan De Meyer
-Dale
-Damian
-Damian Quiroga
-Damian Shaw
-Dan Black
-Dan Savilonis
-Dan Sully
-Dane Hillard
-daniel
-Daniel Collins
-Daniel Hahler
-Daniel Hollas
-Daniel Holth
-Daniel Jost
-Daniel Katz
-Daniel Shaulov
-Daniele Esposti
-Daniele Nicolodi
-Daniele Procida
-Daniil Konovalenko
-Danny Hermes
-Danny McClanahan
-Darren Kavanagh
-Dav Clark
-Dave Abrahams
-Dave Jones
-David Aguilar
-David Black
-David Bordeynik
-David Caro
-David D Lowe
-David Evans
-David Hewitt
-David Linke
-David Poggi
-David Poznik
-David Pursehouse
-David Runge
-David Tucker
-David Wales
-Davidovich
-Dayna Blackwell
-ddelange
-Deepak Sharma
-Deepyaman Datta
-Denis Roussel (ACSONE)
-Denise Yu
-dependabot[bot]
-dereksz
-derwolfe
-Desetude
-developer
-Devesh Kumar
-Devesh Kumar Singh
-devsagul
-Dewank Pant
-Diego Caraballo
-Diego Ramirez
-DiegoCaraballo
-Dimitri Merejkowsky
-Dimitri Papadopoulos
-Dimitri Papadopoulos Orfanos
-Dirk Stolle
-dkjsone
-Dmitrii Sutiagin
-Dmitry Gladkov
-Dmitry Volodin
-Domen Kožar
-Dominic Davis-Foster
-Donald Stufft
-Dongweiming
-doron zarhi
-Dos Moonen
-Douglas Thor
-DrFeathers
-Dustin Ingram
-Dustin Rodrigues
-Dwayne Bailey
-Ed Morley
-Edgar Ramírez
-Edgar Ramírez Mondragón
-Ee Durbin
-Efflam Lemaillet
-efflamlemaillet
-Eitan Adler
-ekristina
-elainechan
-Eli Schwartz
-Elisha Hollander
-Ellen Marie Dash
-Emil Burzo
-Emil Styrke
-Emmanuel Arias
-Endoh Takanao
-enoch
-Erdinc Mutlu
-Eric Cousineau
-Eric Gillingham
-Eric Hanchrow
-Eric Hopper
-Erik M. Bray
-Erik Rose
-Erwin Janssen
-Eugene Vereshchagin
-everdimension
-Federico
-Felipe Peter
-Felix Yan
-fiber-space
-Filip Kokosiński
-Filipe Laíns
-Finn Womack
-finnagin
-Flavio Amurrio
-Florian Briand
-Florian Rathgeber
-Francesco
-Francesco Montesano
-Fredrik Orderud
-Fredrik Roubert
-Frost Ming
-Gabriel Curio
-Gabriel de Perthuis
-Garry Polley
-gavin
-gdanielson
-Gene Wood
-Geoffrey Sneddon
-George Margaritis
-George Song
-Georgi Valkov
-Georgy Pchelkin
-Gertjan van Zwieten
-ghost
-Giancarlo Cicellyn Comneno
-Giftlin Rajaiah
-gizmoguy1
-gkdoc
-Godefroid Chapelle
-Gopinath M
-GOTO Hayato
-gousaiyang
-gpiks
-Greg Roodt
-Greg Ward
-Guido Diepen
-Guilherme Espada
-Guillaume Seguin
-gutsytechster
-Guy Rozendorn
-Guy Tuval
-gzpan123
-Hanjun Kim
-Hari Charan
-Harsh Vardhan
-Harsha Sai
-harupy
-Harutaka Kawamura
-Hasan-8326
-hauntsaninja
-Henrich Hartzer
-Henry Schreiner
-Herbert Pfennig
-Holly Stotelmyer
-Honnix
-Hsiaoming Yang
-Hugo
-Hugo Lopes Tavares
-Hugo van Kemenade
-Hugues Bruant
-Hynek Schlawack
-iamsrp-deshaw
-Ian Bicking
-Ian Cordasco
-Ian Lee
-Ian Stapleton Cordasco
-Ian Wienand
-Igor Kuzmitshov
-Igor Sobreira
-Ikko Ashimine
-Ilan Schnell
-Illia Volochii
-Ilya Abdolmanafi
-Ilya Baryshev
-Inada Naoki
-Ionel Cristian Mărieș
-Ionel Maries Cristian
-Itamar Turner-Trauring
-iTrooz
-Ivan Pozdeev
-J. Nick Koston
-Jacob Kim
-Jacob Walls
-Jaime Sanz
-Jake Lishman
-jakirkham
-Jakub Kuczys
-Jakub Stasiak
-Jakub Vysoky
-Jakub Wilk
-James
-James Cleveland
-James Curtin
-James Firth
-James Gerity
-James Polley
-Jan Pokorný
-Jannis Leidel
-Jarek Potiuk
-jarondl
-Jason Curtis
-Jason R. Coombs
-JasonMo
-JasonMo1
-Jay Graves
-Jean Abou Samra
-Jean-Christophe Fillion-Robin
-Jeff Barber
-Jeff Dairiki
-Jeff Widman
-Jelmer Vernooĳ
-jenix21
-Jeremy Fleischman
-Jeremy Stanley
-Jeremy Zafran
-Jesse Rittner
-Jiashuo Li
-Jim Fisher
-Jim Garrison
-Jinzhe Zeng
-Jiun Bae
-Jivan Amara
-Joa
-Joe Bylund
-Joe Michelini
-Johannes Altmanninger
-John Paton
-John Sirois
-John T. Wodder II
-John-Scott Atlakson
-johnthagen
-Jon Banafato
-Jon Dufresne
-Jon Parise
-Jonas Nockert
-Jonathan Herbert
-Joonatan Partanen
-Joost Molenaar
-Jorge Niedbalski
-Joseph Bylund
-Joseph Long
-Josh Bronson
-Josh Cannon
-Josh Hansen
-Josh Schneier
-Joshua
-JoshuaPerdue
-Jost Migenda
-Juan Luis Cano Rodríguez
-Juanjo Bazán
-Judah Rand
-Julian Berman
-Julian Gethmann
-Julien Demoor
-Julien Stephan
-July Tikhonov
-Jussi Kukkonen
-Justin van Heek
-jwg4
-Jyrki Pulliainen
-Kai Chen
-Kai Mueller
-Kamal Bin Mustafa
-Karolina Surma
-kasium
-kaustav haldar
-Kaz Nishimura
-keanemind
-Keith Maxwell
-Kelsey Hightower
-Kenneth Belitzky
-Kenneth Reitz
-Kevin Burke
-Kevin Carter
-Kevin Frommelt
-Kevin R Patterson
-Kevin Turcios
-Kexuan Sun
-Kit Randel
-Klaas van Schelven
-KOLANICH
-konstin
-kpinc
-Krishan Bhasin
-Krishna Oza
-Kumar McMillan
-Kuntal Majumder
-Kurt McKee
-Kyle Persohn
-lakshmanaram
-Laszlo Kiss-Kollar
-Laurent Bristiel
-Laurent LAPORTE
-Laurie O
-Laurie Opperman
-layday
-Leon Sasson
-Lev Givon
-Lincoln de Sousa
-Lipis
-lorddavidiii
-Loren Carvalho
-Louis Liu
-Lucas Cimon
-Ludovic Gasc
-Luis Carlos
-Luis Medel
-Lukas Geiger
-Lukas Juhrich
-Luke Macken
-Luo Jiebin
-luojiebin
-luz.paz
-László Kiss Kollár
-M00nL1ght
-MajorTanya
-Malcolm Smith
-Marc Abramowitz
-Marc Tamlyn
-Marcus Smith
-Mariatta
-Mark Kohler
-Mark McLoughlin
-Mark Williams
-Markus Hametner
-Martey Dodoo
-Martin Fischer
-Martin Häcker
-Martin Pavlasek
-Masaki
-Masklinn
-Matej Stuchlik
-Mateusz Sokół
-Mathew Jennings
-Mathieu Bridon
-Mathieu Kniewallner
-Matt Bacchi
-Matt Good
-Matt Maker
-Matt Robenolt
-Matt Wozniski
-matthew
-Matthew Einhorn
-Matthew Feickert
-Matthew Gilliard
-Matthew Hughes
-Matthew Iversen
-Matthew Treinish
-Matthew Trumbell
-Matthew Willson
-Matthias Bussonnier
-mattip
-Maurits van Rees
-Max W Chase
-Maxim Kurnikov
-Maxime Rouyrre
-mayeut
-mbaluna
-Md Sujauddin Sekh
-mdebi
-Meet Vasita
-memoselyk
-meowmeowcat
-Michael
-Michael Aquilina
-Michael E. Karpeles
-Michael Klich
-Michael Mintz
-Michael Williamson
-michaelpacer
-Michał Górny
-Mickaël Schoentgen
-Miguel Araujo Perez
-Mihir Singh
-Mike
-Mike Hendricks
-Min RK
-MinRK
-Miro Hrončok
-Mohsen Fooladnezhad
-Monica Baluna
-montefra
-Monty Taylor
-morotti
-mrKazzila
-Muha Ajjan
-MUTHUSRIHEMADHARSHINI S A
-Nadav Wexler
-Nahuel Ambrosini
-Nate Coraor
-Nate Prewitt
-Nathan Houghton
-Nathaniel J. Smith
-Nehal J Wani
-Neil Botelho
-Nguyễn Gia Phong
-Nicholas Serra
-Nick Coghlan
-Nick Stenning
-Nick Timkovich
-Nicolas Bock
-Nicole Harris
-Nikhil Benesch
-Nikhil Ladha
-Nikita Chepanov
-Nikolay Korolev
-Nipunn Koorapati
-Nitesh Sharma
-Niyas Sait
-Noah
-Noah Gorny
-Nok Lam Chan
-Norbert Manthey
-Nothing-991
-Nowell Strite
-NtaleGrey
-nucccc
-nvdv
-OBITORASU
-Ofek Lev
-ofrinevo
-Oleg Burnaev
-Oliver Freund
-Oliver Jeeves
-Oliver Mannion
-Oliver Tonnhofer
-Olivier Girardot
-Olivier Grisel
-Ollie Rutherfurd
-Omar Abdalgwad
-OMOTO Kenji
-Omry Yadan
-onlinejudge95
-Oren Held
-Oscar Benjamin
-oxygen dioxide
-Oz N Tiram
-Pachwenko
-Paresh Joshi
-Patrick Dubroy
-Patrick Jenkins
-Patrick Lawson
-patricktokeeffe
-Patrik Kopkan
-Paul Ganssle
-Paul Kehrer
-Paul Moore
-Paul Nasrat
-Paul Oswald
-Paul van der Linden
-Paulus Schoutsen
-Pavel Safronov
-Pavithra Eswaramoorthy
-Pawel Jasinski
-Paweł Szramowski
-Pekka Klärck
-Peter Gessler
-Peter Lisák
-Peter Shen
-Peter Waller
-Petr Viktorin
-petr-tik
-Phaneendra Chiruvella
-Phil Elson
-Phil Freo
-Phil Pennock
-Phil Whelan
-Philip Jägenstedt
-Philip Molloy
-Philippe Ombredanne
-Pi Delport
-Pierre-Yves Rofes
-Pieter Degroote
-pip
-Prabakaran Kumaresshan
-Prabhjyotsing Surjit Singh Sodhi
-Prabhu Marappan
-Pradyun Gedam
-Prashant Sharma
-Pratik Mallya
-pre-commit-ci[bot]
-Preet Thakkar
-Preston Holmes
-Przemek Wrzos
-Pulkit Goyal
-q0w
-Qiangning Hong
-Qiming Xu
-qraqras
-Quentin Lee
-Quentin Pradet
-R. David Murray
-Rafael Caricio
-RAHUL KUMAR
-rahulkotargasthi
-Ralf Schmitt
-Ran Benita
-Randy Döring
-Razzi Abuissa
-rdb
-Reece Dunham
-Remi Rampin
-Rene Dudfield
-Riccardo Magliocchetti
-Riccardo Schirone
-Richard Jones
-Richard Si
-Ricky Ng-Adam
-Rishi
-rmorotti
-RobberPhex
-Robert Collins
-Robert McGibbon
-Robert Pollak
-Robert T. McGibbon
-robin elisha robinson
-Rodney, Tiara
-Roey Berman
-Rohan Jain
-Roman Bogorodskiy
-Roman Donchenko
-Romuald Brunet
-ronaudinho
-Ronny Pfannschmidt
-Rory McCann
-Ross Brattain
-Roy Wellington Ⅳ
-RoyS
-Ruairidh MacLeod
-Russell Keith-Magee
-Ryan Shepherd
-Ryan Wooden
-ryneeverett
-Ryuma Asai
-S. Guliaev
-Sachi King
-Sai Sridhar Tarra
-Salvatore Rinchiera
-sandeepkiran-js
-Sander Van Balen
-Savio Jomton
-schlamar
-Scott Kitterman
-Sean
-seanj
-Sebastian Höffner
-Sebastian Jordan
-Sebastian Schaetz
-Segev Finer
-SeongSoo Cho
-Sepehr Rasouli
-sepehrrasooli
-Sergey Vasilyev
-Seth Michael Larson
-Seth Woodworth
-Shahar Epstein
-Shantanu
-shenxianpeng
-shireenrao
-Shivam Shrey
-Shivansh-007
-Shixian Sheng
-Shlomi Fish
-Shovan Maity
-Shubham Nagure
-Simeon Visser
-Simon Cross
-Simon Pichugin
-sinoroc
-sinscary
-snook92
-socketubs
-Sorin Sbarnea
-Srinivas Nyayapati
-Srishti Hegde
-Stavros Korokithakis
-Stefan Scherfke
-Stefano Rivera
-Stephan Erb
-Stephane Chazelas
-Stephen Payne
-Stephen Rosen
-stepshal
-Steve (Gadget) Barnes
-Steve Barnes
-Steve Dower
-Steve Kowalik
-Steven Myint
-Steven Silvester
-stonebig
-studioj
-Stéphane Bidoul
-Stéphane Bidoul (ACSONE)
-Stéphane Klein
-Sumana Harihareswara
-Surbhi Sharma
-Sviatoslav Sydorenko
-Sviatoslav Sydorenko (Святослав Сидоренко)
-Swat009
-Sylvain
-S​age Abdullah
-Takayuki SHIMIZUKAWA
-Taneli Hukkinen
-tbeswick
-Terrance
-Thiago
-Thijs Triemstra
-Thomas Fenzl
-Thomas Grainger
-Thomas Guettler
-Thomas Johansson
-Thomas Kluyver
-Thomas Smith
-Thomas VINCENT
-Tim D. Smith
-Tim Gates
-Tim Harder
-Tim Heap
-tim smith
-tinruufu
-Tobias Hermann
-Tom Forbes
-Tom Freudenheim
-Tom V
-Tomas Hrnciar
-Tomas Orsava
-Tomer Chachamu
-Tommi Enenkel | AnB
-Tomáš Hrnčiar
-Tony Beswick
-Tony Narlock
-Tony Zhaocheng Tan
-TonyBeswick
-toonarmycaptain
-Toshio Kuratomi
-toxinu
-Travis Swicegood
-Tushar Sadhwani
-Tzu-ping Chung
-Valentin Haenel
-Victor Stinner
-victorvpaulo
-Vikram - Google
-Viktor Szépe
-Ville Skyttä
-Vinay Sajip
-Vincent Fazio
-Vincent Philippon
-Vinicyus Macedo
-Vipul Kumar
-Vitaly Babiy
-Vladimir Fokow
-Vladimir Rutsky
-W. Trevor King
-Weida Hong
-Wil Tan
-Wilfred Hughes
-William Edwards
-William ML Leslie
-William T Olson
-William Woodruff
-Wilson Mo
-wim glenn
-Winson Luk
-Wolfgang Maier
-Wu Zhenyu
-XAMES3
-Xavier Fernandez
-Xianpeng Shen
-xoviat
-xtreak
-YAMAMOTO Takashi
-Yash
-Yashraj
-Yen Chi Hsuan
-Yeray Diaz Diaz
-Youngkwang Yang
-Yoval P
-Yu Jian
-Yuan Jing Vincent Yan
-Yuki Kobayashi
-Yusuke Hayashi
-Zachary Ware
-zackzack38
-Zearin
-Zhiping Deng
-ziebam
-Zvezdan Petkovic
-Łukasz Langa
-Роман Донченко
-Семён Марьясин
-
-================================================================================
-
-[L-50e6751797c5] qpdf_1txt
+[L-50e6751797c5] qpdf.txt
 SHA256: 50e6751797c50dedd75ef1b8a0d9e42f5f8472e9fbce91f34718e9f97b0c780a
 Components: pikepdf
-Captured from: pikepdf-10.17.0/qpdf_1txt
+Captured from: pikepdf-10.18.3/qpdf.txt
 --------------------------------------------------------------------------------
 Apache License
                            Version 2.0, January 2004
@@ -5681,10 +4785,10 @@ Apache License
 
 ================================================================================
 
-[L-51fff42ed29e] pdfminer.six_1txt
+[L-51fff42ed29e] pdfminer.six.txt
 SHA256: 51fff42ed29ec6a162046ebd9bbc755bfc45e86ab7f7284970e36cd7fa94d99f
 Components: pikepdf
-Captured from: pikepdf-10.17.0/pdfminer.six_1txt
+Captured from: pikepdf-10.18.3/pdfminer.six.txt
 --------------------------------------------------------------------------------
 pdfminer.six Latin encoding table (src/pikepdf/pdfa/_latin_enc.py)
 ==================================================================
@@ -5757,10 +4861,10 @@ SOFTWARE.
 
 ================================================================================
 
-[L-5a57cb4db85e] LICENSE_12.txt
+[L-5a57cb4db85e] LICENSE_2.txt
 SHA256: 5a57cb4db85e2a2dd88c290628908add57e3451449e0a9a71fdfb38776fd759d
 Components: setuptools
-Captured from: setuptools-84.2.1/LICENSE_12.txt
+Captured from: setuptools-84.2.1/LICENSE_2.txt
 --------------------------------------------------------------------------------
 MIT License
 
@@ -5916,10 +5020,10 @@ THE SOFTWARE.
 
 ================================================================================
 
-[L-5f6ed77cd032] LICENSE_16md
+[L-5f6ed77cd032] LICENSE_2md
 SHA256: 5f6ed77cd0326d7a2598962550123657845db4e8095ee29904f70e2717c0816e
 Components: numpy
-Captured from: numpy-2.5.4/LICENSE_16md
+Captured from: numpy-2.5.5/LICENSE_2md
 --------------------------------------------------------------------------------
 ## NumPy
 
@@ -5985,10 +5089,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
 
-[L-605e9047a563] GPL-3.0_1txt
+[L-605e9047a563] GPL-3.0.txt
 SHA256: 605e9047a563c5c8396ffb18232aa4304ec56586aee537c45064c6fb425e44ad
 Components: img2pdf, pikepdf, pymupdf
-Captured from: pikepdf-10.17.0/GPL-3.0_1txt
+Captured from: pikepdf-10.18.3/GPL-3.0.txt
 --------------------------------------------------------------------------------
 GNU GENERAL PUBLIC LICENSE
                        Version 3, 29 June 2007
@@ -6667,10 +5771,10 @@ Public License instead of this License.  But first, please read
 
 ================================================================================
 
-[L-634300a669d4] LICENSE_7txt
+[L-634300a669d4] LICENSE_3txt
 SHA256: 634300a669d49aeae65b12c6c48c924c51a4cdf3d1ff086dc3456dc8bcaa2104
 Components: pip
-Captured from: pip-26.2.2/LICENSE_7txt
+Captured from: pip-26.3/LICENSE_3txt
 --------------------------------------------------------------------------------
 Copyright (c) 2008-present The pip developers (see AUTHORS.txt file)
 
@@ -6695,10 +5799,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
 
-[L-6557adc4bc1d] LICENSE_1.txt
+[L-6557adc4bc1d] LICENSE
 SHA256: 6557adc4bc1d59232e27567a185dd70cf2ecca3154018b0be61ea29cf9e814e2
 Components: img2pdf, setuptools
-Captured from: img2pdf-0.6.3/LICENSE_1.txt
+Captured from: img2pdf-0.6.3/LICENSE
 --------------------------------------------------------------------------------
 GNU LESSER GENERAL PUBLIC LICENSE
                        Version 3, 29 June 2007
@@ -6868,10 +5972,10 @@ Library.
 
 ================================================================================
 
-[L-657443fd2340] openssl_1txt
+[L-657443fd2340] openssl.txt
 SHA256: 657443fd2340ed2d45d44ceb57df718bc810abcc060a9032f93759c4afab9fa2
 Components: pikepdf
-Captured from: pikepdf-10.17.0/openssl_1txt
+Captured from: pikepdf-10.18.3/openssl.txt
 --------------------------------------------------------------------------------
 Apache License
                            Version 2.0, January 2004
@@ -8228,10 +7332,10 @@ THE SOFTWARE.
 
 ================================================================================
 
-[L-6f5828a57223] LICENSE_13md
+[L-6f5828a57223] LICENSE_5md
 SHA256: 6f5828a57223d4cc7f8ea505a2623e7b978b242752c1515e355f46ba2cec1800
 Components: numpy
-Captured from: numpy-2.5.4/LICENSE_13md
+Captured from: numpy-2.5.5/LICENSE_5md
 --------------------------------------------------------------------------------
 # PHILOX
 
@@ -8267,10 +7371,10 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ================================================================================
 
-[L-75815e3bf648] libjpeg-turbo-README.ijg_1txt
+[L-75815e3bf648] libjpeg-turbo-README.ijg.txt
 SHA256: 75815e3bf6484201a3c3d17a1bbf10f2e8e3237f84df10a2357ea896db2a81d6
 Components: pikepdf
-Captured from: pikepdf-10.17.0/libjpeg-turbo-README.ijg_1txt
+Captured from: pikepdf-10.18.3/libjpeg-turbo-README.ijg.txt
 --------------------------------------------------------------------------------
 libjpeg-turbo note:  This file has been modified by The libjpeg-turbo Project
 to include only information relevant to libjpeg-turbo, to wordsmith certain
@@ -8567,45 +7671,10 @@ THE SOFTWARE.
 
 ================================================================================
 
-[L-7c5eab5b0bc4] LICENSES_bundled_1txt
-SHA256: 7c5eab5b0bc4ed21688891149081b38432b2bbe8e8b49c12708a8ddcf7d700d8
-Components: pillow_heif
-Captured from: pillow-heif-1.8.1/LICENSES_bundled_1txt
---------------------------------------------------------------------------------
-The "pillow-heif" source code is licensed under the BSD-3-Clause license, see LICENSE.txt.
-License for "pillow-heif" binary wheels: GPLv2, due to base library licenses.
-
-Binary wheels combine several license-compatible libraries. Here they are listed.
-
-Name: libheif
-License: LGPLv3
-Files: libheif.[dylib|so|dll]
-  For details, see https://github.com/strukturag/libheif/tree/v1.23.6/COPYING
-  Source code: https://github.com/strukturag/libheif/tree/v1.23.6
-
-Name: libde265
-License: LGPLv3
-Files: libde265.[dylib|so|dll]
-  For details, see https://github.com/strukturag/libde265/tree/v1.1.3/COPYING
-  Source code: https://github.com/strukturag/libde265/tree/v1.1.3
-
-Name: x265
-License: GPLv2
-Files: libx265.[dylib|so|dll]
-  For details, see https://github.com/Multicorewareinc/x265/tree/4.3/COPYING
-  Source code: https://github.com/Multicorewareinc/x265/tree/4.3
-
-Name: MinGW-w64 runtime (Windows wheels only)
-License: GPL-3.0-with-GCC-exception (libgcc, libstdc++), MIT and BSD (libwinpthread)
-Files: libgcc_s_seh-1.dll, libstdc++-6.dll, libwinpthread-1.dll
-  For details, see https://sourceforge.net/p/mingw-w64/mingw-w64/ci/master/tree/COPYING
-
-================================================================================
-
-[L-808e10c8a6ab] LICENSE_4txt
+[L-808e10c8a6ab] LICENSE_1txt
 SHA256: 808e10c8a6ab8deb149ff9b3fb19f447a808094606d712a9ca57fead3552599d
 Components: pip
-Captured from: pip-26.2.2/LICENSE_4txt
+Captured from: pip-26.3/LICENSE_1txt
 --------------------------------------------------------------------------------
 A. HISTORY OF THE SOFTWARE
 ==========================
@@ -8894,10 +7963,10 @@ OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 ================================================================================
 
-[L-81932e77fef4] LICENSE_17.txt
+[L-81932e77fef4] LICENSE_7.txt
 SHA256: 81932e77fef4cec306da54caf7d4d221dfd0f6fb6da214c712e36cb95ac47906
 Components: pip
-Captured from: pip-26.2.2/LICENSE_17.txt
+Captured from: pip-26.3/LICENSE_7.txt
 --------------------------------------------------------------------------------
 Apache License
                            Version 2.0, January 2004
@@ -9076,10 +8145,10 @@ Apache License
 
 ================================================================================
 
-[L-82606ac1b37d] LICENSE_15md
+[L-82606ac1b37d] LICENSE_7md
 SHA256: 82606ac1b37d264a2260639f8a1646f2a66b713941447e01362e1fef587b73a8
 Components: numpy
-Captured from: numpy-2.5.4/LICENSE_15md
+Captured from: numpy-2.5.5/LICENSE_7md
 --------------------------------------------------------------------------------
 # SPLITMIX64
 
@@ -9093,10 +8162,10 @@ See <http://creativecommons.org/publicdomain/zero/1.0/>.
 
 ================================================================================
 
-[L-845efc77857d] zlib_1txt
+[L-845efc77857d] zlib.txt
 SHA256: 845efc77857d485d91fb3e0b884aaa929368c717ae8186b66fe1ed2495753243
 Components: pikepdf
-Captured from: pikepdf-10.17.0/zlib_1txt
+Captured from: pikepdf-10.18.3/zlib.txt
 --------------------------------------------------------------------------------
 Copyright notice:
 
@@ -9123,10 +8192,10 @@ Copyright notice:
 
 ================================================================================
 
-[L-86057e027dad] CC-BY-4.0-veraPDF_1txt
+[L-86057e027dad] CC-BY-4.0-veraPDF.txt
 SHA256: 86057e027dad20f02ed574e6bd856fc56539b6fd0b7085925f46384eefa02c00
 Components: pikepdf
-Captured from: pikepdf-10.17.0/CC-BY-4.0-veraPDF_1txt
+Captured from: pikepdf-10.18.3/CC-BY-4.0-veraPDF.txt
 --------------------------------------------------------------------------------
 veraPDF validation profile rules (src/pikepdf/pdfa/data/verapdf_rules.json)
 ===========================================================================
@@ -9303,10 +8372,10 @@ Creative Commons may be contacted at creativecommons.org.
 
 ================================================================================
 
-[L-86da0f01aeae] LICENSE_22.txt
+[L-86da0f01aeae] LICENSE_3.txt
 SHA256: 86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741
 Components: pip, setuptools
-Captured from: pip-26.2.2/LICENSE_22.txt
+Captured from: pip-26.3/LICENSE_3.txt
 --------------------------------------------------------------------------------
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to
@@ -9328,10 +8397,10 @@ IN THE SOFTWARE.
 
 ================================================================================
 
-[L-86eeee87be2a] LICENSE_6txt
+[L-86eeee87be2a] LICENSE.txt
 SHA256: 86eeee87be2a43f3ff1f56496f451f69243926f025fedbb033666c304c4c161b
 Components: pip
-Captured from: pip-26.2.2/LICENSE_6txt
+Captured from: pip-26.3/LICENSE.txt
 --------------------------------------------------------------------------------
 Copyright 2012-2021  Eric Larson
 
@@ -9430,10 +8499,10 @@ THE SOFTWARE.
 
 ================================================================================
 
-[L-8d3928f9dc44] LICENSE_1.txt
+[L-8d3928f9dc44] LICENSE
 SHA256: 8d3928f9dc4490fd635707cb88eb26bd764102a7282954307d3e5167a577e8a4
 Components: PyYAML
-Captured from: pyyaml-6.0.3/LICENSE_1.txt
+Captured from: pyyaml-6.0.4/LICENSE
 --------------------------------------------------------------------------------
 Copyright (c) 2017-2021 Ingy döt Net
 Copyright (c) 2006-2016 Kirill Simonov
@@ -9458,10 +8527,10 @@ SOFTWARE.
 
 ================================================================================
 
-[L-8fc2b5681335] LICENSE_1txt
+[L-8fc2b5681335] LICENSE.txt
 SHA256: 8fc2b568133516e46845d2147917adeee1648e70ae9ab5ed6c5417afef4ce855
 Components: lxml
-Captured from: lxml-6.1.3/LICENSE_1txt
+Captured from: lxml-6.2.1/LICENSE.txt
 --------------------------------------------------------------------------------
 BSD 3-Clause License
 
@@ -9528,10 +8597,10 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ================================================================================
 
-[L-9755a1851966] LICENSE_15.txt
+[L-9755a1851966] LICENSE_1.txt
 SHA256: 9755a18519666e5f0f4cae3daad3d7012bcae48a600b31237d75e9fe134e6683
 Components: setuptools
-Captured from: setuptools-84.2.1/LICENSE_15.txt
+Captured from: setuptools-84.2.1/LICENSE_1.txt
 --------------------------------------------------------------------------------
 MIT License
 
@@ -9554,10 +8623,10 @@ USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
 
-[L-9a8ad106a394] LICENSE_1txt
+[L-9a8ad106a394] LICENSE.txt
 SHA256: 9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d
 Components: click
-Captured from: click-8.5.0/LICENSE_1txt
+Captured from: click-8.5.1/LICENSE.txt
 --------------------------------------------------------------------------------
 Copyright 2014 Pallets
 
@@ -9590,10 +8659,10 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ================================================================================
 
-[L-9d4098846018] LICENSE_12md
+[L-9d4098846018] LICENSE_6md
 SHA256: 9d4098846018319cd68e228ee6220361787f73bccbf00237a85e4fc9621b998f
 Components: numpy
-Captured from: numpy-2.5.4/LICENSE_12md
+Captured from: numpy-2.5.5/LICENSE_6md
 --------------------------------------------------------------------------------
 # SFC64
 
@@ -9625,10 +8694,10 @@ DEALINGS IN THE SOFTWARE.
 
 ================================================================================
 
-[L-9e2635f155b0] LICENSE_1txt
+[L-9e2635f155b0] LICENSE.txt
 SHA256: 9e2635f155b00af5a46cb2f2c9b052072ec546d59837ee74efc9cba2cbb83f3d
 Components: pillow_heif
-Captured from: pillow-heif-1.8.1/LICENSE_1txt
+Captured from: pillow-heif-1.9.0/LICENSE.txt
 --------------------------------------------------------------------------------
 Copyright (c) 2021-2023, Pillow-Heif contributors.
 All rights reserved.
@@ -9663,10 +8732,10 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ================================================================================
 
-[L-9e9824923444] COPYING_1.txt
+[L-9e9824923444] COPYING
 SHA256: 9e98249234446e96ab6cd2ac59cbb2f7bfcb15a8e21a00548e1e14da939b6927
 Components: pip
-Captured from: pip-26.2.2/COPYING_1.txt
+Captured from: pip-26.3/COPYING
 --------------------------------------------------------------------------------
 Copyright (C) 2008-2011 INADA Naoki <songofacandy@gmail.com>
 
@@ -9684,10 +8753,45 @@ Copyright (C) 2008-2011 INADA Naoki <songofacandy@gmail.com>
 
 ================================================================================
 
-[L-a14cc25e10d4] LICENSE_5txt
+[L-9f02c84b28a2] LICENSES_bundled.txt
+SHA256: 9f02c84b28a25746433eb8cc92ddcec3fbe31429d457cfb468bd436775b1d9f2
+Components: pillow_heif
+Captured from: pillow-heif-1.9.0/LICENSES_bundled.txt
+--------------------------------------------------------------------------------
+The "pillow-heif" source code is licensed under the BSD-3-Clause license, see LICENSE.txt.
+License for "pillow-heif" binary wheels: GPLv2, due to base library licenses.
+
+Binary wheels combine several license-compatible libraries. Here they are listed.
+
+Name: libheif
+License: LGPLv3
+Files: libheif.[dylib|so|dll]
+  For details, see https://github.com/strukturag/libheif/tree/v1.23.7/COPYING
+  Source code: https://github.com/strukturag/libheif/tree/v1.23.7
+
+Name: libde265
+License: LGPLv3
+Files: libde265.[dylib|so|dll]
+  For details, see https://github.com/strukturag/libde265/tree/v1.1.3/COPYING
+  Source code: https://github.com/strukturag/libde265/tree/v1.1.3
+
+Name: x265
+License: GPLv2
+Files: libx265.[dylib|so|dll]
+  For details, see https://github.com/Multicorewareinc/x265/tree/4.3/COPYING
+  Source code: https://github.com/Multicorewareinc/x265/tree/4.3
+
+Name: MinGW-w64 runtime (Windows wheels only)
+License: GPL-3.0-with-GCC-exception (libgcc, libstdc++), MIT and BSD (libwinpthread)
+Files: libgcc_s_seh-1.dll, libstdc++-6.dll, libwinpthread-1.dll
+  For details, see https://sourceforge.net/p/mingw-w64/mingw-w64/ci/master/tree/COPYING
+
+================================================================================
+
+[L-a14cc25e10d4] LICENSE_2txt
 SHA256: a14cc25e10d40a3aa705b7de2fb764a6535d8ee9b2db4e1724900585457dfd55
 Components: numpy
-Captured from: numpy-2.5.4/LICENSE_5txt
+Captured from: numpy-2.5.5/LICENSE_2txt
 --------------------------------------------------------------------------------
 Copyright (c) 1992-2013 The University of Tennessee and The University
                         of Tennessee Research Foundation.  All rights
@@ -9740,10 +8844,10 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ================================================================================
 
-[L-a7a1034ce101] LICENSE_3txt
+[L-a7a1034ce101] LICENSE_1txt
 SHA256: a7a1034ce1018ae36675f3e4c85f07854e4cc9ac87c1d0252e75002d52ec95e4
 Components: numpy
-Captured from: numpy-2.5.4/LICENSE_3txt
+Captured from: numpy-2.5.5/LICENSE_1txt
 --------------------------------------------------------------------------------
 Copyright (c) 2005-2025, NumPy Developers.
 All rights reserved.
@@ -10661,10 +9765,10 @@ Public License instead of this License.  But first, please read
 
 ================================================================================
 
-[L-a85ca13fdf90] LICENSE_10md
+[L-a85ca13fdf90] LICENSE_1md
 SHA256: a85ca13fdf90160b64a0698215868c13b74d835ad0a4e2ba44713b8c5058a056
 Components: numpy
-Captured from: numpy-2.5.4/LICENSE_10md
+Captured from: numpy-2.5.5/LICENSE_1md
 --------------------------------------------------------------------------------
 Copyright (C) 2010-2018 Max-Planck-Society
 All rights reserved.
@@ -10694,10 +9798,10 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ================================================================================
 
-[L-a8ad31b1c3f4] LICENSE_14.txt
+[L-a8ad31b1c3f4] LICENSE_1.txt
 SHA256: a8ad31b1c3f40dca5a84119351b8fa8ddc868edd77fad8a8ebf6d8f2d16fa4ae
 Components: pip
-Captured from: pip-26.2.2/LICENSE_14.txt
+Captured from: pip-26.3/LICENSE_1.txt
 --------------------------------------------------------------------------------
 Apache License
                            Version 2.0, January 2004
@@ -10903,10 +10007,10 @@ Apache License
 
 ================================================================================
 
-[L-a9d66f1d526d] LICENSE_16.txt
+[L-a9d66f1d526d] LICENSE_5.txt
 SHA256: a9d66f1d526df02e29dce73436d34e56e8632f46c275bbdffc70569e882f9f17
 Components: pip, Pygments
-Captured from: pip-26.2.2/LICENSE_16.txt
+Captured from: pip-26.3/LICENSE_5.txt
 --------------------------------------------------------------------------------
 Copyright (c) 2006-2022 by the respective authors (see AUTHORS file).
 All rights reserved.
@@ -10936,10 +10040,10 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ================================================================================
 
-[L-aaf9a29ca590] LICENSE_1.txt
+[L-aaf9a29ca590] LICENSE
 SHA256: aaf9a29ca5907971ccf07de025375db34539a8d5eeebce20b46099805722106f
 Components: build
-Captured from: build-1.6.1/LICENSE_1.txt
+Captured from: build-1.6.1/LICENSE
 --------------------------------------------------------------------------------
 Copyright © 2019 Filipe Laíns <filipe.lains@gmail.com>
 
@@ -10964,10 +10068,10 @@ DEALINGS IN THE SOFTWARE.
 
 ================================================================================
 
-[L-af2955ab33fd] LICENSE_1LibRaw
+[L-af2955ab33fd] LICENSE.LibRaw
 SHA256: af2955ab33fd2043eec7934f16f44599f2baa301b0ffef04a52fa3124025dc88
 Components: rawpy
-Captured from: rawpy-0.27.1/LICENSE_1LibRaw
+Captured from: rawpy-0.28.0/LICENSE.LibRaw
 --------------------------------------------------------------------------------
 GNU LESSER GENERAL PUBLIC LICENSE
 		       Version 2.1, February 1999
@@ -11548,10 +10652,10 @@ THE SOFTWARE.
 
 ================================================================================
 
-[L-b70e7e9b742f] LICENSE_1BSD
+[L-b70e7e9b742f] LICENSE.BSD
 SHA256: b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5
 Components: packaging, pip, setuptools
-Captured from: packaging-26.3/LICENSE_1BSD
+Captured from: packaging-26.4/LICENSE.BSD
 --------------------------------------------------------------------------------
 Copyright (c) Donald Stufft and individual contributors.
 All rights reserved.
@@ -11579,10 +10683,10 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ================================================================================
 
-[L-b80816b0d530] LICENSE_13.txt
+[L-b80816b0d530] LICENSE_10.txt
 SHA256: b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe
 Components: pip, setuptools
-Captured from: pip-26.2.2/LICENSE_13.txt
+Captured from: pip-26.3/LICENSE_10.txt
 --------------------------------------------------------------------------------
 MIT License
 
@@ -11608,10 +10712,10 @@ SOFTWARE.
 
 ================================================================================
 
-[L-b8b1fae5894c] LICENSE_4.txt
+[L-b8b1fae5894c] LICENSE_1.txt
 SHA256: b8b1fae5894cfbe213b47f1378bb2269cf82de18b34447e871c0225ace0d3ad7
 Components: numpy
-Captured from: numpy-2.5.4/LICENSE_4.txt
+Captured from: numpy-2.5.5/LICENSE_1.txt
 --------------------------------------------------------------------------------
 This project is primarily dual-licensed under your choice of either the Apache
 License 2.0 or the BSD 3-Clause License.
@@ -11987,10 +11091,10 @@ express Statement of Purpose.
 
 ================================================================================
 
-[L-ba6bceebcba0] libjpeg-turbo_1txt
+[L-ba6bceebcba0] libjpeg-turbo.txt
 SHA256: ba6bceebcba0fdd35488477c2cca8c4632ce82c74dbfbc87d886ce6fc4433579
 Components: pikepdf
-Captured from: pikepdf-10.17.0/libjpeg-turbo_1txt
+Captured from: pikepdf-10.18.3/libjpeg-turbo.txt
 --------------------------------------------------------------------------------
 libjpeg-turbo Licenses
 ======================
@@ -12171,10 +11275,10 @@ SOFTWARE.
 
 ================================================================================
 
-[L-bb28c48e3e07] LICENSE_1APACHE
+[L-bb28c48e3e07] LICENSE.APACHE
 SHA256: bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec
 Components: packaging, pip, setuptools
-Captured from: packaging-26.3/LICENSE_1APACHE
+Captured from: packaging-26.4/LICENSE.APACHE
 --------------------------------------------------------------------------------
 Apache License
                            Version 2.0, January 2004
@@ -12395,10 +11499,10 @@ Captured from: nuget/Avalonia.Angle.Windows.Natives/2.1.27548.20260419/LICENSE
 
 ================================================================================
 
-[L-c17011467b4f] LICENSE_5.txt
+[L-c17011467b4f] LICENSE_2.txt
 SHA256: c17011467b4fe6e20fbfbeda4df09e58c2bca5480a063e55735a4000a379aad9
 Components: numpy
-Captured from: numpy-2.5.4/LICENSE_5.txt
+Captured from: numpy-2.5.5/LICENSE_2.txt
 --------------------------------------------------------------------------------
 Copyright (c) 2005-2021, NumPy Developers.
 All rights reserved.
@@ -13959,10 +13063,10 @@ You are solely responsible for determining the appropriateness of using and dist
 
 ================================================================================
 
-[L-ca836a5f9ecc] LICENSE_1.txt
+[L-ca836a5f9ecc] LICENSE
 SHA256: ca836a5f9ecca3b2f350230faa20a48fb8b145653b5568d784862df864706b9b
 Components: pytest
-Captured from: pytest-9.2.0/LICENSE_1.txt
+Captured from: pytest-9.2.0/LICENSE
 --------------------------------------------------------------------------------
 The MIT License (MIT)
 
@@ -13988,10 +13092,10 @@ SOFTWARE.
 
 ================================================================================
 
-[L-cac35c02686e] LICENSE_1txt
+[L-cac35c02686e] LICENSE.txt
 SHA256: cac35c02686e5d04a5a7140bfb3b36e73aed496656e891102e428886d7930318
 Components: colorama
-Captured from: colorama-0.4.6/LICENSE_1txt
+Captured from: colorama-0.4.6/LICENSE.txt
 --------------------------------------------------------------------------------
 Copyright (c) 2010 Jonathan Hartley
 All rights reserved.
@@ -14023,10 +13127,10 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ================================================================================
 
-[L-cad1ef5bd340] LICENSE_1.txt
+[L-cad1ef5bd340] LICENSE
 SHA256: cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48
 Components: packaging, pip, setuptools
-Captured from: packaging-26.3/LICENSE_1.txt
+Captured from: packaging-26.4/LICENSE
 --------------------------------------------------------------------------------
 This software is made available under the terms of *either* of the licenses
 found in LICENSE.APACHE or LICENSE.BSD. Contributions to this software is made
@@ -14037,7 +13141,7 @@ under the terms of *both* these licenses.
 [L-cfc21f5e8bd6] LICENSE.TXT
 SHA256: cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310
 Components: Microsoft.NETCore.App.Runtime.win-x64, runtime.native.System.Data.SqlClient.sni, System.Drawing.Common, System.ServiceModel.Http, System.ServiceModel.NetFramingBase, System.ServiceModel.NetTcp, System.ServiceModel.Primitives, System.Web.Services.Description
-Captured from: nuget/Microsoft.NETCore.App.Runtime.win-x64/10.0.14/LICENSE.TXT
+Captured from: nuget/Microsoft.NETCore.App.Runtime.win-x64/10.0.15/LICENSE.TXT
 --------------------------------------------------------------------------------
 The MIT License (MIT)
 
@@ -14065,10 +13169,10 @@ SOFTWARE.
 
 ================================================================================
 
-[L-d6b65e6c213a] LICENSE_1.txt
+[L-d6b65e6c213a] LICENSE
 SHA256: d6b65e6c213a5d0b577911d34d6e5949b9f59d76c238c5071a2f3fc16cfb2606
 Components: pluggy
-Captured from: pluggy-1.7.0/LICENSE_1.txt
+Captured from: pluggy-1.7.0/LICENSE
 --------------------------------------------------------------------------------
 The MIT License (MIT)
 
@@ -14094,10 +13198,10 @@ SOFTWARE.
 
 ================================================================================
 
-[L-d796a2cbecdc] sRGB-icc-profile_1txt
+[L-d796a2cbecdc] sRGB-icc-profile.txt
 SHA256: d796a2cbecdcaa24aec533278d72f12fd29187310fde3dce66d8f23749ba516e
 Components: pikepdf
-Captured from: pikepdf-10.17.0/sRGB-icc-profile_1txt
+Captured from: pikepdf-10.18.3/sRGB-icc-profile.txt
 --------------------------------------------------------------------------------
 sRGB ICC profile (src/pikepdf/pdfa/data/sRGB.icc)
 =================================================
@@ -14129,10 +13233,10 @@ Permission is granted to anyone to use this software for any purpose, including 
 
 ================================================================================
 
-[L-d7e9361b9533] LICENSE_11md
+[L-d7e9361b9533] LICENSE_4md
 SHA256: d7e9361b9533f48dd1e60ff7e4ab4dd1b53230ca2d4bf8d79bf3efa5f53336be
 Components: numpy
-Captured from: numpy-2.5.4/LICENSE_11md
+Captured from: numpy-2.5.5/LICENSE_4md
 --------------------------------------------------------------------------------
 # PCG64
 
@@ -14219,10 +13323,10 @@ THE SOFTWARE.
 
 ================================================================================
 
-[L-deed7c17a431] LICENSE_12.txt
+[L-deed7c17a431] LICENSE_9.txt
 SHA256: deed7c17a4318158190a3ea239cc879a5a50271cebb98ae7025f48fbe58dca15
 Components: pip
-Captured from: pip-26.2.2/LICENSE_12.txt
+Captured from: pip-26.3/LICENSE_9.txt
 --------------------------------------------------------------------------------
 Copyright (c) 2020 Will McGugan
 
@@ -14246,10 +13350,10 @@ SOFTWARE.
 
 ================================================================================
 
-[L-e93716da6b9c] LICENSE_15.txt
+[L-e93716da6b9c] LICENSE
 SHA256: e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7
 Components: pip
-Captured from: pip-26.2.2/LICENSE_15.txt
+Captured from: pip-26.3/LICENSE
 --------------------------------------------------------------------------------
 This package contains a modified version of ca-bundle.crt:
 
@@ -14274,10 +13378,10 @@ one at http://mozilla.org/MPL/2.0/.
 
 ================================================================================
 
-[L-ea74b9158f45] AUTHORS_1.txt
+[L-ea74b9158f45] AUTHORS
 SHA256: ea74b9158f4587191549080d5713701859bf6f7b61ce491020338128131847f3
 Components: Pygments
-Captured from: pygments-2.21.0/AUTHORS_1.txt
+Captured from: pygments-2.21.0/AUTHORS
 --------------------------------------------------------------------------------
 Pygments is written and maintained by Georg Brandl <georg@python.org>.
 
@@ -17302,10 +16406,10 @@ mozzconf.h is distributed under the MPL 1.1/GPL 2.0/LGPL 2.1 tri-license.
 
 ================================================================================
 
-[L-ef21afaad4bb] LICENSE_14md
+[L-ef21afaad4bb] LICENSE_3md
 SHA256: ef21afaad4bb20d2020491dc27ed55ba0d042f1b9487911a57f28b46b407a2b7
 Components: numpy
-Captured from: numpy-2.5.4/LICENSE_14md
+Captured from: numpy-2.5.5/LICENSE_3md
 --------------------------------------------------------------------------------
 # MT19937
 
@@ -17371,10 +16475,10 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
 
-[L-f388fd38cad1] LICENSE_19.txt
+[L-f388fd38cad1] LICENSE_8.txt
 SHA256: f388fd38cad13112c1dc0f669bbe80e7f84541edbafb72f3030d2ca7642c3c9d
 Components: pip
-Captured from: pip-26.2.2/LICENSE_19.txt
+Captured from: pip-26.3/LICENSE_8.txt
 --------------------------------------------------------------------------------
 Copyright (c) 2018, Tzu-ping Chung <uranusjr@gmail.com>
 
@@ -17392,10 +16496,10 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 ================================================================================
 
-[L-f419e9908876] LICENSE_4txt
+[L-f419e9908876] LICENSE.txt
 SHA256: f419e990887622d00595611ea5da8497b906ab63ba868ed1f3d7b0384287e113
 Components: numpy
-Captured from: numpy-2.5.4/LICENSE_4txt
+Captured from: numpy-2.5.5/LICENSE.txt
 --------------------------------------------------------------------------------
 zlib License
   ------------
@@ -18191,10 +17295,10 @@ docs/license.html_lib.
 
 ================================================================================
 
-[L-f7b14309e5f5] dragon4_LICENSE_1txt
+[L-f7b14309e5f5] dragon4_LICENSE.txt
 SHA256: f7b14309e5f54e5022b26448eefd419988ada2aec01d3c1162d84a0ea8f21f2c
 Components: numpy
-Captured from: numpy-2.5.4/dragon4_LICENSE_1txt
+Captured from: numpy-2.5.5/dragon4_LICENSE.txt
 --------------------------------------------------------------------------------
 Copyright (c) 2014 Ryan Juckett
 
@@ -18226,6 +17330,909 @@ permission to include it under the MIT license instead.
 
 ================================================================================
 
+[L-f8998e1ed315] AUTHORS.txt
+SHA256: f8998e1ed3151771c2fbc899ccf0e18b0817d425dff4983eb0fede4e48db47e4
+Components: pip
+Captured from: pip-26.3/AUTHORS.txt
+--------------------------------------------------------------------------------
+@Switch01
+A_Rog
+Aakanksha Agrawal
+Aarni Koskela
+abdul rawoof
+Abdul Rawoof Khan
+Abhinav Sagar
+ABHYUDAY PRATAP SINGH
+abs51295
+AceGentile
+Adam Chainz
+Adam Tse
+Adam Turner
+Adam Wentz
+admin
+Adolfo Ochagavía
+Adrien Morison
+Agus
+ahayrapetyan
+Ahilya
+AinsworthK
+Akash Srivastava
+Alan Yee
+Albert Tugushev
+Albert-Guan
+albertg
+Alberto Sottile
+Aleks Bunin
+Ales Erjavec
+Alessandro Molina
+Alethea Flowers
+Alex Gaynor
+Alex Grönholm
+Alex Hedges
+Alex Loosley
+Alex Morega
+Alex Stachowiak
+Alexander Regueiro
+Alexander Shtyrov
+Alexandre Conrad
+Alexey Popravka
+Aleš Erjavec
+Alli
+Aman
+Ami Fischman
+Ananya Maiti
+Anatoly Techtonik
+Anders Kaseorg
+Andre Aguiar
+Andrea Corna
+Andreas Lutro
+Andrei Geacar
+Andrew Gaul
+Andrew Shymanel
+Andrey Bienkowski
+Andrey Bulgakov
+Andrés Delfino
+Andy Freeland
+Andy Kluger
+Ani Hayrapetyan
+Aniruddha Basak
+Anish Tambe
+Anrs Hu
+Anthony Sottile
+Antoine Lambert
+Antoine Musso
+Anton Ovchinnikov
+Anton Patrushev
+Anton Zelenov
+Antonio Alvarado Hernandez
+Antony Lee
+Antti Kaihola
+Anubhav Patel
+Anudit Nagar
+Anuj Godase
+AQNOUCH Mohammed
+AraHaan
+Aren Siekmeier
+arena
+arenasys
+Arindam Choudhury
+Armin Ronacher
+Arnon Yaari
+Artem
+Arun Babu Neelicattu
+Ashley Manton
+Ashwin Ramaswami
+atse
+Atsushi Odagiri
+Avinash Karhana
+Avner Cohen
+Awit (Ah-Wit) Ghirmai
+Baptiste Mispelon
+Barney Gale
+barneygale
+Bartek Ogryczak
+Bastian Venthur
+Ben Bodenmiller
+Ben Darnell
+Ben Hoyt
+Ben Mares
+Ben Rosser
+Bence Nagy
+Benjamin Peterson
+Benjamin VanEvery
+Benoit Pierre
+Berker Peksag
+Bernard
+Bernard Tyers
+Bernardo B. Marques
+Bernhard M. Wiedemann
+Bertil Hatt
+Bhavam Vidyarthi
+Blazej Michalik
+Bogdan Opanchuk
+BorisZZZ
+Brad Erickson
+Bradley Ayers
+Bradley Reynolds
+Branch Vincent
+Brandon L. Reiss
+Brandt Bucher
+Brannon Dorsey
+Brett Randall
+Brett Rosen
+Brian Cristante
+Brian Rosner
+briantracy
+BrownTruck
+Bruno Oliveira
+Bruno Renié
+Bruno S
+Bstrdsmkr
+Buck Golemon
+burrows
+Bussonnier Matthias
+bwoodsend
+c22
+Caleb Brown
+Caleb Martinez
+Calvin Smith
+Carl Meyer
+Carlos Liam
+Carol Willing
+Carter Thayer
+Cass
+Chandrasekhar Atina
+Charlie Marsh
+charwick
+Chih-Hsuan Yen
+Chris Brinker
+Chris Hunt
+Chris Jerdonek
+Chris Kuehl
+Chris Markiewicz
+Chris McDonough
+Chris Pawley
+Chris Pryer
+Chris Wolfe
+Christian Clauss
+Christian Heimes
+Christian Oudard
+Christoph Reiter
+Christopher Hunt
+Christopher Snyder
+chrysle
+cjc7373
+Clark Boylan
+Claudio Jolowicz
+Clay McClure
+Cody
+Cody Soyland
+Colin Watson
+Collin Anderson
+Connor Osborn
+Cooper Lees
+Cooper Ry Lees
+Cory Benfield
+Cory Wright
+Craig Kerstiens
+Cristian Sorinel
+Cristina
+Cristina Muñoz
+ctg123
+Curtis Doty
+cytolentino
+Daan De Meyer
+Dale
+Damian
+Damian Quiroga
+Damian Shaw
+Dan Black
+Dan Savilonis
+Dan Sully
+Dane Hillard
+daniel
+Daniel Collins
+Daniel Hahler
+Daniel Hollas
+Daniel Holth
+Daniel Jost
+Daniel Katz
+Daniel Shaulov
+Daniele Esposti
+Daniele Nicolodi
+Daniele Procida
+Daniil Konovalenko
+Danny Hermes
+Danny McClanahan
+Darren Carreras
+Darren Kavanagh
+Dav Clark
+Dave Abrahams
+Dave Jones
+David Aguilar
+David Black
+David Bordeynik
+David Caro
+David D Lowe
+David Evans
+David Hewitt
+David Linke
+David Poggi
+David Poznik
+David Pursehouse
+David Runge
+David Tucker
+David Wales
+Davidovich
+Dayna Blackwell
+ddelange
+Deepak Sharma
+Deepyaman Datta
+Denis Roussel (ACSONE)
+Denise Yu
+dependabot[bot]
+dereksz
+derwolfe
+Desetude
+developer
+Devesh Kumar
+Devesh Kumar Singh
+devsagul
+Dewank Pant
+Diego Caraballo
+Diego Ramirez
+DiegoCaraballo
+Dimitri Merejkowsky
+Dimitri Papadopoulos
+Dimitri Papadopoulos Orfanos
+Dirk Stolle
+dkjsone
+Dmitrii Sutiagin
+Dmitry Gladkov
+Dmitry Volodin
+Domen Kožar
+Dominic Davis-Foster
+Donald Stufft
+Dongweiming
+doron zarhi
+Dos Moonen
+Douglas Thor
+DrFeathers
+Dustin Ingram
+Dustin Rodrigues
+Dwayne Bailey
+Ed Morley
+Edgar Ramírez
+Edgar Ramírez Mondragón
+Ee Durbin
+Efflam Lemaillet
+efflamlemaillet
+Eitan Adler
+ekristina
+elainechan
+Eli Schwartz
+Elisha Hollander
+Ellen Marie Dash
+Emil Burzo
+Emil Styrke
+Emmanuel Arias
+Endoh Takanao
+enoch
+Erdinc Mutlu
+Eric Cousineau
+Eric Gillingham
+Eric Hanchrow
+Eric Hopper
+Erik M. Bray
+Erik Rose
+Erwin Janssen
+Eugene Vereshchagin
+everdimension
+Federico
+Felipe Peter
+Felix Yan
+fiber-space
+Filip Kokosiński
+Filipe Laíns
+Finn Womack
+finnagin
+Flavio Amurrio
+Florian Briand
+Florian Rathgeber
+Francesco
+Francesco Montesano
+Fredrik Orderud
+Fredrik Roubert
+Frost Ming
+Gabriel Curio
+Gabriel de Perthuis
+Garry Polley
+gavin
+gdanielson
+Gene Wood
+Geoffrey Sneddon
+George Margaritis
+George Song
+Georgi Valkov
+Georgy Pchelkin
+Gertjan van Zwieten
+ghost
+Giancarlo Cicellyn Comneno
+Giftlin Rajaiah
+github-actions[bot]
+gizmoguy1
+gkdoc
+Godefroid Chapelle
+Gopinath M
+GOTO Hayato
+gousaiyang
+gpiks
+Greg Roodt
+Greg Ward
+Gregory P. Smith
+Guido Diepen
+Guilherme Espada
+Guillaume Seguin
+gutsytechster
+Guy Rozendorn
+Guy Tuval
+gzpan123
+Hanjun Kim
+Hari Charan
+Harsh Vardhan
+Harsha Sai
+harupy
+Harutaka Kawamura
+Hasan-8326
+hauntsaninja
+Henrich Hartzer
+Henry Schreiner
+Herbert Pfennig
+Holly Stotelmyer
+Honnix
+Hsiaoming Yang
+Hugo
+Hugo Lopes Tavares
+Hugo van Kemenade
+Hugues Bruant
+Hynek Schlawack
+iamsrp-deshaw
+Ian Bicking
+Ian Cordasco
+Ian Lee
+Ian Stapleton Cordasco
+Ian Wienand
+Igor Kuzmitshov
+Igor Sobreira
+Ikko Ashimine
+Ilan Schnell
+Illia Volochii
+Ilya Abdolmanafi
+Ilya Baryshev
+Inada Naoki
+Ionel Cristian Mărieș
+Ionel Maries Cristian
+Islam Asabaev
+Itamar Turner-Trauring
+iTrooz
+Ivan Pozdeev
+J. Nick Koston
+Jacob Kim
+Jacob Walls
+Jaime Sanz
+Jake Lishman
+jakirkham
+Jakub Kuczys
+Jakub Stasiak
+Jakub Vysoky
+Jakub Wilk
+James
+James Cleveland
+James Curtin
+James Firth
+James Gerity
+James Polley
+Jan Pokorný
+Jannis Leidel
+Jarek Potiuk
+jarondl
+Jason Curtis
+Jason R. Coombs
+JasonMo
+JasonMo1
+Jay Graves
+Jean Abou Samra
+Jean-Christophe Fillion-Robin
+Jeff Barber
+Jeff Dairiki
+Jeff Widman
+Jelmer Vernooĳ
+jenix21
+Jeremy Fleischman
+Jeremy Stanley
+Jeremy Zafran
+Jesse Rittner
+Jiashuo Li
+Jim Fisher
+Jim Garrison
+Jinzhe Zeng
+Jiun Bae
+Jivan Amara
+Joa
+Joe Bylund
+Joe Michelini
+Johannes Altmanninger
+John Paton
+John Sirois
+John T. Wodder II
+John-Scott Atlakson
+johnthagen
+Jon Banafato
+Jon Dufresne
+Jon Parise
+Jonas Nockert
+Jonathan Herbert
+Joonatan Partanen
+Joost Molenaar
+Jorge Niedbalski
+Joseph Bylund
+Joseph Long
+Josh Bronson
+Josh Cannon
+Josh Hansen
+Josh Schneier
+Joshua
+JoshuaPerdue
+Jost Migenda
+Juan Luis Cano Rodríguez
+Juanjo Bazán
+Judah Rand
+Julian Berman
+Julian Gethmann
+Julien Demoor
+Julien Stephan
+July Tikhonov
+Jussi Kukkonen
+Justin van Heek
+jwg4
+Jyrki Pulliainen
+Kai Chen
+Kai Mueller
+Kamal Bin Mustafa
+Karolina Surma
+kasium
+kaustav haldar
+Kaz Nishimura
+keanemind
+Keith Maxwell
+Kelsey Hightower
+Kenneth Belitzky
+Kenneth Reitz
+Keto D. Zhang
+Kevin Burke
+Kevin Carter
+Kevin Frommelt
+Kevin R Patterson
+Kevin Turcios
+Kexuan Sun
+Kit Randel
+Klaas van Schelven
+KOLANICH
+konstin
+kpinc
+Krishan Bhasin
+Krishna Oza
+Kumar McMillan
+Kuntal Majumder
+Kurt McKee
+Kyle Persohn
+lakshmanaram
+Laszlo Kiss-Kollar
+Laurent Bristiel
+Laurent LAPORTE
+Laurie O
+Laurie Opperman
+layday
+Leon Sasson
+Lev Givon
+Lincoln de Sousa
+Lipis
+lorddavidiii
+Loren Carvalho
+Louis Liu
+Lucas Cimon
+Ludovic Gasc
+Luis Carlos
+Luis Medel
+Lukas Geiger
+Lukas Juhrich
+Luke Macken
+Luo Jiebin
+luojiebin
+luz.paz
+László Kiss Kollár
+M00nL1ght
+MajorTanya
+Malcolm Smith
+Marc Abramowitz
+Marc Tamlyn
+Marcus Smith
+Mariatta
+Mark Kohler
+Mark McLoughlin
+Mark Williams
+Markus Hametner
+Martey Dodoo
+Martin Fischer
+Martin Häcker
+Martin Pavlasek
+Masaki
+Masklinn
+Matej Stuchlik
+Mateusz Sokół
+Mathew Jennings
+Mathieu Bridon
+Mathieu Kniewallner
+Matt Bacchi
+Matt Good
+Matt Maker
+Matt Robenolt
+Matt Wozniski
+matthew
+Matthew Einhorn
+Matthew Feickert
+Matthew Gilliard
+Matthew Hughes
+Matthew Iversen
+Matthew Treinish
+Matthew Trumbell
+Matthew Willson
+Matthias Bussonnier
+mattip
+Maurits van Rees
+Max W Chase
+Maxim Kurnikov
+Maxime Rouyrre
+MaxxxDong
+mayeut
+mbaluna
+Md Sujauddin Sekh
+mdebi
+Meet Vasita
+memoselyk
+meowmeowcat
+Michael
+Michael Aquilina
+Michael E. Karpeles
+Michael Klich
+Michael Mintz
+Michael Williamson
+michaelpacer
+Michał Górny
+Mickaël Schoentgen
+Miguel Araujo Perez
+Mihir Singh
+Mike
+Mike Hendricks
+Min RK
+MinRK
+Miro Hrončok
+Mohsen Fooladnezhad
+Monica Baluna
+montefra
+Monty Taylor
+morotti
+mrKazzila
+Muha Ajjan
+MUTHUSRIHEMADHARSHINI S A
+Nadav Wexler
+Nahuel Ambrosini
+Nate Coraor
+Nate Prewitt
+Nathan Houghton
+Nathaniel J. Smith
+Nehal J Wani
+Neil Botelho
+Nguyễn Gia Phong
+Nicholas Serra
+Nick Coghlan
+Nick Stenning
+Nick Timkovich
+Nicolas Bock
+Nicole Harris
+Nikhil Benesch
+Nikhil Ladha
+Nikita Chepanov
+Nikolay Korolev
+Nipunn Koorapati
+Nitesh Sharma
+Niyas Sait
+Noah
+Noah Gorny
+Nok Lam Chan
+Norbert Manthey
+Nothing-991
+Nowell Strite
+NtaleGrey
+nucccc
+nvdv
+OBITORASU
+Ofek Lev
+ofrinevo
+Oleg Burnaev
+Oliver Freund
+Oliver Jeeves
+Oliver Mannion
+Oliver Tonnhofer
+Olivier Girardot
+Olivier Grisel
+Ollie Rutherfurd
+Omar Abdalgwad
+OMOTO Kenji
+Omry Yadan
+onlinejudge95
+Oren Held
+Oscar Benjamin
+oxygen dioxide
+Oz N Tiram
+Pachwenko
+Paresh Joshi
+Patrick Dubroy
+Patrick Jenkins
+Patrick Lawson
+patricktokeeffe
+Patrik Kopkan
+Paul Ganssle
+Paul Kehrer
+Paul Moore
+Paul Nasrat
+Paul Oswald
+Paul van der Linden
+Paulus Schoutsen
+Pavel Safronov
+Pavithra Eswaramoorthy
+Pawel Jasinski
+Paweł Szramowski
+Pekka Klärck
+Peter Gessler
+Peter Lisák
+Peter Shen
+Peter Waller
+Petr Viktorin
+petr-tik
+Phaneendra Chiruvella
+Phil Elson
+Phil Freo
+Phil Pennock
+Phil Whelan
+Philip Jägenstedt
+Philip Molloy
+Philippe Ombredanne
+Pi Delport
+Pierre-Yves Rofes
+Pieter Degroote
+pip
+Prabakaran Kumaresshan
+Prabhjyotsing Surjit Singh Sodhi
+Prabhu Marappan
+Pradyun Gedam
+Prashant Sharma
+Pratik Mallya
+pre-commit-ci[bot]
+Preet Thakkar
+Preston Holmes
+Przemek Wrzos
+Pulkit Goyal
+q0w
+Qiangning Hong
+Qiming Xu
+qraqras
+Quentin Lee
+Quentin Pradet
+R. David Murray
+Rafael Caricio
+RAHUL KUMAR
+rahulkotargasthi
+Ralf Schmitt
+Ran Benita
+Randy Döring
+Razzi Abuissa
+rdb
+Reece Dunham
+Remi Rampin
+Rene Dudfield
+Riccardo Magliocchetti
+Riccardo Schirone
+Richard Jones
+Richard Si
+Ricky Ng-Adam
+Rishi
+rmorotti
+RobberPhex
+Robert Collins
+Robert McGibbon
+Robert Pollak
+Robert T. McGibbon
+robin elisha robinson
+Rodney, Tiara
+Roey Berman
+Rohan Jain
+Roman Bogorodskiy
+Roman Donchenko
+Romuald Brunet
+ronaudinho
+Ronny Pfannschmidt
+Rory McCann
+Ross Brattain
+Roy Wellington Ⅳ
+RoyS
+Ruairidh MacLeod
+Russell Keith-Magee
+Ryan Shepherd
+Ryan Wooden
+ryneeverett
+Ryuma Asai
+S. Guliaev
+Sachi King
+Sai Sridhar Tarra
+Salvatore Rinchiera
+sandeepkiran-js
+Sander Van Balen
+Savio Jomton
+schlamar
+Scott Kitterman
+Sean
+seanj
+Sebastian Höffner
+Sebastian Jordan
+Sebastian Schaetz
+Segev Finer
+SeongSoo Cho
+Sepehr Rasouli
+sepehrrasooli
+Sergey Vasilyev
+Seth Michael Larson
+Seth Woodworth
+Shahar Epstein
+Shantanu
+shenxianpeng
+shireenrao
+Shivam Shrey
+Shivansh-007
+Shixian Sheng
+Shlomi Fish
+Shovan Maity
+Shubham Nagure
+Simeon Visser
+Simon Cross
+Simon Pichugin
+sinoroc
+sinscary
+snook92
+socketubs
+Sorin Sbarnea
+Srinivas Nyayapati
+Srishti Hegde
+Stavros Korokithakis
+Stefan Scherfke
+Stefano Rivera
+Stephan Erb
+Stephane Chazelas
+Stephen Payne
+Stephen Rosen
+stepshal
+Steve (Gadget) Barnes
+Steve Barnes
+Steve Dower
+Steve Kowalik
+Steven Myint
+Steven Silvester
+stonebig
+studioj
+Stéphane Bidoul
+Stéphane Bidoul (ACSONE)
+Stéphane Klein
+Sumana Harihareswara
+Surbhi Sharma
+Sviatoslav Sydorenko
+Sviatoslav Sydorenko (Святослав Сидоренко)
+Swat009
+Sylvain
+S​age Abdullah
+T.Yamada
+Takayuki SHIMIZUKAWA
+Taneli Hukkinen
+tbeswick
+Terrance
+Thiago
+Thijs Triemstra
+Thomas Fenzl
+Thomas Grainger
+Thomas Guettler
+Thomas Johansson
+Thomas Kluyver
+Thomas Smith
+Thomas VINCENT
+Tim D. Smith
+Tim Gates
+Tim Harder
+Tim Heap
+tim smith
+tinruufu
+Tobias Hermann
+Tom Forbes
+Tom Freudenheim
+Tom V
+Tomas Hrnciar
+Tomas Orsava
+Tomer Chachamu
+Tommi Enenkel | AnB
+Tomáš Hrnčiar
+Tony Beswick
+Tony Narlock
+Tony Zhaocheng Tan
+TonyBeswick
+toonarmycaptain
+Toshio Kuratomi
+toxinu
+Travis Swicegood
+Tushar Sadhwani
+Tzu-ping Chung
+Valentin Haenel
+Victor Stinner
+victorvpaulo
+Vikram - Google
+Viktor Szépe
+Ville Skyttä
+Vinay Sajip
+Vincent Fazio
+Vincent Philippon
+Vinicyus Macedo
+Vipul Kumar
+Vitaly Babiy
+Vladimir Fokow
+Vladimir Rutsky
+W. Trevor King
+Weida Hong
+Wil Tan
+Wilfred Hughes
+William Edwards
+William ML Leslie
+William T Olson
+William Woodruff
+Wilson Mo
+wim glenn
+Winson Luk
+Wolfgang Maier
+Wu Zhenyu
+XAMES3
+Xavier Fernandez
+Xianpeng Shen
+xoviat
+xtreak
+YAMAMOTO Takashi
+Yash
+Yashraj
+Yen Chi Hsuan
+Yeray Diaz Diaz
+Youngkwang Yang
+Yoval P
+Yu Jian
+Yuan Jing Vincent Yan
+Yuki Kobayashi
+Yusuke Hayashi
+Zachary Ware
+zackzack38
+Zearin
+Zhiping Deng
+ziebam
+Zvezdan Petkovic
+Łukasz Langa
+Роман Донченко
+Семён Марьясин
+
+================================================================================
+
 [L-f9aa24d322c0] NOTICE-Audion-Launcher.md
 SHA256: f9aa24d322c0d39ff478dbcd0b3df9fa5514a44419e33fde66421029ec02a985
 Components: Audion launcher
@@ -18241,10 +18248,10 @@ Captured from: audion-launcher-bundled/NOTICE-Audion-Launcher.md
 
 ================================================================================
 
-[L-fcff87c3a47c] LICENCE_1.txt
+[L-fcff87c3a47c] LICENCE
 SHA256: fcff87c3a47ce8028a8512aa182d4fcf0ad1c90544ee75cf9b343684cac194de
 Components: tqdm
-Captured from: tqdm-4.70.1/LICENCE_1.txt
+Captured from: tqdm-4.70.1/LICENCE
 --------------------------------------------------------------------------------
 `tqdm` is a product of collaborative work.
 Unless otherwise stated, all authors (see commit logs) retain copyright

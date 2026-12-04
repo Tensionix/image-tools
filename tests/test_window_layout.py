@@ -34,12 +34,12 @@ def test_the_sections_are_the_nine_the_owner_named() -> None:
     told = window_layout.describe(layout)
     assert [section["id"] for section in told["sections"]] == ["convert", "pdf", "crop", "cut", "size", "dpi", "color", "photo_sheet", "sheets"]
     by_id = {section["id"]: section for section in told["sections"]}
-    # Cropping and cutting apart; changing pixels and changing the print size apart. CROP became TRANSFORM
-    # (the owner, 14.10.2026): turns, mirrors, a turn by an angle and margins stand with the crops.
+    # Crop has its own section. Image and frame splitting are on Transform.
     assert by_id["crop"]["title_ru"] == "ТРАНСФОРМАЦИЯ"
-    assert [place["op"] for place in by_id["crop"]["images"]] == ["rotate_angle", "trim_border", "smart_crop_white", "add_margins"]
+    assert [place["op"] for place in by_id["crop"]["images"]] == ["rotate_angle", "add_margins", "split_half", "split_tiff"]
     assert [place["op"] for place in by_id["crop"]["quick"]] == ["quick_rotate_cw", "quick_rotate_ccw", "quick_rotate_180", "quick_flip_h", "quick_flip_v"]
-    assert [place["op"] for place in by_id["cut"]["images"]] == ["split_half", "split_tiff"]
+    assert (by_id["cut"]["title"], by_id["cut"]["title_ru"]) == ("CROP", "ОБРЕЗКА")
+    assert [place["op"] for place in by_id["cut"]["images"]] == ["trim_border", "smart_crop_white"]
     # SIZE makes pictures larger too (the owner, 14.10.2026): an exact size, quick A4 -> A3, x2, x3.
     assert [place["op"] for place in by_id["size"]["images"]] == ["downscale_percent", "resize_screen", "aspect_fit", "exact_size"]
     assert [place["op"] for place in by_id["size"]["quick"]] == ["quick_scale_a3", "quick_scale_x2", "quick_scale_x3"]

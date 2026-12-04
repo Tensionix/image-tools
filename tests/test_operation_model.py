@@ -78,6 +78,21 @@ def test_a_form_becomes_what_the_former_window_made_of_it(entry: dict, stand: Pa
 
     parameters = model.build_parameters(node, values, source, stand / "output")
     expected = dict(entry["parameters"])
+    commands = entry["commands"]
+    if entry["operation"] == "images_to_pdf" and "bundle" not in entry["set"]:
+        # The default separate-PDF option now writes one PDF per image.
+        expected["bundle"] = "files"
+        commands = [command.copy() for command in commands]
+        for command in commands:
+            command[command.index("--bundle") + 1] = "files"
+    if entry["operation"] in {"plotter_size", "plotter_dpi_only"}:
+        # A former single choice becomes one checked format and keeps the same command and output path.
+        expected.update({"to": [expected["to"]], "multi_field": "to", "multi_subdir_for_single": False})
+    if entry["operation"] == "plotter_dpi_only":
+        expected.update({
+            "fixed_args": ["plotter-dpi-only"],
+            "value_args": {"--input": "input_path", "--output": "output_path", "--to": "to", "--dpi": "dpi"},
+        })
     if entry["operation"] == "watermark" and entry["state"].startswith("color_mode=custom"):
         # Changed on purpose: the former window never told a colour of one's own (the inventory, 12.1).
         # The colour now goes as its channels; the colour of this state is the default one, so the
@@ -97,7 +112,6 @@ def test_a_form_becomes_what_the_former_window_made_of_it(entry: dict, stand: Pa
     monkeypatch.setattr(service, "_run_cli", lambda _context, args: ran.append([str(part) for part in service.unbuffer_python_command(args)]) or 0)
     result = jobs.execute_operation(get_project_paths(stand), node.to_operation(parameters))
     assert bool(result.ok) == entry["ok"], result.message
-    commands = entry["commands"]
     if entry["operation"] == "tile_sheet":
         # Changed on purpose: a margin, a gap, copies and rows of 0 went as their defaults (the inventory, 12.7).
         commands = [_noughts_kept(command, parameters) for command in commands]

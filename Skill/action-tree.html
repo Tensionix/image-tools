@@ -1,0 +1,1022 @@
+<div id="audion-image-tools-tree">
+  <style>
+    #audion-image-tools-tree {
+      color-scheme: light dark;
+      --ap-bg: light-dark(#F3F5F8, #12161E);
+      --ap-panel: light-dark(#FFFFFF, #191F29);
+      --ap-panel2: light-dark(#F0F3F8, #222B39);
+      --ap-field: light-dark(#FFFFFF, #161C26);
+      --ap-line: light-dark(#DBE2EB, #343F50);
+      --ap-line2: light-dark(#78869A, #74839A);
+      --ap-ink: light-dark(#162232, #EDF2F9);
+      --ap-muted: light-dark(#4E5D70, #ADB9CA);
+      --ap-green: light-dark(#196443, #8ADBB1);
+      --ap-greenTint: light-dark(#E8F6ED, #19392D);
+      --ap-amber: light-dark(#82530A, #F8CB79);
+      --ap-amberTint: light-dark(#FFF3D6, #3A2E1C);
+      --ap-burn: light-dark(#A13924, #FFAD89);
+      --ap-burnTint: light-dark(#FFF0E8, #402A24);
+      --ap-accent: light-dark(#245EAA, #92C9FF);
+      --ap-accentHover: light-dark(#194784, #B3DCFF);
+      --ap-accentInk: light-dark(#FFFFFF, #0F2337);
+      --ap-accentTint: light-dark(#E7F0FF, #253C55);
+      --ap-focus: light-dark(#2864B3, #92C9FF);
+      color: var(--ap-ink);
+      font: 15px/1.5 Inter, system-ui, "Segoe UI", sans-serif;
+      display: grid;
+      gap: 20px;
+    }
+    #audion-image-tools-tree *, #audion-image-tools-tree *::before, #audion-image-tools-tree *::after { box-sizing: border-box; }
+    #audion-image-tools-tree :is(h1,h2,h3,p,ol,ul) { margin: 0; }
+    #audion-image-tools-tree :is(button,input,select) { font: inherit; }
+    #audion-image-tools-tree button { color: inherit; }
+    #audion-image-tools-tree [hidden] { display: none !important; }
+    #audion-image-tools-tree .ap-preview-grid { padding: 10px; border-radius: 16px; }
+    #audion-image-tools-tree .ap-demo {
+      background: var(--ap-bg); color: var(--ap-ink); border: 1px solid var(--ap-line);
+      border-radius: 16px; overflow: hidden; box-shadow: 0 7px 20px color-mix(in srgb, var(--ap-ink) 8%, transparent);
+    }
+    #audion-image-tools-tree .ap-demo-top { display: grid; gap: 4px; background: var(--ap-panel); padding: 18px 22px; border-bottom: 1px solid var(--ap-line); }
+    #audion-image-tools-tree .ap-brand { font-size: 12px; font-weight: 650; letter-spacing: .035em; color: var(--ap-muted); }
+    #audion-image-tools-tree .ap-demo h2 { font-size: 22px; font-weight: 650; letter-spacing: -.03em; line-height: 1.22; }
+    #audion-image-tools-tree .ap-folders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; margin-top: 6px; }
+    #audion-image-tools-tree .ap-folder {
+      display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 6px; min-width: 0;
+    }
+    #audion-image-tools-tree .ap-folder-label { grid-column: 1 / -1; color: var(--ap-muted); font-size: 12px; line-height: 1.2; }
+    #audion-image-tools-tree :is(.ap-folder-path,.ap-folder-pick) {
+      min-height: 30px; border: 1px solid var(--ap-line2); border-radius: 8px; background: var(--ap-field);
+    }
+    #audion-image-tools-tree .ap-folder-path { min-width: 0; width: 100%; padding: 3px 8px; color: var(--ap-ink); font-size: 13px; }
+    #audion-image-tools-tree .ap-folder-path::placeholder { color: var(--ap-muted); opacity: 1; }
+    #audion-image-tools-tree .ap-folder-pick { display: grid; place-items: center; min-width: 32px; padding: 0; color: var(--ap-muted); }
+    #audion-image-tools-tree .ap-folder-pick:hover { background: var(--ap-panel2); }
+    #audion-image-tools-tree .ap-folder-pick i { font-style: normal; }
+    #audion-image-tools-tree .ap-demo-body { display: grid; grid-template-columns: minmax(212px, .68fr) minmax(0, 1.5fr); }
+    #audion-image-tools-tree .ap-tree { padding: 16px 12px; border-right: 1px solid var(--ap-line); background: var(--ap-panel); }
+    #audion-image-tools-tree .ap-flow { padding: 16px 18px 18px; min-width: 0; display: grid; align-content: start; gap: 12px; }
+    #audion-image-tools-tree .ap-flow-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 10px; }
+    #audion-image-tools-tree .ap-small-heading { color: var(--ap-muted); font-size: 12px; font-weight: 650; }
+    #audion-image-tools-tree .ap-tree > .ap-small-heading { margin: 1px 8px 7px; }
+    #audion-image-tools-tree .ap-tree ul, #audion-image-tools-tree .ap-steps { list-style: none; padding: 0; }
+    #audion-image-tools-tree .ap-tree-group, #audion-image-tools-tree .ap-leaf, #audion-image-tools-tree .ap-step-button {
+      display: flex; align-items: center; gap: 8px; text-align: start; padding: 7px 8px; min-height: 33px;
+      border-radius: 8px; border: 1px solid transparent; background: transparent; width: 100%;
+    }
+    #audion-image-tools-tree .ap-tree-group { font-size: 14px; font-weight: 600; }
+    #audion-image-tools-tree .ap-branch { margin-inline-start: 14px; border-inline-start: 1px solid var(--ap-line); padding-inline-start: 5px; }
+    #audion-image-tools-tree .ap-leaf { font-size: 13px; }
+    #audion-image-tools-tree :is(.ap-group-icon,.ap-chevron,.ap-add) {
+      display: inline-flex; align-items: center; justify-content: center;
+      flex: 0 0 16px; line-height: 1; color: var(--ap-muted);
+    }
+    #audion-image-tools-tree :is(.ap-chevron,.ap-add) { margin-inline-start: auto; }
+    #audion-image-tools-tree :is(.ap-group-label,.ap-leaf-label) { min-width: 0; overflow-wrap: anywhere; }
+    #audion-image-tools-tree .ap-demo button:focus-visible, #audion-image-tools-tree .ap-demo input:focus-visible { outline: 2px solid var(--ap-focus); outline-offset: 2px; }
+    #audion-image-tools-tree :is(.ap-tree-group,.ap-leaf,.ap-step-button,.ap-ghost):hover { background: var(--ap-panel2); }
+    #audion-image-tools-tree .ap-leaf[aria-pressed="true"], #audion-image-tools-tree .ap-step-button[aria-current="step"] {
+      background: var(--ap-accentTint); color: var(--ap-accent); border-color: color-mix(in srgb, var(--ap-accent) 36%, var(--ap-line));
+    }
+    #audion-image-tools-tree .ap-add { font-size: 15px; }
+    #audion-image-tools-tree .ap-leaf-label, #audion-image-tools-tree .ap-step-name { display: flex; align-items: center; gap: 6px; }
+    #audion-image-tools-tree .ap-quick { display: inline-flex; flex: 0 0 auto; align-items: center; color: var(--ap-amber); line-height: 1; }
+    #audion-image-tools-tree :is(.ap-group-icon,.ap-chevron,.ap-quick) i { font-style: normal; }
+    #audion-image-tools-tree .ap-source { display: grid; gap: 4px; padding: 0 7px 9px; }
+    #audion-image-tools-tree .ap-demo-select {
+      max-width: 100%; min-width: 0; min-height: 34px; padding: 4px 7px; border-radius: 8px;
+      background: var(--ap-field); color: var(--ap-ink); border: 1px solid var(--ap-line2); font-size: 13px;
+    }
+    #audion-image-tools-tree .ap-steps { display: grid; gap: 4px; }
+    #audion-image-tools-tree .ap-steps > li { display: grid; grid-template-columns: 32px minmax(0, 1fr) 32px; gap: 6px; align-items: center; }
+    #audion-image-tools-tree .ap-step-button { background: var(--ap-panel); border-color: var(--ap-line); }
+    #audion-image-tools-tree .ap-step-number {
+      display: grid; place-items: center; width: 23px; height: 23px; flex: 0 0 auto; border-radius: 50%;
+      background: var(--ap-panel2); color: var(--ap-muted); font-size: 12px; font-variant-numeric: tabular-nums;
+    }
+    #audion-image-tools-tree .ap-step-copy { display: grid; min-width: 0; }
+    #audion-image-tools-tree .ap-step-name { font-weight: 650; font-size: 13px; overflow-wrap: anywhere; }
+    #audion-image-tools-tree .ap-detail { color: var(--ap-muted); font-size: 12px; overflow-wrap: anywhere; }
+    #audion-image-tools-tree .ap-ghost { border: 0; background: transparent; border-radius: 7px; min-height: 28px; padding: 4px 6px; font-size: 12px; color: var(--ap-accent); }
+    #audion-image-tools-tree .ap-remove { color: var(--ap-muted); min-height: 32px; min-width: 32px; font-size: 16px; }
+    #audion-image-tools-tree .ap-reorder {
+      display: grid; place-items: center; min-height: 32px; color: var(--ap-muted);
+      touch-action: none; user-select: none; cursor: grab;
+    }
+    #audion-image-tools-tree .ap-reorder i { font-size: 16px; font-style: normal; line-height: 1; }
+    #audion-image-tools-tree .ap-reorder:disabled { opacity: .5; cursor: default; }
+    #audion-image-tools-tree [data-dragging] .ap-reorder { color: var(--ap-accent); cursor: grabbing; }
+    #audion-image-tools-tree [data-dragging] .ap-step-button { border-color: var(--ap-focus); }
+    #audion-image-tools-tree .ap-steps > li[data-drop] { position: relative; }
+    #audion-image-tools-tree .ap-steps > li[data-drop]::after {
+      content: ""; position: absolute; inset-inline: 0; height: 2px;
+      background: var(--ap-focus); border-radius: 2px; pointer-events: none;
+    }
+    #audion-image-tools-tree .ap-steps > li[data-drop="before"]::after { inset-block-start: -3px; }
+    #audion-image-tools-tree .ap-steps > li[data-drop="after"]::after { inset-block-end: -3px; }
+    #audion-image-tools-tree .ap-question {
+      background: var(--ap-panel2); border: 1px solid var(--ap-line); border-radius: 12px; padding: 13px 14px;
+      display: grid; gap: 9px; align-content: start; min-width: 0;
+    }
+    #audion-image-tools-tree .ap-question h3 { font-size: 15px; line-height: 1.35; font-weight: 650; }
+    #audion-image-tools-tree .ap-question-content { display: grid; gap: 9px; min-width: 0; }
+    #audion-image-tools-tree .ap-back { justify-self: start; font-size: 13px; }
+    #audion-image-tools-tree .ap-options { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    #audion-image-tools-tree .ap-choice {
+      display: inline-flex; gap: 6px; align-items: center; justify-content: center; text-align: start;
+      background: var(--ap-field); border: 1px solid var(--ap-line2); border-radius: 8px;
+      min-height: 35px; padding: 6px 10px; font-size: 13px;
+    }
+    #audion-image-tools-tree .ap-choice:hover { background: var(--ap-accentTint); color: var(--ap-accent); }
+    #audion-image-tools-tree .ap-choice[aria-pressed="true"] { background: var(--ap-accentTint); color: var(--ap-accent); border-color: var(--ap-focus); }
+    #audion-image-tools-tree .ap-primary { background: var(--ap-accent); color: var(--ap-accentInk); border-color: var(--ap-accent); }
+    #audion-image-tools-tree .ap-primary:hover { background: var(--ap-accentHover); color: var(--ap-accentInk); border-color: var(--ap-accentHover); }
+    #audion-image-tools-tree .ap-cut {
+      display: inline-block; width: 19px; height: 14px; border: 1px solid currentColor; border-radius: 2px;
+      position: relative; flex: 0 0 auto;
+    }
+    #audion-image-tools-tree .ap-cut::after { content: ""; position: absolute; inset: 0; }
+    #audion-image-tools-tree .ap-cut-vertical::after { inset-inline-end: 50%; border-inline-end: 1px solid currentColor; }
+    #audion-image-tools-tree .ap-cut-horizontal::after { inset-block-end: 50%; border-block-end: 1px solid currentColor; }
+    #audion-image-tools-tree .ap-number-form { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+    #audion-image-tools-tree .ap-number-form label { width: 100%; font-size: 13px; }
+    #audion-image-tools-tree .ap-number {
+      width: 8ch; min-height: 35px; padding: 5px 7px; border: 1px solid var(--ap-line2); border-radius: 8px;
+      background: var(--ap-field); color: var(--ap-ink); font-variant-numeric: tabular-nums;
+    }
+    #audion-image-tools-tree .ap-parameter { display: grid; gap: 4px; font-size: 12px; color: var(--ap-muted); }
+    #audion-image-tools-tree .ap-input-wide { width: min(100%, 265px); }
+    #audion-image-tools-tree .ap-toggle-option { display: inline-flex; align-items: center; gap: 5px; min-height: 28px; font-size: 13px; }
+    #audion-image-tools-tree .ap-choice-error { color: var(--ap-burn); font-size: 12px; }
+    #audion-image-tools-tree .ap-ready { color: var(--ap-green); }
+    #audion-image-tools-tree .ap-handoff { display: grid; gap: 8px; justify-items: start; }
+    #audion-image-tools-tree :is(.ap-handoff textarea,[data-folder-request]) {
+      width: 100%; min-height: 100px; resize: vertical; padding: 8px; border-radius: 8px; border: 1px solid var(--ap-line2);
+      background: var(--ap-field); color: var(--ap-ink); font: inherit;
+    }
+    #audion-image-tools-tree .ap-handoff textarea:focus-visible { outline: 2px solid var(--ap-focus); outline-offset: 2px; }
+    @media (max-width: 590px) {
+      #audion-image-tools-tree .ap-demo-body { grid-template-columns: minmax(0,1fr); }
+      #audion-image-tools-tree .ap-tree { border-right: 0; border-bottom: 1px solid var(--ap-line); }
+      #audion-image-tools-tree .ap-demo-top { padding: 14px; }
+      #audion-image-tools-tree .ap-flow { padding: 12px; }
+      #audion-image-tools-tree .ap-preview-grid { padding: 5px; }
+    }
+    @media (max-width: 425px) {
+      #audion-image-tools-tree .ap-folders { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (pointer: coarse) {
+      #audion-image-tools-tree :is(button,select,input) { min-height: 44px; }
+      #audion-image-tools-tree :is(.ap-folder-path,.ap-folder-pick) { min-height: 44px; }
+      #audion-image-tools-tree .ap-folder-path { font-size: 16px; }
+      #audion-image-tools-tree .ap-folder-pick { min-width: 44px; }
+      #audion-image-tools-tree .ap-steps > li { grid-template-columns: 44px minmax(0, 1fr) 44px; }
+      #audion-image-tools-tree .ap-steps :is(.ap-reorder,.ap-remove) { min-height: 44px; }
+    }
+  </style>
+
+  <div class="ap-preview-grid viz-dotted-background">
+    <article class="ap-demo" aria-labelledby="audion-tree-demo-title">
+      <header class="ap-demo-top">
+        <p class="ap-brand">Audion Image Tools</p>
+        <h2 id="audion-tree-demo-title">Что сделать с файлами?</h2>
+        <p class="ap-detail" data-intro hidden></p>
+        <div class="ap-folders" role="group" aria-label="Папки задания">
+          <div class="ap-folder">
+            <label class="ap-folder-label" for="audion-tree-input-path">Входная папка</label>
+            <input id="audion-tree-input-path" class="ap-folder-path" type="text" data-route="source" placeholder="Путь к папке" autocomplete="off" spellcheck="false" dir="ltr">
+            <button type="button" class="ap-folder-pick cursor-interaction" data-picker="source-folder" aria-label="Выбрать входную папку" data-tooltip="Выбрать входную папку">
+              <i data-lucide="folder-input" aria-hidden="true">▱</i>
+            </button>
+          </div>
+          <div class="ap-folder">
+            <label class="ap-folder-label" for="audion-tree-output-path">Выходная папка</label>
+            <input id="audion-tree-output-path" class="ap-folder-path" type="text" data-route="target" placeholder="Путь к папке" autocomplete="off" spellcheck="false" dir="ltr">
+            <button type="button" class="ap-folder-pick cursor-interaction" data-picker="target-folder" aria-label="Выбрать выходную папку" data-tooltip="Выбрать выходную папку">
+              <i data-lucide="folder-output" aria-hidden="true">▱</i>
+            </button>
+          </div>
+        </div>
+        <textarea readonly hidden data-folder-request aria-label="Запрос выбора папки для чата"></textarea>
+      </header>
+      <div class="ap-demo-body">
+        <nav class="ap-tree" aria-label="Дерево действий">
+          <p class="ap-small-heading">Дерево действий</p>
+          <div class="ap-source">
+            <label class="ap-detail" for="audion-tree-source">Что обрабатываем</label>
+            <select class="ap-demo-select cursor-interaction" id="audion-tree-source">
+              <option value="image">Изображения</option>
+              <option value="pdf">PDF</option>
+              <option value="office">DOCX / PPTX</option>
+              <option value="all">Весь каталог</option>
+            </select>
+            <p class="ap-detail" id="audion-tree-count" aria-live="polite"></p>
+          </div>
+          <ul id="audion-tree-tree"></ul>
+        </nav>
+        <section class="ap-flow" aria-labelledby="audion-tree-chain-label">
+          <div class="ap-flow-head">
+            <h3 class="ap-small-heading" id="audion-tree-chain-label">Цепочка обработки</h3>
+            <button type="button" class="ap-ghost cursor-interaction" data-example>Пример для печати</button>
+          </div>
+          <ol class="ap-steps" id="audion-tree-steps"></ol>
+          <p class="sr-only" id="audion-tree-step-status" role="status"></p>
+          <div class="ap-question">
+            <div class="ap-question-content" id="audion-tree-question" aria-live="polite"></div>
+            <button type="button" class="ap-ghost ap-back cursor-interaction" data-tree-back hidden>← К дереву</button>
+          </div>
+          <div class="ap-handoff" hidden>
+            <button type="button" class="ap-choice ap-primary cursor-interaction" data-handoff>Передать план агенту</button>
+            <textarea readonly hidden aria-label="План для чата"></textarea>
+          </div>
+        </section>
+      </div>
+    </article>
+  </div>
+
+  <script type="application/json" id="audion-tree-tool-catalog">__AUDION_IMAGE_TOOLS_SEED__</script>
+  <script>
+    (() => {
+      "use strict";
+      const root = document.getElementById("audion-image-tools-tree");
+      const tree = root.querySelector("#audion-tree-tree");
+      const stepList = root.querySelector("#audion-tree-steps");
+      const stepStatus = root.querySelector("#audion-tree-step-status");
+      const prompt = root.querySelector("#audion-tree-question");
+      const intro = root.querySelector("[data-intro]");
+      const folderInputs = root.querySelectorAll(".ap-folder-path");
+      const folderButtons = root.querySelectorAll("[data-picker]");
+      const folderRequest = root.querySelector("[data-folder-request]");
+      const treeBack = root.querySelector("[data-tree-back]");
+      const source = root.querySelector("#audion-tree-source");
+      const count = root.querySelector("#audion-tree-count");
+      const exampleButton = root.querySelector("[data-example]");
+      const handoff = root.querySelector(".ap-handoff");
+      const send = handoff.querySelector("[data-handoff]");
+      const planText = handoff.querySelector("textarea");
+      const seed = JSON.parse(root.querySelector("#audion-tree-tool-catalog").textContent);
+      const sections = seed.sections;
+      const officeSection = sections.find(section => section.id === "office");
+      const operations = Object.fromEntries(sections.flatMap(section => section.actions.map(op => [op.id, op])));
+
+      const guided = {
+        trim_border: ["safety_margin_mm"],
+        smart_crop_white: ["safety_margin_mm"],
+        split_half: ["mode", "orientation", "parts", "rows", "columns"],
+        plotter_size: ["target_mm", "to"],
+        plotter_dpi_only: ["dpi_preset", "to"],
+        images_to_pdf: ["bundle", "mode"],
+        convert_images: ["to"]
+      };
+      const questions = {
+        safety_margin_mm: "Какое поле оставить вокруг изображения?",
+        orientation: "В каком направлении разрезать?",
+        parts: "На сколько частей разрезать?",
+        target_mm: "Какая ширина рулона?",
+        bundle: "Как собрать PDF?"
+      };
+      const numberChoices = {
+        safety_margin_mm: { choices: [[0, "0 мм · по краю"]], alternate: "Задать поле" },
+        parts: { choices: [[2, "Две части"]], alternate: "Другое количество" },
+        target_mm: { choices: [[1050, "1050 мм"]], alternate: "Другой размер" }
+      };
+      const filters = { image: ["image"], pdf: ["pdf"], office: ["docx", "pptx"], all: ["image", "pdf", "docx", "pptx"] };
+      const sectionGlyphs = {
+        "repeat-2": "⇄", "file-type": "▤", files: "▥", "rotate-cw-square": "↻", crop: "⌗",
+        scaling: "⤢", "ruler-dimension-line": "↔", palette: "◉", images: "▧", sticker: "◇"
+      };
+
+      function element(tag, className, content) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (content !== undefined) node.textContent = content;
+        return node;
+      }
+
+      function button(text, className, activate) {
+        const node = element("button", className + " cursor-interaction", text);
+        node.type = "button";
+        node.addEventListener("click", activate);
+        return node;
+      }
+
+      function example() {
+        const formats = operations.plotter_size.fields.find(field => field.id === "to");
+        return [
+          makeStep("trim_border", { safety_margin_mm: 0 }),
+          makeStep("split_half", { mode: "strips", parts: 2 }),
+          makeStep("plotter_size", formats ? { to: formats.default } : {})
+        ];
+      }
+
+      function makeStep(id, values = {}) {
+        const step = { id, values: { ...values } };
+        if (id === "plotter_size") {
+          const side = operations[id].fields.find(field => field.id === "side");
+          if (side?.options && !side.options.some(option => option.value === step.values.side)) step.values.side = side.default;
+        }
+        return step;
+      }
+
+      function initialBranch(inputType) {
+        return inputType === "office" ? officeSection?.id ?? "" : "";
+      }
+
+      let state = {
+        source: seed.source, branch: initialBranch(seed.source), steps: seed.steps.map(step => makeStep(step.id, step.values)),
+        step: -1, question: "", folders: { ...seed.folders }
+      };
+      let alternate = false;
+      let sending = false;
+      let stepDrag = null;
+
+      function asList(value) {
+        return Array.isArray(value) ? value : [value];
+      }
+
+      function matches(condition, values) {
+        if (!condition || typeof condition !== "object") return true;
+        if (Array.isArray(condition.all)) return condition.all.every(item => matches(item, values));
+        if (Array.isArray(condition.any)) return condition.any.some(item => matches(item, values));
+        const key = condition.field || condition.id;
+        if (!key) return true;
+        const actual = values[key] ?? condition.default;
+        if ("equals" in condition) return asList(condition.equals).includes(actual);
+        if ("not_equals" in condition) return !asList(condition.not_equals).includes(actual);
+        if ("in" in condition) return asList(actual).some(value => asList(condition.in).includes(value));
+        if ("not_in" in condition) return !asList(actual).some(value => asList(condition.not_in).includes(value));
+        if ("contains" in condition) return asList(condition.contains).some(value => asList(actual).includes(value));
+        if ("contains_any" in condition) return asList(condition.contains_any).some(value => asList(actual).includes(value));
+        if ("not_contains" in condition) return asList(condition.not_contains).every(value => !asList(actual).includes(value));
+        if ("not_contains_any" in condition) return asList(condition.not_contains_any).every(value => !asList(actual).includes(value));
+        if ("contains_all" in condition) return asList(condition.contains_all).every(value => asList(actual).includes(value));
+        return true;
+      }
+
+      function liveFields(step) {
+        const fields = operations[step.id].fields;
+        const values = { ...Object.fromEntries(fields.map(field => [field.id, field.default])), ...step.values };
+        return fields.filter(field =>
+          (!field.visible_if || matches(field.visible_if, values)) &&
+          (!field.visible_if_any || field.visible_if_any.some(condition => matches(condition, values))) &&
+          (!field.hidden_if || !matches(field.hidden_if, values)) &&
+          (!field.disabled_if || !matches(field.disabled_if, values)) &&
+          (!field.disabled_if_any || !field.disabled_if_any.some(condition => matches(condition, values))) &&
+          (!field.enabled_if || matches(field.enabled_if, values))
+        );
+      }
+
+      function pending(step) {
+        const fields = liveFields(step);
+        const suggested = guided[step.id] ?? fields.slice(0, 1).map(field => field.id);
+        return fields.find(field => (field.required || suggested.includes(field.id)) && !Object.hasOwn(step.values, field.id))?.id ?? "";
+      }
+
+      function fieldForCustomChoice(step, field) {
+        const presets = field.options.filter(option => option.value !== "custom");
+        if (!presets.length) return "";
+        const presetFields = new Set(presets.flatMap(option => {
+          const withPreset = { ...step, values: { ...step.values, [field.id]: option.value } };
+          return liveFields(withPreset).map(candidate => candidate.id);
+        }));
+        const customFields = liveFields(step).filter(candidate => !presetFields.has(candidate.id));
+        return customFields.find(candidate => !Object.hasOwn(step.values, candidate.id))?.id ?? customFields[0]?.id ?? "";
+      }
+
+      function remember() {
+        folderRequest.hidden = true;
+        const snapshot = { privateContent: { audionImageToolsTree: { revision: seed.revision, state } } };
+        if (new TextEncoder().encode(JSON.stringify(snapshot)).length < 16 * 1024) {
+          window.openai?.setWidgetState?.(snapshot)?.catch(() => {});
+        }
+      }
+
+      function fromSaved(saved) {
+        const record = saved?.privateContent?.audionImageToolsTree;
+        return record?.revision === seed.revision && restoreState(record.state);
+      }
+
+      function restoreState(value) {
+        if (!Array.isArray(value?.steps)) return false;
+        // Keep the current form when the host echoes its saved state.
+        if (JSON.stringify(value) === JSON.stringify(state)) return false;
+        const steps = [];
+        for (const step of value.steps) {
+          const id = step?.id;
+          if (!Object.hasOwn(operations, id) || !step?.values || typeof step.values !== "object") return false;
+          const values = Object.fromEntries(Object.entries(step.values).filter(([key]) => operations[id].fields.some(field => field.id === key)));
+          steps.push(makeStep(id, values));
+        }
+        state = {
+          ...value,
+          steps,
+          source: Object.hasOwn(filters, value.source) ? value.source : seed.source,
+          branch: sections.some(section => section.id === value.branch) ? value.branch : "",
+          folders: Object.fromEntries(Object.entries(seed.folders).map(([role, path]) => [
+            role, typeof value.folders?.[role] === "string" ? value.folders[role] : path
+          ]))
+        };
+        if (state.step === -1) state.question = "";
+        else if (!state.steps[state.step] || !liveFields(state.steps[state.step]).some(field => field.id === state.question)) selectPending();
+        alternate = false;
+        return true;
+      }
+
+      function selectPending() {
+        state.step = state.steps.findIndex(step => pending(step));
+        state.question = state.step < 0 ? "" : pending(state.steps[state.step]);
+      }
+
+      function openStep(index) {
+        const step = state.steps[index];
+        state.step = index;
+        state.question = pending(step) || guided[step.id]?.[0] || liveFields(step)[0]?.id || "";
+        alternate = false;
+      }
+
+      function removeSteps(match) {
+        state.steps = state.steps.filter((step, index) => !match(step, index));
+        selectPending();
+        alternate = false;
+      }
+
+      function decorativeIcon(name, className, fallback) {
+        const icon = element("span", className);
+        icon.setAttribute("aria-hidden", "true");
+        const glyph = element("i", "", fallback);
+        glyph.dataset.lucide = name;
+        icon.append(glyph);
+        return icon;
+      }
+
+      function quickIcon() {
+        return decorativeIcon("zap", "ap-quick", "⚡︎");
+      }
+
+      function paintIcons() {
+        globalThis.lucide?.createIcons?.({ attrs: { width: 14, height: 14 } });
+      }
+
+      function visibleActions(section) {
+        const includesOffice = state.source === "office" || state.source === "all";
+        if (!includesOffice && section === officeSection) return [];
+        const actions = !includesOffice && officeSection
+          ? section.actions.concat(officeSection.actions.filter(op => op.original_section === section.id))
+          : section.actions;
+        return actions.filter(op => op.media.some(kind => filters[state.source].includes(kind)));
+      }
+
+      function renderTree() {
+        tree.replaceChildren();
+        treeBack.hidden = state.step < 0 && !state.branch;
+        source.value = state.source;
+        let actionCount = 0;
+        for (const section of sections) {
+          const actions = visibleActions(section);
+          if (!actions.length) continue;
+          actionCount += actions.length;
+          const item = element("li");
+          const expanded = state.branch === section.id;
+          const branchId = "audion-tree-branch-" + section.id;
+          const head = button("", "ap-tree-group", () => {
+            state.branch = expanded ? "" : section.id;
+            renderTree();
+            tree.querySelector('[aria-controls="' + branchId + '"]').focus();
+            paintIcons();
+            remember();
+          });
+          head.setAttribute("aria-expanded", String(expanded));
+          head.setAttribute("aria-controls", branchId);
+          head.append(
+            decorativeIcon(section.icon, "ap-group-icon", sectionGlyphs[section.icon] ?? "▦"),
+            element("span", "ap-group-label", section.label),
+            decorativeIcon(expanded ? "chevron-down" : "chevron-right", "ap-chevron", expanded ? "⌄" : "›")
+          );
+          item.append(head);
+          const leafList = element("ul", "ap-branch");
+          leafList.id = branchId;
+          leafList.hidden = !expanded;
+          for (const op of actions) {
+            const id = op.id;
+            const leaf = element("li");
+            const added = state.steps.findIndex(step => step.id === id);
+            const leafButton = button("", "ap-leaf", () => {
+              if (added < 0) {
+                state.steps.push(makeStep(id));
+                openStep(state.steps.length - 1);
+              } else {
+                removeSteps(step => step.id === id);
+              }
+              updatePlan(id);
+            });
+            leafButton.dataset.operation = id;
+            leafButton.setAttribute("aria-pressed", String(added >= 0));
+            const label = element("span", "ap-leaf-label");
+            if (op.direct) {
+              label.append(quickIcon());
+              leafButton.setAttribute("aria-label", op.name + ", быстрое действие");
+            }
+            label.append(element("span", "", op.name));
+            leafButton.append(label);
+            const mark = element("span", "ap-add", added < 0 ? "+" : "✓");
+            mark.setAttribute("aria-hidden", "true");
+            leafButton.append(mark);
+            leaf.append(leafButton);
+            leafList.append(leaf);
+          }
+          item.append(leafList);
+          tree.append(item);
+        }
+        const noun = new Intl.PluralRules("ru").select(actionCount);
+        count.textContent = actionCount + " " + ({ one: "действие", few: "действия", many: "действий" }[noun] || "действий");
+      }
+
+      function detail(step) {
+        const values = step.values;
+        const operation = operations[step.id];
+        if (operation.direct) return "Быстрое действие";
+        if (step.id === "split_half" && values.mode !== "grid") {
+          const direction = values.orientation === "vertical" ? "вертикальный рез" :
+            values.orientation === "horizontal" ? "горизонтальный рез" : "";
+          const count = values.parts === 2 ? "Две части" : values.parts ? "Частей " + values.parts : "";
+          return [count, direction].filter(Boolean).join(" · ") || "Направление и число частей";
+        }
+        if (step.id === "plotter_size") {
+          return [values.side === "long" ? "Длинная сторона" : "Короткая сторона",
+            values.target_mm ? values.target_mm + " мм" : "",
+            values.to ? asList(values.to).join(", ").toUpperCase() : ""].filter(Boolean).join(" · ");
+        }
+        if (step.id === "trim_border" || step.id === "smart_crop_white") {
+          return values.safety_margin_mm === undefined ? "Защитное поле" : values.safety_margin_mm + " мм поля";
+        }
+        const selected = liveFields(step).filter(field => Object.hasOwn(values, field.id))
+          .map(field => asList(values[field.id]).map(value => field.options?.find(item => item.value === value)?.label || value).join(", "))
+          .filter(Boolean).slice(0, 3);
+        return selected.join(" · ") || "Выбор параметров";
+      }
+
+      function moveStep(from, to) {
+        if (from === to || !state.steps[from] || to < 0 || to >= state.steps.length) return;
+        const active = state.steps[state.step];
+        const [moved] = state.steps.splice(from, 1);
+        state.steps.splice(to, 0, moved);
+        state.step = state.steps.indexOf(active);
+        renderSteps();
+        if (state.step < 0) renderQuestion();
+        if (!planText.hidden) planText.value = planMessage();
+        paintIcons();
+        stepList.children[to].querySelector(".ap-reorder").focus();
+        stepStatus.textContent = `«${operations[moved.id].name}» теперь шаг ${to + 1} из ${state.steps.length}.`;
+        remember();
+      }
+
+      function clearStepDrag() {
+        if (!stepDrag) return;
+        const { handle, row, marker, pointerId } = stepDrag;
+        stepDrag = null;
+        delete row.dataset.dragging;
+        if (marker) delete marker.dataset.drop;
+        if (handle.hasPointerCapture(pointerId)) handle.releasePointerCapture(pointerId);
+      }
+
+      function previewStepDrag(event) {
+        if (stepDrag?.pointerId !== event.pointerId) return;
+        const { row, startY, from, marker } = stepDrag;
+        if (!row.hasAttribute("data-dragging") && Math.abs(event.clientY - startY) < 5) return;
+        row.dataset.dragging = "";
+        const rows = [...stepList.children].filter(other => other !== row);
+        const { left, right } = stepList.getBoundingClientRect();
+        const inColumn = event.clientX >= left && event.clientX <= right;
+        const next = inColumn ? rows.findIndex(other => {
+          const box = other.getBoundingClientRect();
+          return event.clientY < box.top + box.height / 2;
+        }) : from;
+        const to = next < 0 ? rows.length : next;
+        if (to === stepDrag.to) return;
+        if (marker) delete marker.dataset.drop;
+        stepDrag.to = to;
+        stepDrag.marker = to === from ? null : (rows[next] ?? rows.at(-1));
+        if (stepDrag.marker) stepDrag.marker.dataset.drop = next < 0 ? "after" : "before";
+      }
+
+      function endStepDrag(event) {
+        if (stepDrag?.pointerId !== event.pointerId) return;
+        const drop = event.type === "pointerup";
+        if (drop) previewStepDrag(event);
+        const { from, to } = stepDrag;
+        clearStepDrag();
+        if (drop) moveStep(from, to);
+      }
+
+      function stepHandle(row, index, name) {
+        const handle = element("button", "ap-ghost ap-reorder cursor-interaction");
+        handle.type = "button";
+        handle.disabled = state.steps.length < 2;
+        handle.setAttribute("aria-label", `Переместить шаг ${index + 1} «${name}»`);
+        handle.setAttribute("aria-keyshortcuts", "ArrowUp ArrowDown");
+        handle.dataset.tooltip = "Перетащи шаг или используй стрелки ↑ и ↓";
+        handle.append(decorativeIcon("grip-vertical", "ap-reorder-icon", "⠿"));
+        handle.addEventListener("pointerdown", event => {
+          if (stepDrag || !event.isPrimary || event.button !== 0 || handle.disabled) return;
+          handle.focus({ preventScroll: true });
+          handle.setPointerCapture(event.pointerId);
+          stepDrag = { row, handle, pointerId: event.pointerId, startY: event.clientY, from: index, to: index, marker: null };
+        });
+        handle.addEventListener("keydown", event => {
+          if (event.key === "Escape" && stepDrag) {
+            event.preventDefault();
+            clearStepDrag();
+          }
+          if (stepDrag || (event.key !== "ArrowUp" && event.key !== "ArrowDown")) return;
+          event.preventDefault();
+          moveStep(index, index + (event.key === "ArrowUp" ? -1 : 1));
+        });
+        return handle;
+      }
+
+      function renderSteps() {
+        clearStepDrag();
+        stepStatus.textContent = "";
+        stepList.replaceChildren();
+        state.steps.forEach((step, index) => {
+          const row = element("li");
+          const main = button("", "ap-step-button", () => {
+            openStep(index);
+            updatePlan();
+          });
+          if (index === state.step) main.setAttribute("aria-current", "step");
+          const number = element("span", "ap-step-number", index + 1);
+          number.setAttribute("aria-hidden", "true");
+          const copy = element("span", "ap-step-copy");
+          const name = element("span", "ap-step-name");
+          if (operations[step.id].direct) name.append(quickIcon());
+          name.append(element("span", "", operations[step.id].name));
+          copy.append(name, element("span", "ap-detail", detail(step)));
+          main.append(number, copy);
+          const remove = button("×", "ap-ghost ap-remove", () => {
+            removeSteps((_, stepIndex) => stepIndex === index);
+            updatePlan();
+          });
+          remove.setAttribute("aria-label", "Убрать из цепочки «" + operations[step.id].name + "»");
+          row.append(stepHandle(row, index, operations[step.id].name), main, remove);
+          stepList.append(row);
+        });
+      }
+
+      function applyChoice(field, value) {
+        const step = state.steps[state.step];
+        step.values[field.id] = value;
+        const custom = field.kind === "radio" && value === "custom" ? fieldForCustomChoice(step, field) : "";
+        const next = custom || pending(step);
+        if (next) state.question = next;
+        else selectPending();
+        alternate = false;
+        updatePlan();
+      }
+
+      function sideControls(step) {
+        const group = element("div", "ap-options");
+        group.setAttribute("role", "group");
+        group.setAttribute("aria-label", "Сторона под ширину рулона");
+        group.append(element("span", "ap-detail", "Сторона"));
+        const choices = operations.plotter_size.fields.find(field => field.id === "side")?.options ?? [];
+        for (const option of choices) {
+          const pick = button(option.label, "ap-choice", () => {
+            step.values.side = option.value;
+            for (const item of group.querySelectorAll("button")) {
+              item.setAttribute("aria-pressed", String(item.dataset.side === option.value));
+            }
+            renderSteps();
+            paintIcons();
+            planText.hidden = true;
+            remember();
+          });
+          pick.dataset.side = option.value;
+          pick.setAttribute("aria-pressed", String(step.values.side === option.value));
+          group.append(pick);
+        }
+        return group;
+      }
+
+      function parameterPicker(fields, active) {
+        const label = element("label", "ap-parameter", "Параметр");
+        const select = element("select", "ap-demo-select cursor-interaction");
+        for (const field of fields) {
+          const option = element("option", "", field.label);
+          option.value = field.id;
+          select.append(option);
+        }
+        select.value = active.id;
+        select.addEventListener("change", () => {
+          state.question = select.value;
+          alternate = false;
+          renderQuestion();
+          prompt.querySelector("select")?.focus();
+          remember();
+        });
+        label.append(select);
+        return label;
+      }
+
+      function renderMultiselect(field, value) {
+        const form = element("form", "ap-options");
+        for (const option of field.options) {
+          const label = element("label", "ap-toggle-option cursor-interaction");
+          const input = element("input");
+          input.type = "checkbox";
+          input.checked = asList(value).includes(option.value);
+          input.dataset.option = JSON.stringify(option.value);
+          label.append(input, element("span", "", option.label));
+          form.append(label);
+        }
+        const submit = element("button", "ap-choice ap-primary cursor-interaction", "Принять");
+        submit.type = "submit";
+        const error = element("span", "ap-choice-error");
+        error.setAttribute("role", "alert");
+        form.append(submit, error);
+        form.addEventListener("submit", event => {
+          event.preventDefault();
+          const values = [...form.querySelectorAll("input:checked")].map(input => JSON.parse(input.dataset.option));
+          if (values.length < field.min_selected) error.textContent = "Выбери не меньше " + field.min_selected + " вариантов";
+          else applyChoice(field, values);
+        });
+        return form;
+      }
+
+      function valueForm(field, value) {
+        const form = element("form", "ap-number-form");
+        const label = element("label", "", field.label);
+        label.htmlFor = "audion-tree-value";
+        const isNumber = ["number", "slider", "quality"].includes(field.kind);
+        const input = element("input", "ap-number" + (isNumber ? "" : " ap-input-wide"));
+        input.id = label.htmlFor;
+        input.type = isNumber ? "number" : "text";
+        input.required = field.required || (isNumber && alternate);
+        input.value = value ?? "";
+        if (isNumber) {
+          if (field.min !== undefined) input.min = field.min;
+          if (field.max !== undefined) input.max = field.max;
+          input.step = field.whole ? 1 : "any";
+        }
+        if (field.kind === "rgb_color") {
+          input.pattern = "\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*";
+          input.placeholder = "R,G,B";
+        }
+        const submit = element("button", "ap-choice ap-primary cursor-interaction", "Принять");
+        submit.type = "submit";
+        form.append(label, input, submit);
+        form.addEventListener("submit", event => {
+          event.preventDefault();
+          if (input.reportValidity()) applyChoice(field, isNumber && input.value !== "" ? input.valueAsNumber : input.value);
+        });
+        return form;
+      }
+
+      function renderIntro() {
+        intro.hidden = state.steps.length > 0;
+        if (intro.hidden) return;
+        const notes = ["Добавляй шаги и переставляй их за ручку слева."];
+        if (filters[state.source].includes("image")) {
+          const convert = operations.convert_images;
+          const formats = convert?.fields.find(field => field.id === "to" && field.kind === "checkboxes");
+          if (formats?.options?.length > 1) {
+            notes.push(`В шаге «${convert.name}» можно выбрать несколько форматов сразу.`);
+          }
+          const pdf = operations.images_to_pdf;
+          if (convert && pdf) {
+            notes.push(`Чтобы из тех же картинок получить ещё и PDF, добавь «${pdf.name}».`);
+          }
+        }
+        intro.textContent = notes.join(" ");
+      }
+
+      function renderQuestion() {
+        prompt.replaceChildren();
+        if (state.step < 0) {
+          const ready = planReady();
+          const title = element("h3", ready ? "ap-ready" : "", ready ? "План готов" : "Выбери действие в дереве");
+          prompt.append(title);
+          if (ready) {
+            const parts = state.steps.find(step => step.id === "split_half")?.values.parts;
+            const width = state.steps.find(step => step.id === "plotter_size")?.values.target_mm;
+            if (parts && width) prompt.append(element("p", "ap-detail", "Частей на изображение " + parts + " · ширина " + width + " мм"));
+          }
+          return;
+        }
+        const step = state.steps[state.step];
+        const available = liveFields(step);
+        const fields = available.filter(field => step.id !== "plotter_size" || field.id !== "side");
+        const field = fields.find(field => field.id === state.question);
+        if (!field) {
+          prompt.append(element("h3", "ap-ready", operations[step.id].name + " · в цепочке"));
+          return;
+        }
+        const title = step.id === "images_to_pdf" && field.id === "mode"
+          ? "Как хранить картинки внутри PDF?" : questions[field.id] || field.label;
+        prompt.append(element("h3", "", title));
+        if (step.id === "plotter_size" && field.id === "target_mm" && available.some(field => field.id === "side")) {
+          prompt.append(sideControls(step));
+        }
+        const value = step.values[field.id] ?? field.default;
+        if (field.kind === "checkboxes") {
+          prompt.append(renderMultiselect(field, value));
+          if (fields.length > 1) prompt.append(parameterPicker(fields, field));
+          return;
+        }
+        const number = numberChoices[field.id];
+        const choices = number ? number.choices.filter(([value]) =>
+          (field.min === undefined || value >= field.min) && (field.max === undefined || value <= field.max))
+          : (field.kind === "checkbox"
+          ? [[true, "Да"], [false, "Нет"]]
+          : (field.options ?? []).map(option => [option.value, option.label]));
+        const options = element("div", "ap-options");
+        for (const [index, [choice, label]] of choices.entries()) {
+          let choiceLabel = label;
+          if (step.id === "split_half" && field.id === "orientation" && step.values.parts === 2) {
+            choiceLabel = choice === "vertical" ? "Слева и справа" : "Сверху и снизу";
+          } else if (step.id === "images_to_pdf" && field.id === "bundle") {
+            choiceLabel = { all: "Один общий PDF", files: "По PDF на картинку", folders: "По PDF на папку" }[choice] || label;
+          }
+          const highlighted = choice === value || (number && index === 0 && !Object.hasOwn(step.values, field.id));
+          const pick = button("", "ap-choice" + (highlighted ? " ap-primary" : ""), () => applyChoice(field, choice));
+          if (step.id === "split_half" && field.id === "orientation") {
+            const shape = element("span", "ap-cut ap-cut-" + choice);
+            shape.setAttribute("aria-hidden", "true");
+            pick.append(shape);
+          }
+          pick.append(element("span", "", choiceLabel));
+          options.append(pick);
+        }
+        if (choices.length && (number || field.kind === "quality") && !alternate) {
+          const custom = button(number?.alternate || "Своё значение", "ap-choice", () => {
+            alternate = true;
+            renderQuestion();
+            prompt.querySelector("input").focus();
+          });
+          options.append(custom);
+        }
+        if (options.childElementCount) prompt.append(options);
+        if (!choices.length || alternate) prompt.append(valueForm(field, value));
+        if (fields.length > 1) prompt.append(parameterPicker(fields, field));
+      }
+
+      function planReady() {
+        return state.steps.length > 0 && !state.steps.some(pending);
+      }
+
+      function renderHandoff() {
+        handoff.hidden = !planReady();
+        send.disabled = sending;
+        send.textContent = typeof window.openai?.sendFollowUpMessage === "function" ? "Передать план агенту" : "Показать план для чата";
+        for (const button of folderButtons) button.disabled = sending;
+      }
+
+      function renderFolders() {
+        for (const input of folderInputs) input.value = state.folders[input.dataset.route];
+      }
+
+      function updateFolder(input) {
+        // “Copy as path” on Windows puts double quotes around the path.
+        state.folders[input.dataset.route] = input.value.trim().replace(/^"(.*)"$/, "$1");
+        if (!planText.hidden) planText.value = planMessage();
+        folderRequest.hidden = true;
+      }
+
+      function selectedPlan() {
+        return {
+          catalog_version: seed.version,
+          ...Object.fromEntries(Object.entries(state.folders).filter(([, path]) => path)),
+          steps: state.steps.map(step => {
+            const fields = liveFields(step).filter(field => Object.hasOwn(step.values, field.id));
+            return { id: step.id, values: Object.fromEntries(fields.map(field => [field.id, step.values[field.id]])) };
+          })
+        };
+      }
+
+      function showCopy(field, text) {
+        field.value = text;
+        field.hidden = false;
+        field.focus();
+        field.select();
+      }
+
+      function planMessage() {
+        return "Мой выбор действий в Audion Image Tools.\n" + JSON.stringify(selectedPlan(), null, 2);
+      }
+
+      async function sendOrShow(message, field, text = message.prompt) {
+        if (sending) return;
+        if (typeof window.openai?.sendFollowUpMessage === "function") {
+          sending = true;
+          renderHandoff();
+          try {
+            await window.openai.sendFollowUpMessage(message);
+            return;
+          } catch {
+            // The same request can be copied into the chat if the host cannot send it.
+          } finally {
+            sending = false;
+            renderHandoff();
+          }
+        }
+        showCopy(field, text);
+      }
+
+      function handOffPlan() {
+        if (handoff.hidden) return;
+        const text = planMessage();
+        return sendOrShow({ prompt: text, title: "Передать план Audion Image Tools" }, planText);
+      }
+
+      function pickFolder(button) {
+        const title = button.getAttribute("aria-label");
+        const text = title + " в Audion Image Tools.";
+        const context = {
+          kind: "audion-image-tools-action-tree", action: "pick_path", picker: button.dataset.picker, state: structuredClone(state)
+        };
+        folderRequest.hidden = true;
+        return sendOrShow({ prompt: text, title, context }, folderRequest, text + "\n" + JSON.stringify(context, null, 2));
+      }
+
+      function renderPlan() {
+        exampleButton.hidden = state.steps.length > 0 || !["trim_border", "split_half", "plotter_size"].every(id => Object.hasOwn(operations, id));
+        renderIntro();
+        renderFolders();
+        renderTree();
+        renderSteps();
+        renderQuestion();
+        planText.hidden = true;
+        folderRequest.hidden = true;
+        renderHandoff();
+        paintIcons();
+      }
+
+      function updatePlan(operation = "") {
+        renderPlan();
+        const leaf = operation && tree.querySelector('[data-operation="' + CSS.escape(operation) + '"]');
+        const focus = leaf || (prompt.querySelector("button, input, select") ?? (!handoff.hidden ? send : source));
+        focus.focus({ preventScroll: Boolean(leaf) });
+        remember();
+      }
+
+      treeBack.addEventListener("click", () => {
+        state.branch = "";
+        state.step = -1;
+        state.question = "";
+        alternate = false;
+        renderPlan();
+        source.focus({ preventScroll: true });
+        source.scrollIntoView({ block: "start" });
+        remember();
+      });
+
+      send.addEventListener("click", handOffPlan);
+      for (const input of folderInputs) {
+        input.addEventListener("input", () => updateFolder(input));
+        input.addEventListener("change", () => {
+          updateFolder(input);
+          input.value = state.folders[input.dataset.route];
+          remember();
+        });
+      }
+      for (const button of folderButtons) button.addEventListener("click", () => pickFolder(button));
+      window.addEventListener("pointermove", previewStepDrag);
+      for (const eventName of ["pointerup", "pointercancel", "lostpointercapture"]) {
+        window.addEventListener(eventName, endStepDrag);
+      }
+      window.addEventListener("blur", clearStepDrag);
+      source.addEventListener("change", () => {
+        state.source = source.value;
+        state.branch = initialBranch(state.source);
+        renderIntro();
+        renderTree();
+        paintIcons();
+        remember();
+      });
+      exampleButton.addEventListener("click", () => {
+        if (state.steps.length) return;
+        state.steps = example();
+        state.source = "image";
+        state.branch = "crop";
+        openStep(1);
+        updatePlan();
+      });
+      window.addEventListener("openai:set_globals", event => {
+        if (fromSaved(event.detail?.globals?.widgetState)) {
+          renderPlan();
+        } else {
+          renderHandoff();
+        }
+      });
+      if (seed.position) restoreState({ ...state, ...seed.position });
+      else {
+        selectPending();
+        if (state.step >= 0) {
+          const selectedId = state.steps[state.step].id;
+          state.branch = sections.find(section => visibleActions(section).some(op => op.id === selectedId))?.id ?? state.branch;
+        }
+      }
+      fromSaved(window.openai?.widgetState);
+      renderPlan();
+    })();
+  </script>
+</div>

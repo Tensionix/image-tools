@@ -1,5 +1,54 @@
 # Changelog
 
+## 3.5.0 — 2026-12-04
+
+- Let users type or paste input and output paths next to the native folder-picker icons in the agent's action tree.
+
+## 3.4.0 — 2026-12-04
+
+- Choose input and output folders in the agent's action tree through the program's native Windows dialogs. Keep the selected steps and their settings when the tree reopens.
+
+## 3.3.1 — 2026-12-04
+
+- Open the custom input in the current action even when it already has a value or another step has pending settings.
+
+## 3.3.0 — 2026-12-04
+
+- Reorder processing steps with mouse, touch or arrow keys while keeping their settings and the active form.
+
+## 3.2.1 — 2026-12-04
+
+- Add section icons to the agent's action tree and align expand chevrons with the markers for adding and selecting actions.
+
+## 3.2.0 — 2026-12-04
+
+- Export JPG, PNG and TIFF together from Fit to roll and DPI in the app and agent's action tree. Keep single-format output directly in the Target.
+- Clarify the Russian label for compressing embedded images in DOCX and PPTX.
+- Explain how to combine steps, choose multiple conversion formats, and build PDFs from the same images in the agent's action tree.
+
+## 3.1.2 — 2026-12-04
+
+- Group DOCX and PPTX actions immediately after PDF in the agent's action tree, with image compression first.
+
+## 3.1.1 — 2026-12-04
+
+- Let users tap a selected action again to remove it directly from the action tree.
+- Add a way back from an action's settings to the tree while keeping the processing plan.
+- Clarify the label of the file-type selector.
+- Accept the same whole-number dimensions in the action tree as on the command line.
+
+## 3.1.0 — 2026-12-04
+
+- Show an interactive action tree in supported agent chats using the installed program's catalogue. Let the user choose a sequence and send the selected settings back to the chat.
+
+## 3.0.3 — 2026-12-04
+
+- Put both crop operations in the top-level Crop section and move image and frame splitting into Transform.
+
+## 3.0.2 — 2026-12-04
+
+- Make the separate-PDF mode produce one PDF per source image, including images in the same folder. Keep one PDF per folder as a separate choice.
+
 ## 3.0.1 — 2026-10-29
 
 The new logos of Audion and Tensionix, and quieter buttons in the dark themes.

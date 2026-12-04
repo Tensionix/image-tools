@@ -207,9 +207,9 @@ version: 3.0.0
 url: https://github.com/PowerShell/MMI
 
 Component: Microsoft.NETCore.App.Runtime.win-x64
-Version/profile: 10.0.14
+Version/profile: 10.0.15
 Method: upstream_pin
-version: 10.0.14
+version: 10.0.15
 url: https://github.com/dotnet/dotnet
 
 Component: Microsoft.PowerShell.Commands.Diagnostics
@@ -309,10 +309,10 @@ version: 13.0.4
 url: https://github.com/JamesNK/Newtonsoft.Json
 
 Component: pikepdf
-Version/profile: 10.17.0
+Version/profile: 10.18.3
 Method: upstream_pin
-version: 10.17.0
-url: https://pypi.org/project/pikepdf/10.17.0/
+version: 10.18.3
+url: https://pypi.org/project/pikepdf/10.18.3/
 
 Component: pymupdf
 Version/profile: 1.28.2

@@ -371,7 +371,7 @@ def build_parser() -> argparse.ArgumentParser:
     images_to_pdf.add_argument('--input', required=True)
     images_to_pdf.add_argument('--output', required=True)
     images_to_pdf.add_argument('--mode', default='lossless', choices=list(PDF_EXPORT_MODES))
-    images_to_pdf.add_argument('--bundle', default='all', choices=['all', 'folders'])
+    images_to_pdf.add_argument('--bundle', default='all', choices=['all', 'folders', 'files'])
     images_to_pdf.add_argument('--dpi', type=parse_pdf_dpi, default=None, help='Override image DPI for PDF page size (1-1200)')
     images_to_pdf.add_argument('--preserve-icc', type=parse_bool, default=pdf_embed_defaults.get('preserve_input_images', True))
     images_to_pdf.add_argument('--log-dir', default='logs')

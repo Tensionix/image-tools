@@ -948,6 +948,22 @@ def cmd_pdf_export(args) -> int:
     return 0
 
 
+def _pdf_targets_per_file(input_path: Path, output_dir: Path, files: list[Path]) -> dict[Path, list[Path]]:
+    relative_paths = [_relative_output_path(input_path, src) for src in files]
+    reserved = {output_dir / parent for path in relative_paths for parent in path.parents}
+    targets: dict[Path, list[Path]] = {}
+    for src, relative in zip(files, relative_paths):
+        base = output_dir / relative.with_suffix('.pdf')
+        target = base
+        index = 2
+        while target in reserved or target.is_dir():
+            target = base.with_stem(f'{base.stem}_{index}')
+            index += 1
+        reserved.add(target)
+        targets[target] = [src]
+    return targets
+
+
 def cmd_images_to_pdf(args) -> int:
     input_path = Path(args.input)
     output_path = Path(args.output)
@@ -955,36 +971,38 @@ def cmd_images_to_pdf(args) -> int:
     preserve_icc = bool(getattr(args, 'preserve_icc', True))
     dpi = getattr(args, 'dpi', None)
 
-    if bundle in {'folders', 'folder', 'many', 'multiple'}:
+    if bundle in {'files', 'folders', 'folder', 'many', 'multiple'}:
         files = [p for p in discover_inputs(input_path) if p.suffix.lower() != '.pdf']
         if not files:
             raise RuntimeError('No supported images found for PDF export')
         output_dir = output_path.with_suffix('') if output_path.suffix.lower() == '.pdf' else output_path
-        groups: dict[Path, list[Path]] = {}
-        for src in files:
-            groups.setdefault(src.parent, []).append(src)
+        if bundle == 'files':
+            targets = _pdf_targets_per_file(input_path, output_dir, files)
+        else:
+            bundle = 'folders'
+            groups: dict[Path, list[Path]] = {}
+            for src in files:
+                groups.setdefault(src.parent, []).append(src)
+            targets = {}
+            for parent, image_paths in groups.items():
+                rel_parent = _relative_output_path(input_path, image_paths[0]).parent
+                pdf_name = f'{parent.name}.pdf' if rel_parent.parts else 'images.pdf'
+                targets[output_dir / rel_parent / pdf_name] = image_paths
 
-        results = []
-        for parent, image_paths in groups.items():
-            if input_path.is_dir():
-                rel_parent = parent.relative_to(input_path)
-            else:
-                rel_parent = Path()
-            pdf_name = 'images.pdf' if str(rel_parent) in {'', '.'} else f'{parent.name}.pdf'
-            target_pdf = output_dir / rel_parent / pdf_name
-            results.append(
-                images_to_pdf_from_paths(
-                    image_paths,
-                    target_pdf,
-                    mode=args.mode,
-                    preserve_icc=preserve_icc,
-                    dpi=dpi,
-                )
+        results = [
+            images_to_pdf_from_paths(
+                image_paths,
+                target_pdf,
+                mode=args.mode,
+                preserve_icc=preserve_icc,
+                dpi=dpi,
             )
+            for target_pdf, image_paths in targets.items()
+        ]
         payload = {
             'backend': results[0].get('backend', ''),
             'mode': args.mode,
-            'bundle': 'folders',
+            'bundle': bundle,
             'pdf_count': len(results),
             'count': sum(int(item.get('count', 0)) for item in results),
             'outputs': [item.get('output', '') for item in results],

@@ -66,14 +66,14 @@ sections:
   - id: crop
     title: "TRANSFORM"
     title_ru: "ТРАНСФОРМАЦИЯ"
-    about: "Turn, crop, margins"
-    about_ru: "Поворот, обрезка, поля"
+    about: "Turn, margins, split"
+    about_ru: "Поворот, поля, резка"
     icon: rotate-cw-square
     images:
       - {op: rotate_angle, icon: rotate-cw, preview: true}
-      - {op: trim_border, icon: square-dashed, preview: true}
-      - {op: smart_crop_white, icon: crop, preview: true}
       - {op: add_margins, icon: frame, preview: true}
+      - {op: split_half, icon: table-cells-split, preview: true}
+      - {op: split_tiff, icon: layers-2}
     quick:
       - {op: quick_rotate_cw, icon: rotate-cw}
       - {op: quick_rotate_ccw, icon: rotate-ccw}
@@ -81,15 +81,15 @@ sections:
       - {op: quick_flip_h, icon: flip-horizontal-2}
       - {op: quick_flip_v, icon: flip-vertical-2}
 
-  - id: cut
-    title: "CUT"
-    title_ru: "РЕЗКА"
-    about: "One picture into several"
-    about_ru: "Одно на несколько"
-    icon: scissors
+  - id: cut # Retain the section ID used by describe and UI automation.
+    title: "CROP"
+    title_ru: "ОБРЕЗКА"
+    about: "Borders and white fields"
+    about_ru: "Рамки и белые поля"
+    icon: crop
     images:
-      - {op: split_half, icon: table-cells-split, preview: true}
-      - {op: split_tiff, icon: layers-2}
+      - {op: trim_border, icon: square-dashed, preview: true}
+      - {op: smart_crop_white, icon: crop, preview: true}
 
   - id: size
     title: "SIZE"

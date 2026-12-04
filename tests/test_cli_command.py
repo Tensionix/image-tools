@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+import pymupdf
 from PIL import Image
 
 PROJECT = Path(__file__).resolve().parent.parent
@@ -138,11 +139,55 @@ def test_every_format_ticked_is_a_run_of_its_own(stand: Path, pictures: tuple[Pa
     assert any(0.4 <= share <= 0.6 for share in shares), f"the first of two runs is a half of the work: {shares}"
 
 
+@pytest.mark.parametrize(("operation", "settings", "dpi"), [
+    ("plotter_size", ("--set", "side=short", "--set", "target_mm=254"), 20),
+    ("plotter_dpi_only", ("--set", "dpi_preset=custom", "--set", "dpi_custom=450"), 450),
+])
+def test_dpi_is_written_to_every_selected_format(stand: Path, tmp_path: Path, operation: str,
+                                                 settings: tuple[str, ...], dpi: int) -> None:
+    source = tmp_path / "source.png"
+    Image.new("RGB", (300, 200), "blue").save(source, dpi=(96, 96))
+    target = tmp_path / "formats.batch"
+    args = ("run", "--operation", operation, "--source", str(source), *settings)
+    done = cli(stand, *args, "--target", str(target), "--set", "to=jpg,png,tiff")
+    assert done.returncode == 0, done.stdout + done.stderr
+    assert {item.name for item in target.iterdir()} == {"jpg", "png", "tiff"}
+    for folder, kind in (("jpg", "JPEG"), ("png", "PNG"), ("tiff", "TIFF")):
+        (output,) = (target / folder).iterdir()
+        with Image.open(output) as image:
+            assert image.format == kind and image.size == (300, 200)
+            assert image.info["dpi"] == pytest.approx((dpi, dpi), abs=0.02)
+
+    params = tmp_path / "former-params.json"
+    params.write_text(json.dumps({"to": "png"}), encoding="utf-8")
+    single = tmp_path / "single"
+    done = cli(stand, *args, "--target", str(single), "--params", str(params))
+    assert done.returncode == 0, done.stdout + done.stderr
+    assert files(single) == ["source.png"]
+
+
 def test_one_file_may_be_the_source(stand: Path, pictures: tuple[Path, Path]) -> None:
     source, target = pictures
     done = cli(stand, "run", "--operation", "downscale_percent", "--source", str(source / "p0.jpg"), "--target", str(target))
     assert done.returncode == 0, done.stdout[-1500:]
     assert files(target) == ["p0.png"]
+
+
+def test_images_to_pdf_writes_a_pdf_for_each_image(stand: Path, pictures: tuple[Path, Path]) -> None:
+    source, target = pictures
+    Image.new("RGB", (180, 120), "red").save(source / "p0.png", dpi=(96, 96))
+    Image.new("RGB", (180, 120), "blue").save(source / "sub" / "p0.png", dpi=(96, 96))
+
+    done = cli(stand, "run", "--operation", "images_to_pdf", "--source", str(source), "--target", str(target),
+               "--set", "bundle=files", "--set", "mode=jpg90")
+    assert done.returncode == 0, done.stdout[-1500:] + done.stderr[-500:]
+    assert files(target) == [
+        "images/p0.pdf", "images/p0_2.pdf", "images/p1.pdf", "images/p2.pdf", "images/p3.pdf",
+        "images/sub/p0.pdf", "images/sub/p4.pdf", "images/sub/p5.pdf",
+    ]
+    for path in target.rglob("*.pdf"):
+        with pymupdf.open(path) as pdf:
+            assert pdf.page_count == 1, path
 
 
 @pytest.mark.parametrize("args, said", [

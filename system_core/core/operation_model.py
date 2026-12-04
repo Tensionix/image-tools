@@ -229,6 +229,11 @@ def form_values(node: Any, values: dict[str, Any] | None = None) -> dict[str, An
     """The default of every field of the node, what was given over them."""
     filled = {field_id(field): field_default(field) for field in node.fields if field_id(field)}
     filled.update(values or {})
+    for field in node.fields:
+        if field.get("accept_single"):
+            key = field_id(field)
+            if isinstance(filled.get(key), str):
+                filled[key] = [filled[key]]
     return filled
 
 
@@ -506,6 +511,8 @@ def window_field(field: dict[str, Any]) -> dict[str, Any]:
         "whole": is_whole(field, kind),
         "required": bool(field.get("required", False)), "wide": str(field.get("span", "")).lower() in {"full", "wide", "100%"},
     }
+    if field.get("accept_single"):
+        told["accept_single"] = True
     # A slider drawn in what it does - dark to light, grey to colour: its colours from end to end, no words needed.
     if isinstance(field.get("track"), list):
         told["track"] = [str(colour) for colour in field["track"]]

@@ -6,6 +6,7 @@ import shutil
 import subprocess
 import sys
 import threading
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
@@ -545,10 +546,10 @@ def _manifest_cli_runs(root: Path, operation: Any) -> list[tuple[list[str], dict
             run_values[multi_field] = selected_value
             output_key = str(run_values.get('multi_output_key') or 'output_path')
             output_value = run_values.get(output_key)
-            if output_value:
+            if output_value and (len(selected_values) > 1 or run_values.get('multi_subdir_for_single', True)):
                 output_path = Path(str(output_value))
                 suffix = str(selected_value).replace('/', '_').replace('\\', '_')
-                if output_path.suffix:
+                if output_key != 'output_path' and output_path.suffix:
                     run_values[output_key] = str(output_path.parent / suffix / output_path.name)
                 else:
                     run_values[output_key] = str(output_path / suffix)
@@ -665,34 +666,11 @@ def _plotter_dpi_from_values(values: dict[str, Any]) -> int:
     return dpi
 
 
-def build_plotter_dpi_only_cli_args(root: Path, operation: Any) -> list[str]:
-    values = _plotter_dpi_only_values(operation)
-    dpi = _plotter_dpi_from_values(values)
-    args = [
-        *_main_cli_prefix(root),
-        'plotter-dpi-only',
-        '--input',
-        str(values.get('input_path') or 'input'),
-        '--output',
-        str(values.get('output_path') or 'output/plotter_dpi_only'),
-        '--to',
-        str(values.get('to') or 'png'),
-        '--dpi',
-        str(dpi),
-    ]
-    _append_parallel_args(args, values, root)
-    return args
-
-
 def run_plotter_dpi_only(context: JobContext) -> dict[str, Any]:
     values = _plotter_dpi_only_values(context.operation)
     dpi = _plotter_dpi_from_values(values)
-    args = build_plotter_dpi_only_cli_args(context.paths.root, context.operation)
-    context.progress(0.05)
-    exit_code = _run_cli(context, args)
-    context.progress(1.0)
-    if exit_code != 0:
-        raise RuntimeError(f'plotter-dpi-only failed with exit code {exit_code}')
+    operation = replace(context.operation, parameters={**context.operation.parameters, 'dpi': dpi})
+    run_manifest_cli(replace(context, operation=operation))
     return {'dpi': dpi}
 
 

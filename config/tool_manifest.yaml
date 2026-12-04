@@ -1818,15 +1818,20 @@ operation_groups:
             min: 1
             max: 5000
             step: 1
-          - id: to
-            type: "radio"
+          - &plotter_output_formats
+            id: to
+            type: "checkboxes"
             group: "format"
-            label: "Output format"
-            label_ru: "Формат вывода"
-            default: "png"
+            label: "Output formats"
+            label_ru: "Форматы вывода"
+            default: ["png"]
+            min_selected: 1
+            accept_single: true
             options: *pixel_dpi_format_options
         parameters:
           fixed_args: ["plotter-size"]
+          multi_field: "to"
+          multi_subdir_for_single: false
           value_args:
             "--input": "input_path"
             "--output": "output_path"
@@ -1877,14 +1882,16 @@ operation_groups:
             min: 1
             max: 2400
             step: 1
-          - id: to
-            type: "radio"
-            group: "format"
-            label: "Output format"
-            label_ru: "Формат вывода"
-            default: "png"
-            options: *pixel_dpi_format_options
+          - *plotter_output_formats
         parameters:
+          fixed_args: ["plotter-dpi-only"]
+          multi_field: "to"
+          multi_subdir_for_single: false
+          value_args:
+            "--input": "input_path"
+            "--output": "output_path"
+            "--to": "to"
+            "--dpi": "dpi"
           defaults:
             input_path: "input"
             output_path: "output/plotter_dpi_only"
@@ -2510,7 +2517,7 @@ operation_groups:
 
       - id: docs_shrink
         title: "Shrink in documents"
-        title_ru: "Уменьшить в документе"
+        title_ru: "Сжать картинки"
         description: "Shrink the pictures of every DOCX and PPTX of the Source to a limit and recompress them; the copies go into the Target. HARD: a PNG becomes a JPEG - unless it is lighter than the barrier in KB, would come out heavier as a JPEG, or is transparent: a transparent PNG stays a PNG, made smaller when over the limit. With an own limit a PNG small in pixels may stay as it is, and SAFE touches only JPEGs."
         description_ru: "Уменьшить картинки каждого DOCX и PPTX источника до предела и пережать их; копии - в назначение. HARD: PNG становится JPEG - если он не легче барьера в КБ, не вышел бы в JPEG тяжелее и не прозрачный: прозрачный PNG остаётся PNG и уменьшается, если больше предела. Со своим пределом мелкие в пикселях PNG можно оставить как есть, а SAFE трогает только JPEG."
         service: "system_core.services.image_tools_gui:run_documents_cli"
@@ -3125,14 +3132,17 @@ operation_groups:
             group: "output"
             label: "Build"
             label_ru: "Сборка"
-            default: "folders"
+            default: "files"
             options:
               - value: "all"
                 label: "All images into one PDF"
                 label_ru: "Все картинки в один PDF"
+              - value: "files"
+                label: "One PDF per image"
+                label_ru: "В несколько PDF"
               - value: "folders"
                 label: "Separate PDFs by folder"
-                label_ru: "В несколько PDF"
+                label_ru: "По папкам"
           - id: preserve_dpi
             type: "checkbox"
             group: "output"

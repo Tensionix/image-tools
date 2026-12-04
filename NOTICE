@@ -19,3 +19,7 @@ Audion's own code stays under the Apache License 2.0; the distribution as a
 whole - the program together with PyMuPDF - is offered under the terms of the
 GNU AGPL 3.0. Its complete source code is in the repository of the project:
 https://github.com/Tensionix/image-tools
+
+The GNU AGPL 3.0 text is in licenses/LICENSE-AGPL-3.0.txt. The source
+distribution for the included PyMuPDF 1.28.2 is available from the release page.
+https://pypi.org/project/pymupdf/1.28.2/#files
