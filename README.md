@@ -8,14 +8,15 @@
   <a href="https://github.com/Tensionix/image-tools/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/github/license/Tensionix/image-tools?style=flat-square&color=5fd08a&logo=apache&logoColor=white&cacheSeconds=3600"></a>
 </p>
 
-**Version 3.5.0** · 2026-12-04 · 215.8 MB
+**Version 3.8.1** · 2026-12-13 · 216.2 MB
 
-- [Direct download](https://audion.dev/get/image-tools/3.5.0/Audion_Image_Tools_v3.5.0_Full.zip) — unmetered, no rate limits
+- [Direct download](https://dl.audion.dev/image-tools/3.8.1/Audion_Image_Tools_v3.8.1_Full.zip) — unmetered, no rate limits
 - [Project page](https://audion.dev/downloads/image-tools) — every version and how to install
+- [GitHub release](https://github.com/Tensionix/image-tools/releases/tag/v3.8.1)
 
 <p align="center"><img src="docs/screenshot.png" alt="The program window" width="560"></p>
 
-`SHA-256: b2954ebb52011f00d45e58c81423e704e488efa9e38786cefaa99c44421c4714`
+`SHA-256: a73b44048eb56ddfa1b0c4eaabd627e97719b5499226a1971dc110cd15ec542e`
 
 ---
 
