@@ -59,6 +59,13 @@ function MakePictures([int]$count, [int]$width, [int]$height, [string]$prefix) {
 function FilesIn([string]$folder) { @(Get-ChildItem -LiteralPath $folder -Recurse -File -Force -ErrorAction SilentlyContinue) }
 
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
+Add-Type -Name WalkWindow -Namespace AudionImageTools.Test -MemberDefinition @'
+[DllImport("user32.dll")]
+public static extern int GetSystemMetrics(int index);
+
+[DllImport("user32.dll")]
+public static extern bool SetWindowPos(IntPtr window, IntPtr after, int x, int y, int width, int height, uint flags);
+'@
 $auto = [System.Windows.Automation.AutomationElement]
 $failed = 0
 function Say([bool]$ok, [string]$what) {
@@ -173,7 +180,7 @@ function Settled($root, [string]$id, [int]$seconds = 15) {
 }
 function StartWindow {
     $env:AUDION_WALK = '1'
-    try { $process = Start-Process -FilePath $exe -PassThru }
+    try { $process = Start-Process -FilePath $exe -WindowStyle Hidden -PassThru }
     finally { Remove-Item Env:\AUDION_WALK -ErrorAction SilentlyContinue }
     # A window with no button on the taskbar is no "main window" to .NET: it is looked for among the
     # windows of the desktop by the id of its process.
@@ -196,10 +203,18 @@ function CloseWindow($root) {
 try {
     MakePictures 6 640 480 'small_'
     $process = StartWindow
-    $bounds = $root.Current.BoundingRectangle
-    Say ($bounds.Right -le 0 -or $bounds.Bottom -le 0) ("the window of the walk stands off the screen: {0},{1}" -f $bounds.Left, $bounds.Top)
-
     $tab = Find $root 'section_convert' 40
+    $bounds = $root.Current.BoundingRectangle
+    # Windows can bring a newly opened window back onto the desktop. Move only the window of this stand.
+    $desktopLeft = [AudionImageTools.Test.WalkWindow]::GetSystemMetrics(76)
+    if ($bounds.Right -gt $desktopLeft) {
+        $handle = [IntPtr]$root.Current.NativeWindowHandle
+        $left = $desktopLeft - [int][Math]::Ceiling($bounds.Width) - 64
+        # Keep its size, Z-order and activation state.
+        [void][AudionImageTools.Test.WalkWindow]::SetWindowPos($handle, [IntPtr]::Zero, $left, [int]$bounds.Top, 0, 0, 0x0015)
+        $bounds = $root.Current.BoundingRectangle
+    }
+    Say ($bounds.Right -le $desktopLeft) ("the window of the walk stands off the screen: {0},{1}" -f $bounds.Left, $bounds.Top)
     Say ($null -ne $tab) 'the layout is read: the section "convert" is in the window'
 
     # THREADS: the arrows change the number, and the file the engine reads at every run follows it.
@@ -239,11 +254,91 @@ try {
     $until = (Get-Date).AddSeconds(45)
     while ((Get-Date) -lt $until) { $said = TextOf $root 'preview_state'; if ($said -match '^(Посчитано|Worked out)') { break }; Start-Sleep -Milliseconds 500 }
     Say ($said -match '^(Посчитано|Worked out)' -and (FilesIn $out).Count -eq $was) "the preview of the form: <$said>, files in output: $was -> $((FilesIn $out).Count)"
+
+    Press (Find $root 'preview_file_settings' 10)
+    Press (Find $root 'field_scale_mode_percent-50' 5)
+    Start-Sleep -Milliseconds 600
+    Press (Find $root 'preview_next' 5)
+    Start-Sleep -Milliseconds 600
+    Say (IsOn (Find $root 'field_scale_mode_percent-25' 5)) 'a new file uses the common 25 %'
+    Press (Find $root 'field_scale_mode_percent-50' 5)
+    Start-Sleep -Milliseconds 600
+    Press (Find $root 'preview_reset_file_settings' 5)
+    Start-Sleep -Milliseconds 600
+    Say (IsOn (Find $root 'field_scale_mode_percent-25' 5)) 'reset restores the common values for this file'
+    Press (Find $root 'preview_back' 5)
+    Start-Sleep -Milliseconds 600
+    Say (IsOn (Find $root 'field_scale_mode_percent-50' 5)) 'returning to the first file restores its own 50 %'
+    Press (Find $root 'preview_common_settings' 5)
+    Start-Sleep -Milliseconds 600
+    Say ((IsOn (Find $root 'field_scale_mode_percent-25' 5)) -and
+        (TextOf $root 'file_settings_count') -match '\b1$') 'the common form still has 25 % and one file with its own settings'
     $was = (FilesIn $out).Count
     $before = TextOf $root 'StatusText'
     Press (Find $root 'run_downscale_percent')
     $state = WaitOutcome $root 'done' 60 $before
     Say ($state -eq 'done' -and (FilesIn $out).Count -gt $was) "RUN of the form: $state, files in output: $was -> $((FilesIn $out).Count)"
+    $sizes = & $python -I -c "import sys; from pathlib import Path; from PIL import Image; p=Path(sys.argv[1]); print(*(Image.open(p/name).width for name in ('small_000.png', 'small_001.png')))" $out
+    Say ($LASTEXITCODE -eq 0 -and $sizes -eq '320 160') "one batch applies 50 % and 25 % to their files: $sizes"
+
+    # FIT TO ROLL: one file uses its long side and creates both PNG and TIFF.
+    Press (Find $root 'section_dpi')
+    Press (Find $root 'preview_file_settings' 15)
+    Press (Find $root 'field_side_long')
+    Press (Find $root 'field_to_tiff')
+    Press (Find $root 'preview_next')
+    Say ((IsOn (Find $root 'field_side_short')) -and -not (IsOn (Find $root 'field_to_tiff'))) 'the next file keeps the common roll side and format'
+    Press (Find $root 'preview_back')
+    Say ((IsOn (Find $root 'field_side_long')) -and (IsOn (Find $root 'field_to_tiff'))) 'the first file keeps its roll side and two formats'
+    $before = TextOf $root 'StatusText'
+    Press (Find $root 'run_plotter_size')
+    $state = WaitOutcome $root 'done' 60 $before
+    $density = & $python -I -c "import sys; from pathlib import Path; from PIL import Image; p=Path(sys.argv[1]); print(*(round(Image.open(p/name).info['dpi'][0]) for name in ('png/small_000.png', 'tiff/small_000.tiff', 'small_001.png')))" $out
+    Say ($state -eq 'done' -and $LASTEXITCODE -eq 0 -and $density -eq '18 18 14') "roll side and formats reached the batch: $density"
+
+    # DPI: the same file can have a different value in this operation.
+    Press (Find $root 'page_dpi_plotter_dpi_only')
+    Press (Find $root 'preview_file_settings' 15)
+    Press (Find $root 'field_dpi_preset_150')
+    Press (Find $root 'preview_next')
+    Say (IsOn (Find $root 'field_dpi_preset_300')) 'the next file keeps the common 300 DPI'
+    Press (Find $root 'preview_back')
+    Say (IsOn (Find $root 'field_dpi_preset_150')) 'the first file keeps its own 150 DPI'
+    $before = TextOf $root 'StatusText'
+    Press (Find $root 'run_plotter_dpi_only')
+    $state = WaitOutcome $root 'done' 60 $before
+    $density = & $python -I -c "import sys; from pathlib import Path; from PIL import Image; p=Path(sys.argv[1]); print(*(round(Image.open(p/name).info['dpi'][0]) for name in ('small_000.png', 'small_001.png')))" $out
+    Say ($state -eq 'done' -and $LASTEXITCODE -eq 0 -and $density -eq '150 300') "one batch writes 150 and 300 DPI: $density"
+
+    # SPLIT: one picture is a grid, the rest use the common vertical strips.
+    Press (Find $root 'section_crop')
+    Press (Find $root 'page_crop_split_half')
+    Press (Find $root 'preview_file_settings' 15)
+    Press (Find $root 'field_mode_grid')
+    Press (Find $root 'preview_next')
+    Say (IsOn (Find $root 'field_mode_strips')) 'the next file keeps the common split into strips'
+    Press (Find $root 'preview_back')
+    Say (IsOn (Find $root 'field_mode_grid')) 'the first file keeps its grid'
+    $before = TextOf $root 'StatusText'
+    Press (Find $root 'run_split_half')
+    $state = WaitOutcome $root 'done' 60 $before
+    $parts = @('small_000', 'small_001') | ForEach-Object { @(Get-ChildItem -LiteralPath $out -Filter "${_}_*.png" -File).Count }
+    Say ($state -eq 'done' -and ($parts -join ' ') -eq '4 2') "one batch makes a grid and strips: $parts"
+
+    # TURN BY ANGLE: one file keeps its canvas while the rest expand.
+    Press (Find $root 'page_crop_rotate_angle')
+    Press (Find $root 'field_to_png')
+    Press (Find $root 'preview_file_settings' 15)
+    Press (Find $root 'field_fit_keep')
+    Press (Find $root 'preview_next')
+    Say (IsOn (Find $root 'field_fit_expand')) 'the next file uses the common rotation canvas'
+    Press (Find $root 'preview_back')
+    Say (IsOn (Find $root 'field_fit_keep')) 'the first file keeps its own rotation canvas'
+    $before = TextOf $root 'StatusText'
+    Press (Find $root 'run_rotate_angle')
+    $state = WaitOutcome $root 'done' 60 $before
+    $widths = & $python -I -c "import sys; from pathlib import Path; from PIL import Image; p=Path(sys.argv[1]); print(Image.open(p/'small_000.png').width == 640, Image.open(p/'small_001.png').width > 640)" $out
+    Say ($state -eq 'done' -and $LASTEXITCODE -eq 0 -and $widths -eq 'True True') "one batch uses both rotation canvases: $widths"
 
     # An operation that refuses: the watermark without its text is not run.
     Press (Find $root 'section_sheets')

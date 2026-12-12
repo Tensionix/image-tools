@@ -31,8 +31,12 @@ from pathlib import Path
 
 from PIL import Image, ImageChops, ImageOps, ImageStat
 
-from .commands import _batch_summary, _has_errors, _process_batch_file, _run_parallel
+from .commands import (
+    _batch_summary, _has_errors, _process_batch_file, _relative_output_path,
+    _require_distinct_outputs, _run_parallel, _settings_by_source,
+)
 from .io_utils import discover_inputs, write_json_report, write_whole
+from .pipeline import _with_output_suffix
 
 try:  # imported as system_core.image_tools
     from ..core.lines import item
@@ -59,14 +63,24 @@ def _format_for(args, src: Path) -> str:
 
 
 def _batch(args, name: str, transform, dpi_fn=None) -> int:
-    """Every picture of the Source through `transform`, written in its own format or the one asked."""
+    """Transform each picture with its effective settings and output format."""
     input_path, output_dir = Path(args.input), Path(args.output)
     files = discover_inputs(input_path)
+    settings = _settings_by_source(args, input_path, files)
+    if settings:
+        def output_for(src: Path) -> Path:
+            fmt = _format_for(settings.get(src, args), src)
+            base = (output_dir / _relative_output_path(input_path, src)).with_suffix("")
+            return _with_output_suffix(base, f".{fmt}")
+
+        _require_distinct_outputs(output_for(src) for src in files)
     output_dir.mkdir(parents=True, exist_ok=True)
 
     def one(src: Path) -> dict:
-        own = argparse.Namespace(**{**vars(args), "to": _format_for(args, src)})
-        return _process_batch_file(own, input_path, output_dir, src, transform, None, dpi_fn)
+        current = settings.get(src, args)
+        own = argparse.Namespace(**{**vars(current), "to": _format_for(current, src)})
+        return _process_batch_file(own, input_path, output_dir, src,
+                                   lambda image, _src: transform(image, own), dpi_fn=dpi_fn)
 
     results = _run_parallel(files, args, one)
     write_json_report(Path(args.log_dir), {"command": name, "results": results})
@@ -260,19 +274,24 @@ def inner_box(width: int, height: int, degrees: float) -> tuple[int, int]:
     return max(1, int(math.floor(abs(x)))), max(1, int(math.floor(abs(y))))
 
 
-def cmd_rotate_angle(args) -> int:
-    fill = parse_fill(args.fill)
+def parse_angle(text: str) -> float:
+    angle = float(text.replace(",", "."))
+    if not math.isfinite(angle):
+        raise argparse.ArgumentTypeError("the angle must be finite")
+    return angle
 
-    def turn(image: Image.Image, _src: Path) -> Image.Image:
-        if abs(args.angle) % 360 < 1e-9:
+
+def cmd_rotate_angle(args) -> int:
+    def turn(image: Image.Image, current: argparse.Namespace) -> Image.Image:
+        if abs(current.angle) % 360 < 1e-9:
             return image
-        canvas, colour = _with_fill(image, fill)
+        canvas, colour = _with_fill(image, current.fill)
         # Pillow turns counter-clockwise for a positive angle; the form counts clockwise, as a person says it.
-        turned = canvas.rotate(-args.angle, resample=Image.Resampling.BICUBIC, expand=args.fit == "expand", fillcolor=colour)
+        turned = canvas.rotate(-current.angle, resample=Image.Resampling.BICUBIC, expand=current.fit == "expand", fillcolor=colour)
         turned.info = dict(image.info)
-        if args.fit != "inner":
+        if current.fit != "inner":
             return turned
-        width, height = inner_box(image.width, image.height, args.angle)
+        width, height = inner_box(image.width, image.height, current.angle)
         left, top = (turned.width - width) // 2, (turned.height - height) // 2
         return turned.crop((left, top, left + width, top + height))
 
@@ -282,7 +301,7 @@ def cmd_rotate_angle(args) -> int:
 def cmd_add_margins(args) -> int:
     fill = parse_fill(args.fill) or NAMED["white"]
 
-    def margins(image: Image.Image, _src: Path) -> Image.Image:
+    def margins(image: Image.Image, _current: argparse.Namespace) -> Image.Image:
         dpi = image.info.get("dpi")
         per_mm_x = (float(dpi[0]) if dpi and float(dpi[0]) > 0 else args.dpi) / 25.4
         per_mm_y = (float(dpi[1]) if dpi and len(dpi) > 1 and float(dpi[1]) > 0 else args.dpi) / 25.4
@@ -312,11 +331,12 @@ def add_parsers(sub, add_common_io) -> None:
 
     angle = sub.add_parser("rotate-angle", help="Turn by any angle, clockwise, fractions too")
     io(angle)
-    angle.add_argument("--angle", type=float, required=True, help="Degrees, clockwise; negative - counter-clockwise")
+    angle.add_argument("--angle", type=parse_angle, required=True, help="Degrees, clockwise; negative - counter-clockwise")
     angle.add_argument("--fit", choices=["expand", "keep", "inner"], default="expand",
                        help="expand - the canvas grows to hold the whole picture; keep - the size stays, the corners are cut; "
                             "inner - the largest rectangle with no fill in its corners")
-    angle.add_argument("--fill", default="white", help="white, black, transparent, R,G,B or #RRGGBB")
+    angle.add_argument("--fill", default="white", type=parse_fill, help="white, black, transparent, R,G,B or #RRGGBB")
+    angle.add_argument("--file-params", default="", help=argparse.SUPPRESS)
     angle.set_defaults(func=cmd_rotate_angle)
 
     margins = sub.add_parser("add-margins", help="Add margins in millimetres")

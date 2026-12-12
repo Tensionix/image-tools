@@ -8,15 +8,14 @@
   <a href="https://github.com/Tensionix/image-tools/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/github/license/Tensionix/image-tools?style=flat-square&color=5fd08a&logo=apache&logoColor=white&cacheSeconds=3600"></a>
 </p>
 
-**Version 3.8.1** · 2026-12-13 · 73.5 MB
+**Version 3.8.1** · 2026-12-13 · 216.2 MB
 
-- [Direct download](https://dl.audion.dev/image-tools/3.8.1/Audion_Image_Tools_v3.8.1.zip) — unmetered, no rate limits
+- [Direct download](https://audion.dev/get/image-tools/3.8.1/Audion_Image_Tools_v3.8.1_Full.zip) — unmetered, no rate limits
 - [Project page](https://audion.dev/downloads/image-tools) — every version and how to install
-- [GitHub release](https://github.com/Tensionix/image-tools/releases/tag/v3.8.1)
 
 <p align="center"><img src="docs/screenshot.png" alt="The program window" width="560"></p>
 
-`SHA-256: 2145a966ded418b8c4a190f8f097ece1591d94f34103b3949ca17148af24e76d`
+`SHA-256: a73b44048eb56ddfa1b0c4eaabd627e97719b5499226a1971dc110cd15ec542e`
 
 ---
 
@@ -31,6 +30,7 @@ An **Audion** tool, published by [Tensionix](https://github.com/Tensionix).
 - [Why It Exists](#why-it-exists)
 - [Principles](#principles)
 - [What It Can Do](#what-it-can-do)
+- [Working with an agent](#working-with-an-agent)
 - [Next](#next)
 - [Technical Reference](#technical-reference)
   - [Running](#running)
@@ -118,6 +118,10 @@ PDF files and the pictures inside documents are read and written by the PyMuPDF
 library, which is distributed under the GNU AGPL 3.0. The program's own code
 stays under Apache 2.0, but the build as a whole — the program together with
 PyMuPDF — is offered under the terms of the GNU AGPL 3.0; see the `NOTICE` file.
+
+## Working with an agent
+
+In a chat that supports interactive forms, ask for the action tree. Choose the folders and input type, then build a chain from the catalog or an example. Open a step to adjust it. Drag its handle or focus the handle and press ↑ or ↓ to reorder. Send the finished plan to the agent.
 
 ## Next
 

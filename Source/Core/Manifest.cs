@@ -155,6 +155,7 @@ public sealed class Node
     /// <summary>The operation whose card this one shares; "" - a card of its own.</summary>
     public string Beside { get; set; } = "";
     public bool Runs { get; set; }
+    public bool FileSettings { get; set; }
     /// <summary>Runs and has no field to draw: a button is all it needs.</summary>
     public bool Direct { get; set; }
     public Dictionary<string, JsonElement> Parameters { get; set; } = new();

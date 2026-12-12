@@ -1243,6 +1243,7 @@ operation_groups:
         description_ru: "Разрезать изображения на ленты или прямоугольники по сетке."
         service: "system_core.services.image_tools_gui:run_manifest_cli"
         kind: "safe"
+        file_settings: true
         fields:
           - id: mode
             type: "radio"
@@ -1420,6 +1421,7 @@ operation_groups:
         description_ru: "Повернуть каждую картинку источника на любой угол, с дробями градуса. Холст растёт, чтобы вместить картинку целиком, остаётся прежним, или углы заливки обрезаются."
         service: "system_core.services.image_tools_gui:run_manifest_cli"
         kind: "safe"
+        file_settings: true
         fields:
           - id: angle
             type: "float"
@@ -1647,6 +1649,7 @@ operation_groups:
       - id: downscale_percent
         title: "File size"
         title_ru: "Размер файла"
+        file_settings: true
         description: "Change pixel dimensions by percent - down, or up to 400 % - or fit output files to a target size."
         description_ru: "Изменить пиксельный размер по проценту - уменьшить или увеличить до 400 % - или подобрать максимальный процент под целевой размер файла."
         service: "system_core.services.image_tools_gui:run_manifest_cli"
@@ -1793,6 +1796,7 @@ operation_groups:
         description_ru: "Оставить пиксели и записать DPI так, чтобы выбранная сторона совпала с мм."
         service: "system_core.services.image_tools_gui:run_manifest_cli"
         kind: "safe"
+        file_settings: true
         fields:
           - id: side
             type: "radio"
@@ -1849,6 +1853,7 @@ operation_groups:
         description_ru: "Оставить пиксели и только записать DPI."
         service: "system_core.services.image_tools_gui:run_plotter_dpi_only"
         kind: "safe"
+        file_settings: true
         fields:
           - id: dpi_preset
             type: "radio"

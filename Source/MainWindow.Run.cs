@@ -81,6 +81,7 @@ public partial class MainWindow
         var held = _store.Of(node.Page);
         var values = held.ForDoor(node);
         var changed = held.ChangedOf(node);
+        var fileParams = FileParamsFor(node, source);
         if (held.TooFew(node, field => _view?.Form.InSight(field) ?? true) is { } few)
         {
             SetStatus(Lang.F("«{0}»: отметьте не меньше {1}.", Form.NameOf(few), few.MinSelected));
@@ -88,7 +89,7 @@ public partial class MainWindow
         }
 
         if (!await MayRun(node, own ? FolderLines() : "")) return;
-        Begin(node, target, values, changed, source: source);
+        Begin(node, target, values, changed, source: source, fileParams: fileParams);
     }
 
     /// <summary>
@@ -116,7 +117,7 @@ public partial class MainWindow
         }
     }
 
-    void Begin(Node node, string target, string values, Dictionary<string, string> changed, string? name = null, string source = "")
+    void Begin(Node node, string target, string values, Dictionary<string, string> changed, string? name = null, string source = "", string? fileParams = null)
     {
         // What the operation says is read in the terminal: a sheet over it steps aside.
         if (_sheet.Length > 0) ToggleSheet(_sheet);
@@ -128,14 +129,14 @@ public partial class MainWindow
         _ansi.Reset();
 
         AppendLines(new[] { "", $"===== {_runName} =====" });
-        AppendLines(new[] { "[GUI] " + Door.RunLine(node.Id, source, target, changed) });
-        if (Door.Prepare(values) is { Length: > 0 } trouble)
+        AppendLines(new[] { "[GUI] " + Door.RunLine(node.Id, source, target, changed, fileParams is not null) });
+        if (Door.Prepare(values, fileParams) is { Length: > 0 } trouble)
         {
             AppendLines(new[] { "[ERR] " + Lang.F("запуск не подготовлен: {0}", trouble) });
             SetStatus("Не запустилось: причина в терминале.");
             return;
         }
-        if (_runner.Start(Door.Run(node.Id, source, target)) is { } failed)
+        if (_runner.Start(Door.Run(node.Id, source, target, fileParams is not null)) is { } failed)
         {
             AppendLines(new[] { "[ERR] " + Lang.F("не запустилось: {0}", failed) });
             SetStatus("Не запустилось: причина в терминале.");

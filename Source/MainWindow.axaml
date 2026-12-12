@@ -49,6 +49,8 @@
             </StackPanel>
           </Border>
         </StackPanel>
+        <TextBlock x:Name="FileSettingsCount" Classes="caption" VerticalAlignment="Center" Margin="0,0,10,0"
+                   IsVisible="False" AutomationProperties.AutomationId="file_settings_count"/>
         <StackPanel x:Name="ServiceRow" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,8,0"/>
         <ToggleButton x:Name="LangRu" Classes="switch" Content="RU" Margin="0,0,4,0" ToolTip.Tip="Язык окна: русский."/>
         <ToggleButton x:Name="LangEn" Classes="switch" Content="EN" Margin="0,0,8,0" ToolTip.Tip="Язык окна: английский."/>

@@ -426,6 +426,7 @@ def describe_node(node: Any) -> dict[str, Any]:
         "id": node.id, "title": node.title, "title_ru": node.title_ru,
         "description": node.description, "description_ru": node.description_ru,
         "kind": node.kind, "runs": bool(node.service),
+        **({"file_settings": True} if getattr(node, "file_settings", False) else {}),
         "fields": [describe_field(field) for field in node.fields],
         "children": [describe_node(child) for child in getattr(node, "children", ())],
     }
@@ -546,4 +547,5 @@ def window_node(node: Any, icon: str = "", block: tuple[str, str] = ("", "")) ->
         "kind": node.kind, "icon": icon, "tone": "quick" if block[0] else "run" if fields else "", "block": block[0], "block_ru": block[1],
         # Only a button of a block runs at a press with no form; the operation of a page is a form, with fields or without.
         "runs": bool(node.service), "direct": bool(block[0]) and not fields, "parameters": {}, "fields": fields,
+        **({"file_settings": True} if getattr(node, "file_settings", False) else {}),
     }

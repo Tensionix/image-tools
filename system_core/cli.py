@@ -387,6 +387,55 @@ def with_parameters(node, parameters: dict[str, Any]):
     return node.to_operation(parameters) if hasattr(node, "to_operation") else dataclasses.replace(node, parameters=parameters)
 
 
+def read_file_settings(path: str, node, values: dict[str, Any], parameters: dict[str, Any],
+                       source: Path, target: Path, language: str) -> dict[str, dict[str, Any]]:
+    if not node.file_settings:
+        raise ValueError(f"{node.id!r} does not accept --file-params")
+    from system_core.image_tools.io_utils import SUPPORTED_EXTENSIONS
+
+    loaded = json.loads(Path(path).read_text(encoding="utf-8-sig"))
+    if not isinstance(loaded, dict):
+        raise ValueError("--file-params expects an object of source-relative paths and field changes")
+    single = source.is_file()
+    root = source.parent if single else source
+    fields = {model.field_id(field): field for field in model.form_fields(node)}
+    result = {}
+    seen = set()
+    for name, changes in loaded.items():
+        relative = Path(name)
+        key = os.path.normcase(str(relative))
+        if not relative.parts or relative.anchor or ".." in relative.parts or key in seen:
+            raise ValueError(f"--file-params: unknown or repeated source file {name!r}")
+        candidate = root / relative
+        matches_source = (key == os.path.normcase(source.name) if single else
+                          candidate.suffix.lower() in SUPPORTED_EXTENSIONS and ".writing." not in candidate.name)
+        if not matches_source or not candidate.is_file():
+            raise ValueError(f"--file-params: unknown source file {name!r}")
+        seen.add(key)
+        if not isinstance(changes, dict):
+            raise ValueError(f"--file-params {name!r}: field values are expected")
+        unknown = changes.keys() - fields.keys()
+        if unknown:
+            raise ValueError(f"--file-params {name!r}: fields are unavailable: " + ", ".join(sorted(unknown)))
+        for field, value in changes.items():
+            if isinstance(value, dict) or (isinstance(value, list) and (
+                model.field_kind(fields[field]) not in model.TICK_LISTS or
+                any(isinstance(item, (dict, list)) for item in value)
+            )):
+                raise ValueError(f"--file-params {name!r}: invalid value for {field!r}")
+        effective = model.form_values(node, {**values, **changes})
+        wrong = model.wrong_choices(node, effective, language)
+        reason = "; ".join(wrong) if wrong else model.refusal(node, effective, language)
+        if reason:
+            raise ValueError(f"{name}: {reason}")
+        active = model.build_parameters(node, effective, source, target)
+        delta = {field: active[field] for field in fields.keys() & active.keys()
+                 if active[field] != parameters.get(field)}
+        if delta:
+            result[relative.as_posix()] = delta
+    return result
+
+
 def command_run(args: argparse.Namespace) -> int:
     global _colours
     _colours = bool(args.colours)
@@ -421,6 +470,16 @@ def command_run(args: argparse.Namespace) -> int:
     if routes == {True, False} and (crossing := routes_cross(source, target)):
         return usage_error(crossing)
 
+    parameters = model.build_parameters(node, values, source, target)
+    if getattr(args, "file_params", ""):
+        try:
+            file_settings = read_file_settings(own_file(args.file_params), node, values, parameters,
+                                               source, target, language)
+        except (OSError, ValueError) as error:
+            return usage_error(str(error))
+        if file_settings:
+            parameters["file_settings_values"] = file_settings
+
     ensure_project_dirs(paths)
     # Where the services have always been run from: the program folder.
     os.chdir(paths.root)
@@ -444,7 +503,7 @@ def command_run(args: argparse.Namespace) -> int:
         else:
             said(text)
 
-    operation = with_parameters(node, model.build_parameters(node, values, source, target))
+    operation = with_parameters(node, parameters)
 
     control({"started": {"operation": operation.id, "source": str(source), "target": str(target)}})
     began = time.monotonic()
@@ -514,7 +573,8 @@ def command_preview(args: argparse.Namespace) -> int:
     from PIL import ImageOps
 
     from system_core.image_tools.io_utils import open_image
-    from system_core.services.image_tools_gui import _manifest_cli_runs
+    from system_core.image_tools.pipeline import dpi_for_print_side
+    from system_core.services.image_tools_gui import _manifest_cli_runs, _plotter_dpi_operation
 
     def answer(payload: dict[str, Any]) -> int:
         control({"preview": payload})
@@ -524,7 +584,8 @@ def command_preview(args: argparse.Namespace) -> int:
     node = model.find_node(manifest, args.operation)
     if node is None:
         return usage_error(f"the manifest has no operation {args.operation!r}")
-    if not str(node.service).endswith(":run_manifest_cli"):
+    service = str(node.service).rsplit(":", 1)[-1]
+    if service not in {"run_manifest_cli", "run_plotter_dpi_only"}:
         return answer({"error": "no preview for this operation"})
     args.params, args.out = own_file(args.params), own_file(args.out)
     language = language_of(args, paths)
@@ -555,6 +616,8 @@ def command_preview(args: argparse.Namespace) -> int:
     copy.save(before, "PNG", compress_level=1, **({"dpi": (float(dpi[0]) * factor, float(dpi[1]) * factor)} if dpi else {}))
 
     operation = with_parameters(node, model.build_parameters(node, values, before, after_dir))
+    if service == "run_plotter_dpi_only":
+        operation = _plotter_dpi_operation(operation)
     said: list[str] = []
     # The engine in this process: the same command line, read by its own parser - a second Python would cost a second.
     os.chdir(paths.root)
@@ -568,6 +631,12 @@ def command_preview(args: argparse.Namespace) -> int:
     made = sorted(path for path in after_dir.rglob("*") if path.suffix.lower() in PREVIEW_PICTURES)
     if not made:
         return answer({"error": "the operation made no picture of the copy"})
+    output_dpi = None
+    if node.id == "plotter_size":
+        target_mm = float(str(operation.parameters["target_mm"]).replace(",", "."))
+        output_dpi = dpi_for_print_side(image, operation.parameters["side"], target_mm)
+    elif service == "run_plotter_dpi_only":
+        output_dpi = operation.parameters["dpi"]
     after = []
     for path in made[:16]:
         try:
@@ -577,10 +646,18 @@ def command_preview(args: argparse.Namespace) -> int:
                 size = result.size
         except Exception:
             continue
-        full = list(size) if node.id in PREVIEW_SIZE_SET_BY_FORM else [round(size[0] / factor), round(size[1] / factor)]
+        if output_dpi is not None:
+            full = list(image.size)
+        elif node.id in PREVIEW_SIZE_SET_BY_FORM:
+            full = list(size)
+        else:
+            full = [round(size[0] / factor), round(size[1] / factor)]
         after.append({"path": str(path), "pixels": list(size), "full_pixels": full})
-    return answer({"before": str(before), "pixels": list(image.size), "dpi": [round(float(value), 1) for value in dpi] if dpi else None,
-                   "factor": round(factor, 6), "after": after, "made": len(made), "seconds": round(time.monotonic() - began, 2)})
+    payload = {"before": str(before), "pixels": list(image.size), "dpi": [round(float(value), 1) for value in dpi] if dpi else None,
+               "factor": round(factor, 6), "after": after, "made": len(made), "seconds": round(time.monotonic() - began, 2)}
+    if output_dpi is not None:
+        payload["output_dpi"] = output_dpi
+    return answer(payload)
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -599,6 +676,7 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--target", default="", help="A folder; `output` of the program when not named")
     run.add_argument("--set", action="append", default=[], metavar="NAME=VALUE")
     run.add_argument("--params", default="", help="A JSON file \"field name: value\"")
+    run.add_argument("--file-params", default="", help="A JSON file of source-relative paths and their changed fields")
     run.add_argument("--result", default="", help="A file the outcome is written to")
     run.add_argument("--cancel-file", default="", help="A file whose appearance stops the operation")
     run.add_argument("--language", default=argparse.SUPPRESS)

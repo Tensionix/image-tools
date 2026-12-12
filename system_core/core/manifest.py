@@ -18,6 +18,7 @@ class Operation:
     description_ru: str = ""
     parameters: dict[str, Any] = field(default_factory=dict)
     fields: tuple[dict[str, Any], ...] = ()
+    file_settings: bool = False
 
 
 @dataclass(frozen=True)
@@ -32,6 +33,7 @@ class CommandNode:
     parameters: dict[str, Any] = field(default_factory=dict)
     fields: tuple[dict[str, Any], ...] = ()
     children: tuple["CommandNode", ...] = ()
+    file_settings: bool = False
 
     def to_operation(self, parameters: dict[str, Any] | None = None) -> Operation:
         return Operation(
@@ -44,6 +46,7 @@ class CommandNode:
             description_ru=self.description_ru,
             parameters=dict(parameters if parameters is not None else self.parameters),
             fields=self.fields,
+            file_settings=self.file_settings,
         )
 
 
@@ -85,6 +88,7 @@ def _parse_operation(item: dict[str, Any]) -> Operation:
         description_ru=str(item.get("description_ru", description_i18n.get("ru", ""))).strip(),
         parameters=_extract_parameters(item),
         fields=_extract_fields(item),
+        file_settings=bool(item.get("file_settings", False)),
     )
 
 
@@ -115,6 +119,7 @@ def _parse_command_node(
         parameters=parameters,
         fields=fields,
         children=children,
+        file_settings=bool(item.get("file_settings", False)),
     )
 
 

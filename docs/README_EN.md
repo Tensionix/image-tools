@@ -7,6 +7,7 @@
 - [Why It Exists](#why-it-exists)
 - [Principles](#principles)
 - [What It Can Do](#what-it-can-do)
+- [Working with an agent](#working-with-an-agent)
 - [Next](#next)
 - [Technical Reference](#technical-reference)
   - [Running](#running)
@@ -94,6 +95,10 @@ PDF files and the pictures inside documents are read and written by the PyMuPDF
 library, which is distributed under the GNU AGPL 3.0. The program's own code
 stays under Apache 2.0, but the build as a whole — the program together with
 PyMuPDF — is offered under the terms of the GNU AGPL 3.0; see the `NOTICE` file.
+
+## Working with an agent
+
+In a chat that supports interactive forms, ask for the action tree. Choose the folders and input type, then build a chain from the catalog or an example. Open a step to adjust it. Drag its handle or focus the handle and press ↑ or ↓ to reorder. Send the finished plan to the agent.
 
 ## Next
 

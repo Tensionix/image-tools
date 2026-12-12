@@ -49,6 +49,16 @@ def test_a_size_set_by_the_form_is_told_as_it_is(tmp_path: Path) -> None:
     assert told["after"][0]["full_pixels"] == [640, 480]
 
 
+def test_print_preview_uses_the_size_before_making_a_smaller_copy(tmp_path: Path) -> None:
+    picture = _picture(tmp_path)
+    roll = _preview(tmp_path, "plotter_size", picture, "side=long", "target_mm=254")
+    assert roll["factor"] == 0.5 and roll["output_dpi"] == 240
+    assert roll["after"][0]["full_pixels"] == [2400, 1600]
+    dpi = _preview(tmp_path, "plotter_dpi_only", picture, "dpi_preset=custom", "dpi_custom=450", "to=png,tiff")
+    assert dpi["output_dpi"] == 450 and dpi["made"] == 2
+    assert all(result["full_pixels"] == [2400, 1600] for result in dpi["after"])
+
+
 def test_what_the_preview_cannot_show_is_said(tmp_path: Path) -> None:
     picture = _picture(tmp_path)
     assert "error" in _preview(tmp_path, "docs_shrink", picture)
@@ -63,5 +73,6 @@ def test_the_pages_with_a_preview_are_named_by_the_layout() -> None:
 
     told = window_layout.describe(window_layout.load(PROJECT / "config"))
     shown = {place["op"] for section in told["sections"] for row in window_layout.ROWS for place in section[row] if place["preview"]}
-    assert {"rotate_angle", "trim_border", "smart_crop_white", "add_margins", "split_half", "exact_size"} <= shown
+    assert {"rotate_angle", "trim_border", "smart_crop_white", "add_margins", "split_half", "exact_size",
+            "plotter_size", "plotter_dpi_only"} <= shown
     assert not shown & {"docs_shrink", "pdf_merge", "images_to_pdf"}

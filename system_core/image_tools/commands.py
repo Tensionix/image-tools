@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import io
 import os
+from collections.abc import Iterable
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
@@ -27,6 +28,7 @@ from .photo_sheet import build_photo_sheet_by_width, load_photo_sheet_config, mo
 from .tile_sheet import build_tile_sheets
 from .pipeline import (
     KEEP_ICC,
+    _with_output_suffix,
     add_text_watermark,
     build_contact_sheet,
     dpi_for_print_side,
@@ -114,6 +116,26 @@ def _relative_output_path(input_path: Path, src: Path) -> Path:
     if input_path.is_dir():
         return src.relative_to(input_path)
     return Path(src.name)
+
+
+def _settings_by_source(args, input_path: Path, files: list[Path]) -> dict:
+    settings = getattr(args, 'file_settings', {})
+    if not settings:
+        return {}
+    names = {os.path.normcase(str(_relative_output_path(input_path, file))): file for file in files}
+    missing = settings.keys() - names.keys()
+    if missing:
+        raise ValueError('Source files missing for individual settings: ' + ', '.join(sorted(missing)))
+    return {names[key]: values for key, values in settings.items()}
+
+
+def _require_distinct_outputs(paths: Iterable[Path]) -> None:
+    seen = set()
+    for path in paths:
+        key = os.path.normcase(str(path))
+        if key in seen:
+            raise ValueError(f'Multiple input files would write {path}')
+        seen.add(key)
 
 
 def _parse_integer_size_component(value: str, label: str) -> int:
@@ -594,115 +616,116 @@ def cmd_split_tiff(args) -> int:
     return 0
 
 
-def cmd_plotter_size(args) -> int:
+def _run_plotter(args, command: str, fit_to_roll: bool) -> int:
     input_path = Path(args.input)
     output_dir = Path(args.output)
     files = discover_inputs(input_path)
+    settings = _settings_by_source(args, input_path, files)
+
+    def destinations(src: Path, current):
+        stem = _relative_output_path(input_path, src).with_suffix('')
+        formats = current.to.split(',')
+        for fmt in formats:
+            folder = output_dir / fmt if len(formats) > 1 else output_dir
+            yield fmt, folder / stem
+
+    if settings or ',' in args.to:
+        _require_distinct_outputs(
+            _with_output_suffix(stem, f'.{fmt}')
+            for src in files for fmt, stem in destinations(src, settings.get(src, args))
+        )
     output_dir.mkdir(parents=True, exist_ok=True)
 
     def process_one(src: Path) -> dict:
+        current = settings.get(src, args)
         try:
-            image = open_image(src)
-            image = ImageOps.exif_transpose(image)
-            dpi = dpi_for_print_side(image, args.side, args.target_mm)
-            rel = _relative_output_path(input_path, src)
-            out_stem = output_dir / rel
-            written = save_image(
-                image,
-                out_stem.with_suffix(''),
-                out_format=args.to,
-                jpeg_quality=getattr(args, 'jpeg_quality', 90),
-                png_preset=getattr(args, 'png_preset', 'balanced'),
-                metadata=getattr(args, 'metadata', 'preserve_dpi_color'),
-                dpi=dpi,
-                alpha_bg=getattr(args, 'alpha_bg', 'white'),
-                metadata_source=image,
-            )
-            return {
+            image = ImageOps.exif_transpose(open_image(src))
+            dpi = dpi_for_print_side(image, current.side, current.target_mm) if fit_to_roll else current.dpi
+            written = [
+                str(save_image(
+                    image, stem, out_format=fmt,
+                    jpeg_quality=getattr(current, 'jpeg_quality', 90),
+                    png_preset=getattr(current, 'png_preset', 'balanced'),
+                    metadata=getattr(current, 'metadata', 'preserve_dpi_color'),
+                    dpi=dpi,
+                    alpha_bg=getattr(current, 'alpha_bg', 'white'),
+                    metadata_source=image,
+                ))
+                for fmt, stem in destinations(src, current)
+            ]
+            result = {
                 'input': str(src),
-                'output': str(written),
-                'side': args.side,
-                'target_mm': args.target_mm,
                 'dpi_written': dpi,
                 'source_pixels': [image.width, image.height],
             }
+            if len(written) == 1:
+                result['output'] = written[0]
+            else:
+                result['outputs'] = written
+            if fit_to_roll:
+                result.update(side=current.side, target_mm=current.target_mm)
+            return result
         except Exception as exc:
             return _error_result(src, exc)
 
     results = _run_parallel(files, args, process_one)
-    write_json_report(Path(args.log_dir), {'command': 'plotter-size', 'side': args.side, 'target_mm': args.target_mm, 'results': results})
-    print(json.dumps({**_batch_summary(results), 'side': args.side, 'target_mm': args.target_mm}, ensure_ascii=False, indent=2))
+    summary = {'side': args.side, 'target_mm': args.target_mm} if fit_to_roll else {'dpi': args.dpi}
+    if settings:
+        summary['files_with_settings'] = len(settings)
+    write_json_report(Path(args.log_dir), {'command': command, **summary, 'results': results})
+    print(json.dumps({**_batch_summary(results), **summary}, ensure_ascii=False, indent=2))
     return 1 if _has_errors(results) else 0
+
+
+def cmd_plotter_size(args) -> int:
+    return _run_plotter(args, 'plotter-size', fit_to_roll=True)
 
 
 def cmd_plotter_dpi_only(args) -> int:
-    input_path = Path(args.input)
-    output_dir = Path(args.output)
-    files = discover_inputs(input_path)
-    output_dir.mkdir(parents=True, exist_ok=True)
-
-    def process_one(src: Path) -> dict:
-        try:
-            image = open_image(src)
-            image = ImageOps.exif_transpose(image)
-            rel = _relative_output_path(input_path, src)
-            out_stem = output_dir / rel
-            written = save_image(
-                image,
-                out_stem.with_suffix(''),
-                out_format=args.to,
-                jpeg_quality=getattr(args, 'jpeg_quality', 90),
-                png_preset=getattr(args, 'png_preset', 'balanced'),
-                metadata=getattr(args, 'metadata', 'preserve_dpi_color'),
-                dpi=args.dpi,
-                alpha_bg=getattr(args, 'alpha_bg', 'white'),
-                metadata_source=image,
-            )
-            return {
-                'input': str(src),
-                'output': str(written),
-                'dpi_written': args.dpi,
-                'source_pixels': [image.width, image.height],
-            }
-        except Exception as exc:
-            return _error_result(src, exc)
-
-    results = _run_parallel(files, args, process_one)
-    write_json_report(Path(args.log_dir), {'command': 'plotter-dpi-only', 'dpi': args.dpi, 'results': results})
-    print(json.dumps({**_batch_summary(results), 'dpi': args.dpi}, ensure_ascii=False, indent=2))
-    return 1 if _has_errors(results) else 0
+    return _run_plotter(args, 'plotter-dpi-only', fit_to_roll=False)
 
 
 def cmd_split_half(args) -> int:
     input_path = Path(args.input)
     output_dir = Path(args.output)
     files = discover_inputs(input_path)
+    settings = _settings_by_source(args, input_path, files)
+    if settings:
+        # Split has always written to a flat folder. The first part is enough to detect a shared name.
+        _require_distinct_outputs(
+            output_dir / f'{src.stem}_01.{getattr(settings.get(src, args), "to", "png")}'
+            for src in files
+        )
     output_dir.mkdir(parents=True, exist_ok=True)
     mode = getattr(args, 'mode', 'strips')
-    metadata = getattr(args, 'metadata', 'preserve_dpi_color')
     out_format = getattr(args, 'to', 'png')
-    jpeg_quality = getattr(args, 'jpeg_quality', 75)
 
     def process_one(src: Path) -> dict:
+        current = settings.get(src, args)
+        file_mode = getattr(current, 'mode', mode)
+        fmt = getattr(current, 'to', out_format)
         try:
-            image = open_image(src)
-            image = ImageOps.exif_transpose(image)
-            base = output_dir / src.stem
-            written: list[Path] = []
-            if mode == 'grid':
-                rows = int(getattr(args, 'rows', 2))
-                columns = int(getattr(args, 'columns', 2))
-                for index, (_row, _column, part) in enumerate(split_image_grid(image, rows, columns), start=1):
-                    out_path = save_image(part, base.with_name(f'{base.name}_{index:02d}'), out_format, jpeg_quality=jpeg_quality, metadata=metadata, metadata_source=image)
-                    written.append(out_path)
-                result = {'input': str(src), 'mode': mode, 'rows': rows, 'columns': columns, 'outputs': [str(path) for path in written]}
+            image = ImageOps.exif_transpose(open_image(src))
+            result = {'input': str(src), 'mode': file_mode}
+            if file_mode == 'grid':
+                rows = int(getattr(current, 'rows', 2))
+                columns = int(getattr(current, 'columns', 2))
+                pieces = [part for _, _, part in split_image_grid(image, rows, columns)]
+                result.update(rows=rows, columns=columns)
             else:
-                orientation = getattr(args, 'orientation', 'vertical')
-                parts = int(getattr(args, 'parts', 2))
-                for index, part in enumerate(split_image_strips(image, orientation, parts), start=1):
-                    out_path = save_image(part, base.with_name(f'{base.name}_{index:02d}'), out_format, jpeg_quality=jpeg_quality, metadata=metadata, metadata_source=image)
-                    written.append(out_path)
-                result = {'input': str(src), 'mode': mode, 'orientation': orientation, 'parts': parts, 'outputs': [str(path) for path in written]}
+                orientation = getattr(current, 'orientation', 'vertical')
+                parts = int(getattr(current, 'parts', 2))
+                pieces = split_image_strips(image, orientation, parts)
+                result.update(orientation=orientation, parts=parts)
+            result['outputs'] = [
+                str(save_image(
+                    part, output_dir / f'{src.stem}_{index:02d}', fmt,
+                    jpeg_quality=getattr(current, 'jpeg_quality', 75),
+                    metadata=getattr(current, 'metadata', 'preserve_dpi_color'),
+                    metadata_source=image,
+                ))
+                for index, part in enumerate(pieces, start=1)
+            ]
             return result
         except Exception as exc:
             return _error_result(src, exc)
@@ -713,138 +736,171 @@ def cmd_split_half(args) -> int:
     return 1 if _has_errors(results) else 0
 
 
-def cmd_downscale_percent(args) -> int:
-    unsharp = bool(getattr(args, 'unsharp', True))
-    print_size_mode = str(getattr(args, 'print_size_mode', 'scale') or 'scale').lower()
-    scale_mode = str(getattr(args, 'scale_mode', '') or '').lower()
+def _downscale_mode(args) -> tuple[str, float | None]:
+    mode = str(getattr(args, 'scale_mode', '') or '').lower()
     legacy_percent = getattr(args, 'percent', None)
-    if legacy_percent is not None and scale_mode in {'', 'percent', 'percent-25', 'percent-50'}:
-        percent = float(legacy_percent)
-        scale_mode = 'percent'
-    elif scale_mode in {'25', 'percent-25'}:
-        percent = 25.0
-    elif scale_mode in {'50', 'percent-50', ''}:
-        percent = 50.0
-    elif scale_mode in {'custom', 'percent-custom'}:
-        percent = float(getattr(args, 'custom_percent', 50.0) or 50.0)
-    elif scale_mode in {'target', 'target-mb', 'fit-mb'}:
-        percent = None
-    else:
-        raise ValueError(f'Unsupported downscale mode: {scale_mode}')
+    if legacy_percent is not None and mode in {'', 'percent', 'percent-25', 'percent-50'}:
+        return 'percent', float(legacy_percent)
+    if mode in {'25', 'percent-25'}:
+        return mode, 25.0
+    if mode in {'50', 'percent-50', ''}:
+        return mode, 50.0
+    if mode in {'custom', 'percent-custom'}:
+        return mode, float(getattr(args, 'custom_percent', 50.0) or 50.0)
+    if mode in {'target', 'target-mb', 'fit-mb'}:
+        return 'target-mb', None
+    raise ValueError(f'Unsupported downscale mode: {mode}')
 
-    def source_average_dpi(source: Image.Image) -> float:
-        src_dpi_x, src_dpi_y, _estimated = _image_dpi_pair(source.info.get('dpi'))
-        return (float(src_dpi_x) + float(src_dpi_y)) / 2.0
 
-    def dpi_for_percent(source: Image.Image, percent_value: float):
-        if print_size_mode != 'dpi':
-            return getattr(args, 'set_dpi', None)
-        return _normalize_output_dpi(source_average_dpi(source) * (float(percent_value) / 100.0))
+def _downscale_print_mode(args) -> str:
+    return str(getattr(args, 'print_size_mode', 'scale') or 'scale').lower()
 
-    def dpi_for_resized_print_size(source: Image.Image, resized: Image.Image, _src: Path):
-        if print_size_mode != 'dpi':
-            return getattr(args, 'set_dpi', None)
-        scale_x = resized.width / max(1, source.width)
-        scale_y = resized.height / max(1, source.height)
-        scale = (scale_x + scale_y) / 2.0
-        return _normalize_output_dpi(source_average_dpi(source) * scale)
 
-    if percent is not None:
-        results = process_batch(
-            args,
-            lambda image, src: resize_by_percent(image, percent, args.algorithm, unsharp=unsharp),
-            dpi_fn=dpi_for_resized_print_size,
-        )
-        report = {'command': 'downscale-percent', 'mode': scale_mode, 'percent': percent, 'algorithm': args.algorithm, 'unsharp': unsharp, 'print_size_mode': print_size_mode, 'results': results}
-        write_json_report(Path(args.log_dir), report)
-        print(json.dumps({**_batch_summary(results), 'mode': scale_mode, 'percent': percent, 'algorithm': args.algorithm, 'unsharp': unsharp, 'print_size_mode': print_size_mode}, ensure_ascii=False, indent=2))
-        return 1 if _has_errors(results) else 0
+def _downscale_dpi(args, source: Image.Image, scale: float):
+    if _downscale_print_mode(args) != 'dpi':
+        return getattr(args, 'set_dpi', None)
+    dpi_x, dpi_y, _estimated = _image_dpi_pair(source.info.get('dpi'))
+    return _normalize_output_dpi((float(dpi_x) + float(dpi_y)) / 2.0 * scale)
 
-    input_path = Path(args.input)
-    output_dir = Path(args.output)
-    files = discover_inputs(input_path)
-    output_dir.mkdir(parents=True, exist_ok=True)
+
+def _downscale_resized_dpi(args, source: Image.Image, resized: Image.Image):
+    scale = (resized.width / max(1, source.width) + resized.height / max(1, source.height)) / 2.0
+    return _downscale_dpi(args, source, scale)
+
+
+def _fit_downscale_file(args, input_path: Path, output_dir: Path, src: Path) -> dict:
     target_mb = float(getattr(args, 'target_mb', 1.0) or 1.0)
     target_bytes = max(1, round(target_mb * 1024 * 1024))
     floor_ratio = max(0.0, min(1.0, float(getattr(args, 'target_floor_ratio', 0.8) or 0.8)))
     probe_workers = _effective_workers(args, 8)
+    print_mode = _downscale_print_mode(args)
+    try:
+        source_image = open_image(src)
+        warning = _multi_frame_warning(src, _frame_count(source_image))
+        image = ImageOps.exif_transpose(source_image)
+        resized, chosen_percent, estimated_bytes = fit_resize_to_target_bytes(
+            image,
+            target_bytes,
+            args.to,
+            algorithm=args.algorithm,
+            unsharp=bool(getattr(args, 'unsharp', True)),
+            jpeg_quality=getattr(args, 'jpeg_quality', 75),
+            png_preset=getattr(args, 'png_preset', 'balanced'),
+            metadata=getattr(args, 'metadata', 'preserve_dpi_color'),
+            dpi=getattr(args, 'set_dpi', None) if print_mode != 'dpi' else None,
+            dpi_for_percent=(lambda percent: _downscale_dpi(args, image, percent / 100.0)) if print_mode == 'dpi' else None,
+            alpha_bg=getattr(args, 'alpha_bg', 'white'),
+            metadata_source=image,
+            probe_workers=probe_workers,
+        )
+        output_dpi = _downscale_resized_dpi(args, image, resized)
+        rel = _relative_output_path(input_path, src)
+        written = save_image(
+            resized,
+            (output_dir / rel).with_suffix(''),
+            out_format=args.to,
+            jpeg_quality=getattr(args, 'jpeg_quality', 75),
+            png_preset=getattr(args, 'png_preset', 'balanced'),
+            metadata=getattr(args, 'metadata', 'preserve_dpi_color'),
+            dpi=output_dpi,
+            alpha_bg=getattr(args, 'alpha_bg', 'white'),
+            metadata_source=image,
+        )
+        actual_bytes = written.stat().st_size
+        result = {
+            'input': str(src),
+            'output': str(written),
+            'target_mb': target_mb,
+            'target_bytes': target_bytes,
+            'percent': chosen_percent,
+            'estimated_bytes': estimated_bytes,
+            'actual_bytes': actual_bytes,
+            'probe_workers': probe_workers,
+            'print_size_mode': print_mode,
+        }
+        if output_dpi is not None:
+            result['dpi_written'] = _format_dpi_pair(output_dpi)
+        if warning:
+            result['warning'] = warning
+        if actual_bytes > target_bytes:
+            result['warning'] = (result.get('warning', '') + ' ' if result.get('warning') else '') + f'Target size was not reached: {actual_bytes} > {target_bytes} bytes.'
+        elif actual_bytes < target_bytes * floor_ratio and chosen_percent < 99.95:
+            result['warning'] = (result.get('warning', '') + ' ' if result.get('warning') else '') + f'Result is below {floor_ratio:.0%} of target; source/compression granularity limited the fit.'
+        return result
+    except Exception as exc:
+        return _error_result(src, exc)
 
-    def process_one(src: Path) -> dict:
-        try:
-            source_image = open_image(src)
-            warning = _multi_frame_warning(src, _frame_count(source_image))
-            image = ImageOps.exif_transpose(source_image)
-            resized, chosen_percent, estimated_bytes = fit_resize_to_target_bytes(
-                image,
-                target_bytes,
-                args.to,
-                algorithm=args.algorithm,
-                unsharp=unsharp,
-                jpeg_quality=getattr(args, 'jpeg_quality', 75),
-                png_preset=getattr(args, 'png_preset', 'balanced'),
-                metadata=getattr(args, 'metadata', 'preserve_dpi_color'),
-                dpi=(getattr(args, 'set_dpi', None) if print_size_mode != 'dpi' else None),
-                dpi_for_percent=(lambda percent_value, source=image: dpi_for_percent(source, percent_value)) if print_size_mode == 'dpi' else None,
-                alpha_bg=getattr(args, 'alpha_bg', 'white'),
-                metadata_source=image,
-                probe_workers=probe_workers,
-            )
-            output_dpi = dpi_for_resized_print_size(image, resized, src)
-            rel = _relative_output_path(input_path, src)
-            written = save_image(
-                resized,
-                (output_dir / rel).with_suffix(''),
-                out_format=args.to,
-                jpeg_quality=getattr(args, 'jpeg_quality', 75),
-                png_preset=getattr(args, 'png_preset', 'balanced'),
-                metadata=getattr(args, 'metadata', 'preserve_dpi_color'),
-                dpi=output_dpi,
-                alpha_bg=getattr(args, 'alpha_bg', 'white'),
-                metadata_source=image,
-            )
-            actual_bytes = written.stat().st_size
-            result = {
-                'input': str(src),
-                'output': str(written),
-                'target_mb': target_mb,
-                'target_bytes': target_bytes,
-                'percent': chosen_percent,
-                'estimated_bytes': estimated_bytes,
-                'actual_bytes': actual_bytes,
-                'probe_workers': probe_workers,
-                'print_size_mode': print_size_mode,
-            }
-            if output_dpi is not None:
-                result['dpi_written'] = _format_dpi_pair(output_dpi)
-            if warning:
-                result['warning'] = warning
-            if actual_bytes > target_bytes:
-                result['warning'] = (result.get('warning', '') + ' ' if result.get('warning') else '') + f'Target size was not reached: {actual_bytes} > {target_bytes} bytes.'
-            elif actual_bytes < target_bytes * floor_ratio and chosen_percent < 99.95:
-                result['warning'] = (result.get('warning', '') + ' ' if result.get('warning') else '') + f'Result is below {floor_ratio:.0%} of target; source/compression granularity limited the fit.'
+
+def cmd_downscale_percent(args) -> int:
+    mode, percent = _downscale_mode(args)
+    unsharp = bool(getattr(args, 'unsharp', True))
+    print_mode = _downscale_print_mode(args)
+    has_settings = bool(getattr(args, 'file_settings', {}))
+
+    def fixed(current, amount):
+        return lambda image, _src: resize_by_percent(image, amount, current.algorithm,
+                                                       unsharp=bool(getattr(current, 'unsharp', True)))
+
+    if not has_settings and percent is not None:
+        results = process_batch(args, fixed(args, percent),
+                                dpi_fn=lambda image, resized, _src: _downscale_resized_dpi(args, image, resized))
+        summary = {'mode': mode, 'percent': percent, 'algorithm': args.algorithm,
+                   'unsharp': unsharp, 'print_size_mode': print_mode}
+    else:
+        source, target = Path(args.input), Path(args.output)
+        files = discover_inputs(source)
+        settings = _settings_by_source(args, source, files)
+        selected = {file: (values, *_downscale_mode(values)) for file, values in settings.items()}
+        default = (args, mode, percent)
+
+        if settings:
+            def output_for(src: Path) -> Path:
+                effective, _, _ = selected.get(src, default)
+                suffix = '.jpg' if effective.to in {'jpg', 'jpeg'} else f'.{effective.to}'
+                return _with_output_suffix((target / _relative_output_path(source, src)).with_suffix(''), suffix)
+
+            _require_distinct_outputs(output_for(src) for src in files)
+
+        target.mkdir(parents=True, exist_ok=True)
+
+        def process_one(src: Path) -> dict:
+            current, file_mode, amount = selected.get(src, default)
+            if amount is None:
+                result = _fit_downscale_file(current, source, target, src)
+            else:
+                result = _process_batch_file(current, source, target, src, fixed(current, amount),
+                                             dpi_fn=lambda image, resized, _src: _downscale_resized_dpi(current, image, resized))
+                if 'output' in result:
+                    result['percent'] = amount
+            if settings:
+                result.update(mode=file_mode, format=current.to, print_size_mode=_downscale_print_mode(current))
             return result
-        except Exception as exc:
-            return _error_result(src, exc)
 
-    results: list[dict] = []
-    for src in tqdm(files, desc=f'Fitting target MB x{probe_workers}', unit='file'):
-        result = process_one(src)
-        _emit_result_notice(result)
-        results.append(result)
-    report = {
-        'command': 'downscale-percent',
-        'mode': 'target-mb',
-        'target_mb': target_mb,
-        'target_bytes': target_bytes,
-        'target_floor_ratio': floor_ratio,
-        'algorithm': args.algorithm,
-        'unsharp': unsharp,
-        'print_size_mode': print_size_mode,
-        'probe_workers': probe_workers,
-        'results': results,
-    }
+        # Size fitting already spends the thread budget on its probes, so do not parallelize those files again.
+        probe_workers = _effective_workers(args, 8)
+        if not settings or any(selected.get(src, default)[2] is None for src in files):
+            results = []
+            desc = 'Processing' if settings else f'Fitting target MB x{probe_workers}'
+            for src in tqdm(files, desc=desc, unit='file'):
+                result = process_one(src)
+                _emit_result_notice(result)
+                results.append(result)
+        else:
+            results = _run_parallel(files, args, process_one)
+
+        if settings:
+            summary = {'mode': 'individual', 'files_with_settings': len(settings)}
+        else:
+            target_mb = float(getattr(args, 'target_mb', 1.0) or 1.0)
+            summary = {'mode': 'target-mb', 'target_mb': target_mb, 'algorithm': args.algorithm,
+                       'unsharp': unsharp, 'print_size_mode': print_mode, 'probe_workers': probe_workers}
+
+    report = {'command': 'downscale-percent', **summary, 'results': results}
+    if summary['mode'] == 'target-mb':
+        report.update(target_bytes=max(1, round(summary['target_mb'] * 1024 * 1024)),
+                      target_floor_ratio=max(0.0, min(1.0, float(getattr(args, 'target_floor_ratio', 0.8) or 0.8))))
     write_json_report(Path(args.log_dir), report)
-    print(json.dumps({**_batch_summary(results), 'mode': 'target-mb', 'target_mb': target_mb, 'algorithm': args.algorithm, 'unsharp': unsharp, 'print_size_mode': print_size_mode, 'probe_workers': probe_workers}, ensure_ascii=False, indent=2))
+    print(json.dumps({**_batch_summary(results), **summary}, ensure_ascii=False, indent=2))
     return 1 if _has_errors(results) else 0
 
 

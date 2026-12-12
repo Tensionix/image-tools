@@ -23,6 +23,7 @@ public sealed class Values
     readonly HashSet<string> _shared;
 
     readonly Dictionary<string, string> _held = new();
+    Dictionary<string, string>? _file;
     /// <summary>Every field the page has met, by its id: a condition may name a field that is not drawn.</summary>
     readonly Dictionary<string, Field> _known = new();
 
@@ -79,11 +80,24 @@ public sealed class Values
         return FieldKinds.Text(value);
     }
 
-    public string Get(Field field) => Home(field.Id)._held.TryGetValue(field.Id, out var value) ? value : DefaultOf(field);
+    string Common(Field field) => Home(field.Id)._held.TryGetValue(field.Id, out var value) ? value : DefaultOf(field);
+
+    public string Get(Field field) => _file is not null && _file.TryGetValue(field.Id, out var value) ? value : Common(field);
 
     /// <summary>The value of a field by its id alone: what a condition asks. "" for a field the page has not met.</summary>
     public string Get(string id) =>
-        Home(id)._held.TryGetValue(id, out var value) ? value : _known.TryGetValue(id, out var field) ? DefaultOf(field) : "";
+        _file is not null && _file.TryGetValue(id, out var local) ? local
+        : Home(id)._held.TryGetValue(id, out var value) ? value : _known.TryGetValue(id, out var field) ? DefaultOf(field) : "";
+
+    /// <summary>Attach the changes of the file edited in the form, or return to the common settings.</summary>
+    public void EditFile(Dictionary<string, string>? settings)
+    {
+        if (ReferenceEquals(_file, settings)) return;
+        var previous = _file;
+        _file = settings;
+        var affected = (previous?.Keys ?? Enumerable.Empty<string>()).Concat(settings?.Keys ?? Enumerable.Empty<string>()).Distinct().ToArray();
+        foreach (var id in affected) Changed?.Invoke(id);
+    }
 
     public bool IsOn(Field field) => Get(field) == "true";
 
@@ -98,6 +112,13 @@ public sealed class Values
         Learn(new[] { field });
         var home = Home(field.Id);
         if (Get(field) == value) return;
+        if (_file is not null)
+        {
+            if (value == Common(field)) _file.Remove(field.Id);
+            else _file[field.Id] = value;
+            Changed?.Invoke(field.Id);
+            return;
+        }
         // A value equal to the default is not held.
         if (value == DefaultOf(field)) home._held.Remove(field.Id);
         else home._held[field.Id] = value;
@@ -110,7 +131,11 @@ public sealed class Values
         foreach (var field in fields)
         {
             var home = Home(field.Id);
-            if (home._held.Remove(field.Id)) home.Changed?.Invoke(field.Id);
+            if (_file is not null)
+            {
+                if (_file.Remove(field.Id)) Changed?.Invoke(field.Id);
+            }
+            else if (home._held.Remove(field.Id)) home.Changed?.Invoke(field.Id);
         }
     }
 
@@ -123,10 +148,11 @@ public sealed class Values
         : node.Fields.FirstOrDefault(field => IsList(field) && field.MinSelected > 0 && inSight(field) && Picked(field).Count < field.MinSelected);
 
     /// <summary>The values of an operation as the door reads them (--params): every field of its form by its id, in the type the field has.</summary>
-    public string ForDoor(Node node)
+    public string ForDoor(Node node, IReadOnlyDictionary<string, string>? file = null)
     {
         var payload = new JsonObject();
-        foreach (var field in node.Fields) payload[field.Id] = Json(field);
+        foreach (var field in node.Fields)
+            payload[field.Id] = Json(field, file is not null && file.TryGetValue(field.Id, out var value) ? value : Common(field));
         return payload.ToJsonString(new JsonSerializerOptions
         {
             WriteIndented = true,
@@ -134,14 +160,21 @@ public sealed class Values
         });
     }
 
-    JsonNode? Json(Field field)
+    public static JsonObject FileChanges(Node node, IReadOnlyDictionary<string, string> changes)
     {
-        if (!IsChanged(field))
+        var payload = new JsonObject();
+        foreach (var field in node.Fields)
+            if (changes.TryGetValue(field.Id, out var value)) payload[field.Id] = Json(field, value);
+        return payload;
+    }
+
+    static JsonNode? Json(Field field, string text)
+    {
+        if (text == DefaultOf(field))
         {
             var raw = field.DefaultInUse;
             if (raw.ValueKind is not (JsonValueKind.Undefined or JsonValueKind.Null)) return JsonNode.Parse(raw.GetRawText());
         }
-        var text = Get(field);
         return field.Kind switch
         {
             "checkbox" => JsonValue.Create(text == "true"),
@@ -165,7 +198,10 @@ public sealed class Values
     {
         var changed = new Dictionary<string, string>();
         foreach (var field in node.Fields)
-            if (IsChanged(field)) changed[field.Id] = Get(field).Replace(ListSeparator, ',');
+        {
+            var value = Common(field);
+            if (value != DefaultOf(field)) changed[field.Id] = value.Replace(ListSeparator, ',');
+        }
         return changed;
     }
 }

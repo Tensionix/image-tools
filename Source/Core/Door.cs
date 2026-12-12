@@ -55,6 +55,7 @@ public static class Door
     static IEnumerable<string> Head => new[] { "-X", "utf8", "-u", Paths.DoorScript, "--language", Lang.Code == "ru" ? "ru" : "en" };
 
     public static string ParamsFile => Path.Combine(Paths.Session, "params.json");
+    public static string FileParamsFile => Path.Combine(Paths.Session, "file-params.json");
     public static string ResultFile => Path.Combine(Paths.Session, "result.json");
     /// <summary>The stop signal: the file appears - the operation stops at its next safe point.</summary>
     public static string StopFile => Path.Combine(Paths.Session, "stop.flag");
@@ -87,20 +88,22 @@ public static class Door
     public static string SourceOf(Page? page, string folder) => page is { Source: true } ? folder : "";
 
     /// <summary>The same run as a person would type it: written into the journal at every start.</summary>
-    public static string RunLine(string operation, string source, string target, IReadOnlyDictionary<string, string> changed)
+    public static string RunLine(string operation, string source, string target, IReadOnlyDictionary<string, string> changed, bool individual = false)
     {
         var words = new List<string> { Paths.DoorName, "run", "--operation", operation };
         if (source.Length > 0) { words.Add("--source"); words.Add(Paths.Short(source)); }
         if (target.Length > 0) { words.Add("--target"); words.Add(Paths.Short(target)); }
+        if (individual) { words.Add("--file-params"); words.Add(FileParamsFile); }
         foreach (var (name, value) in changed) { words.Add("--set"); words.Add(name + "=" + value); }
         return string.Join(" ", words.Select(Quote));
     }
 
     /// <summary>A run: the values of the fields go by a file - a text with quotes is not for a command line.</summary>
-    public static Launch Run(string operation, string source, string target)
+    public static Launch Run(string operation, string source, string target, bool individual = false)
     {
         var args = Head.Concat(new[] { "run", "--operation", operation }).ToList();
         args.AddRange(Folders(source, target));
+        if (individual) args.AddRange(new[] { "--file-params", FileParamsFile });
         // The colours the services write their lines in come as they are: the terminal shows them (Core\Ansi.cs).
         // --live: the bar the engine draws for every file comes as the share done and one live line, not as lines of the journal.
         args.AddRange(new[] { "--params", ParamsFile, "--result", ResultFile, "--cancel-file", StopFile, "--colours", "--live" });
@@ -108,13 +111,14 @@ public static class Door
     }
 
     /// <summary>The files of the last run are cleared away and the values of the new one written; the reason when that did not work.</summary>
-    public static string Prepare(string valuesJson)
+    public static string Prepare(string valuesJson, string? fileParams = null)
     {
         try
         {
-            foreach (var file in new[] { ResultFile, StopFile })
+            foreach (var file in new[] { ResultFile, StopFile, FileParamsFile })
                 if (File.Exists(file)) File.Delete(file);
             File.WriteAllText(ParamsFile, valuesJson, new UTF8Encoding(false));
+            if (fileParams is not null) File.WriteAllText(FileParamsFile, fileParams, new UTF8Encoding(false));
             return "";
         }
         catch (Exception ex) { return ex.Message; }

@@ -194,9 +194,12 @@ public partial class MainWindow
 
     void SetSource(string path)
     {
-        _source = Paths.Full(path);
+        var full = Paths.Full(path);
+        var changed = !string.Equals(_source, full, StringComparison.OrdinalIgnoreCase);
+        _source = full;
         ShowPath(SourceBox, _source);
         ShowPins();
+        if (changed) PreviewSourceChanged();
     }
 
     void SetTarget(string path)

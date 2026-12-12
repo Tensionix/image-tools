@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -141,10 +142,20 @@ def add_common_io(
     default_to: str = 'png',
     include_set_dpi: bool = True,
     output_choices: tuple[str, ...] = OUTPUT_FORMAT_CHOICES,
+    multiple_formats: bool = False,
 ) -> None:
     parser.add_argument('--input', required=True, help='Input file or folder')
     parser.add_argument('--output', required=True, help='Output file or folder')
-    parser.add_argument('--to', default=default_to, choices=list(output_choices))
+    if multiple_formats:
+        def format_list(value: str) -> str:
+            formats = value.split(',')
+            if any(fmt not in output_choices for fmt in formats):
+                raise argparse.ArgumentTypeError('choose from ' + ', '.join(output_choices))
+            return ','.join(dict.fromkeys(formats))
+
+        parser.add_argument('--to', default=default_to, type=format_list, metavar='FORMAT[,FORMAT...]')
+    else:
+        parser.add_argument('--to', default=default_to, choices=list(output_choices))
     parser.add_argument('--jpeg-quality', type=parse_jpeg_quality, default=83)
     parser.add_argument('--png-preset', default='balanced', choices=['fast', 'balanced', 'small'])
     parser.add_argument('--metadata', default='preserve_dpi_color', choices=['preserve_all', 'preserve_dpi_color', 'strip_all'])
@@ -302,13 +313,13 @@ def build_parser() -> argparse.ArgumentParser:
     split_tiff.set_defaults(func=cmd_split_tiff)
 
     plotter = sub.add_parser('plotter-size', help='Fit print size for plotter roll by writing DPI metadata')
-    add_common_io(plotter, default_to='png', include_set_dpi=False, output_choices=PIXEL_DPI_OUTPUT_FORMAT_CHOICES)
+    add_common_io(plotter, include_set_dpi=False, output_choices=PIXEL_DPI_OUTPUT_FORMAT_CHOICES, multiple_formats=True)
     plotter.add_argument('--side', required=True, choices=['short', 'long'])
     plotter.add_argument('--target-mm', type=parse_positive_int, required=True)
     plotter.set_defaults(func=cmd_plotter_size)
 
     plotter_dpi = sub.add_parser('plotter-dpi-only', help='Set DPI metadata without resampling')
-    add_common_io(plotter_dpi, default_to='png', include_set_dpi=False, output_choices=PIXEL_DPI_OUTPUT_FORMAT_CHOICES)
+    add_common_io(plotter_dpi, include_set_dpi=False, output_choices=PIXEL_DPI_OUTPUT_FORMAT_CHOICES, multiple_formats=True)
     plotter_dpi.add_argument('--dpi', type=parse_positive_int, required=True)
     plotter_dpi.set_defaults(func=cmd_plotter_dpi_only)
 
@@ -389,6 +400,8 @@ def build_parser() -> argparse.ArgumentParser:
     downscale.add_argument('--unsharp', type=parse_bool, default=True, help='Apply a mild Unsharp Mask after Lanczos downscaling')
     downscale.add_argument('--print-size-mode', default='scale', choices=['scale', 'dpi'], help='scale keeps source DPI metadata; dpi writes proportional DPI to preserve physical print size')
     downscale.set_defaults(func=cmd_downscale_percent)
+    for command_parser in (downscale, plotter, plotter_dpi, split_half):
+        command_parser.add_argument('--file-params', default='', help=argparse.SUPPRESS)
 
     # The pictures inside DOCX, PPTX and PDF: their resolution checked, and raised in a copy.
     from documents.commands import add_parsers as add_document_parsers
@@ -437,9 +450,51 @@ def print_info() -> int:
     return 0
 
 
+FILE_PARAM_FIELDS = {
+    'downscale-percent': {
+        'scale_mode', 'custom_percent', 'target_mb', 'algorithm', 'unsharp', 'print_size_mode', 'to', 'jpeg_quality',
+    },
+    'plotter-size': {'side', 'target_mm', 'to'},
+    'plotter-dpi-only': {'dpi', 'to'},
+    'split-half': {'mode', 'orientation', 'parts', 'rows', 'columns', 'to', 'jpeg_quality'},
+    'rotate-angle': {'angle', 'fit', 'fill', 'to', 'jpeg_quality'},
+}
+
+
+def read_file_params(parser, arguments: list[str], args: argparse.Namespace) -> dict[str, argparse.Namespace]:
+    files = json.loads(Path(args.file_params).read_text(encoding='utf-8-sig'))
+    if not isinstance(files, dict):
+        raise ValueError('File settings must be an object of relative paths')
+    settings = {}
+    fields = FILE_PARAM_FIELDS[args.command]
+    for name, changes in files.items():
+        relative = Path(name)
+        key = os.path.normcase(str(relative))
+        if not relative.parts or relative.anchor or '..' in relative.parts or key in settings:
+            raise ValueError(f'Invalid or repeated file settings path: {name}')
+        if not isinstance(changes, dict) or changes.keys() - fields:
+            raise ValueError(f'Invalid settings for {name}')
+        switches = []
+        for field, value in changes.items():
+            if isinstance(value, list):
+                value = ','.join(map(str, value))
+            switches.append(f"--{field.replace('_', '-')}={value}")
+        effective = parser.parse_args([*arguments, *switches])
+        if 'scale_mode' in changes:
+            effective.percent = None
+        settings[key] = effective
+    return settings
+
+
 def main() -> int:
     parser = build_parser()
-    args = parser.parse_args()
+    arguments = sys.argv[1:]
+    args = parser.parse_args(arguments)
+    if getattr(args, 'file_params', ''):
+        try:
+            args.file_settings = read_file_params(parser, arguments, args)
+        except (OSError, ValueError) as error:
+            parser.error(str(error))
     configure_image_pixel_guard(bool(getattr(args, 'allow_huge_images', False)))
     if args.command == 'info':
         return print_info()

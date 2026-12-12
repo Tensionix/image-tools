@@ -1,5 +1,19 @@
 # Changelog
 
+## 3.8.0 — 2026-12-10
+
+- Adjust the angle, canvas, fill and format for individual images in Turn by angle.
+
+## 3.7.0 — 2026-12-10
+
+- Set DPI, roll dimensions and split settings for individual source images from the preview.
+- Show the calculated DPI and print dimensions in the preview of the two DPI operations.
+
+## 3.6.0 — 2026-12-10
+
+- Give individual source images their own settings in File size. Set them from the preview and run the folder as one batch.
+- Accept source-relative file overrides through `image_cli.cmd run --file-params`.
+
 ## 3.5.0 — 2026-12-04
 
 - Let users type or paste input and output paths next to the native folder-picker icons in the agent's action tree.

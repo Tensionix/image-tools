@@ -58,6 +58,12 @@ public partial class MainWindow
     Border _pvFrame = null!;
     readonly List<ToggleButton> _pvModes = new();
     Button _pvFold = null!;
+    StackPanel _pvFileTools = null!;
+    ToggleButton _pvCommon = null!, _pvFile = null!;
+    Button _pvResetFile = null!;
+    Node? _previewNode;
+    string? _previewFile;
+    bool _editPreviewFile;
 
     void WirePreview()
     {
@@ -84,6 +90,14 @@ public partial class MainWindow
         side.Children.Add(title);
         _pvName = new TextBlock { Classes = { "note" }, TextTrimming = TextTrimming.CharacterEllipsis };
         side.Children.Add(_pvName);
+        _pvFileTools = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4, IsVisible = false };
+        _pvCommon = ScopeButton("Для всех", "preview_common_settings", perFile: false);
+        _pvFile = ScopeButton("Этот файл", "preview_file_settings", perFile: true);
+        _pvResetFile = Tool("undo-2", "Сбросить настройки этого файла", "preview_reset_file_settings", ResetPreviewFile);
+        _pvFileTools.Children.Add(_pvCommon);
+        _pvFileTools.Children.Add(_pvFile);
+        _pvFileTools.Children.Add(_pvResetFile);
+        side.Children.Add(_pvFileTools);
         var tools = new WrapPanel { Orientation = Orientation.Horizontal };
         var steps = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4, Margin = new Thickness(0, 0, 10, 4) };
         steps.Children.Add(Tool("chevron-left", "Предыдущая картинка источника", "preview_back", () => StepPreview(-1)));
@@ -118,24 +132,55 @@ public partial class MainWindow
         WorkArea.LayoutUpdated += (_, _) => FitPreview();
     }
 
+    ToggleButton ScopeButton(string text, string id, bool perFile)
+    {
+        var button = new ToggleButton { Classes = { "switch" }, Content = Lang.T(text) };
+        Avalonia.Automation.AutomationProperties.SetAutomationId(button, id);
+        button.Click += (_, _) =>
+        {
+            Shell.Focus();
+            _editPreviewFile = perFile;
+            UpdatePreviewScope();
+            PreviewSoon();
+        };
+        return button;
+    }
+
     /// <summary>A page comes into sight: the preview is shown when the layout gives it one, and listens to its fields.</summary>
     void ShowPreview(Page page)
     {
         bool on = page.Preview && Door.Ready;
         PreviewCard.IsVisible = on;
-        if (_previewValues is not null) _previewValues.Changed -= PreviewHeard;
+        if (_previewValues is not null)
+        {
+            _previewValues.Changed -= PreviewHeard;
+            _previewValues.EditFile(null);
+        }
         _previewValues = on ? _store.Of(page) : null;
         if (_previewValues is not null) _previewValues.Changed += PreviewHeard;
-        if (!on) return;
-        _previewAt = 0;
-        PreviewSoon();
+        _previewNode = on ? page.Operations.FirstOrDefault(one => one.Runs && one.Beside.Length == 0) : null;
+        PreviewSourceChanged();
     }
 
-    void PreviewHeard(string _) => PreviewSoon();
+    void PreviewSourceChanged()
+    {
+        _previewAt = 0;
+        _previewFile = null;
+        _editPreviewFile = false;
+        UpdatePreviewScope();
+        if (_previewFolded) _ = RefreshPreview(); else PreviewSoon();
+    }
+
+    void PreviewHeard(string _)
+    {
+        ShowFileSettings();
+        PreviewSoon();
+    }
 
     /// <summary>The preview is asked again a moment after the last change: a slider dragged asks once.</summary>
     void PreviewSoon()
     {
+        _previewAsked++;
         if (!PreviewCard.IsVisible || _previewFolded) return;
         _previewSoon.Stop();
         _previewSoon.Start();
@@ -143,6 +188,7 @@ public partial class MainWindow
 
     void StepPreview(int by)
     {
+        Shell.Focus();
         _previewAt += by;
         _ = RefreshPreview();
     }
@@ -217,12 +263,13 @@ public partial class MainWindow
 
     async Task RefreshPreview()
     {
-        if (_page is not { Preview: true } page || !PreviewCard.IsVisible || _previewFolded) return;
-        var node = page.Operations.FirstOrDefault(one => one.Runs && one.Beside.Length == 0);
-        if (node is null) return;
+        if (_page is not { Preview: true } || !PreviewCard.IsVisible || _previewNode is not { } node || _previewValues is null) return;
         var pictures = PreviewPictures();
         if (pictures.Count == 0)
         {
+            _previewFile = null;
+            UpdatePreviewScope();
+            _previewAsked++;
             _pvName.Text = "";
             _pvCount.Text = "0 / 0";
             _previewBefore = _previewAfter = null;
@@ -233,17 +280,22 @@ public partial class MainWindow
         }
         _previewAt = ((_previewAt % pictures.Count) + pictures.Count) % pictures.Count;
         var file = pictures[_previewAt];
+        _previewFile = file;
+        UpdatePreviewScope();
         _pvName.Text = Path.GetFileName(file);
         ToolTip.SetTip(_pvName, Paths.Short(file));
         _pvCount.Text = $"{_previewAt + 1} / {pictures.Count}";
+        _previewSoon.Stop();
         int asked = ++_previewAsked;
+        if (_previewFolded) return;
+        var settings = _previewValues.ForDoor(node, SettingsOf(node, file));
         Say(Lang.T("Считаю…"), "");
         var folder = Path.Combine(Paths.Session, "preview", asked.ToString());
         var values = Path.Combine(Paths.Session, "preview", $"params-{asked}.json");
         try
         {
             Directory.CreateDirectory(Path.GetDirectoryName(values)!);
-            await File.WriteAllTextAsync(values, _store.Of(page).ForDoor(node), new UTF8Encoding(false));
+            await File.WriteAllTextAsync(values, settings, new UTF8Encoding(false));
         }
         catch (Exception ex) { Say(Lang.F("предпросмотр не подготовлен: {0}", ex.Message), "bad"); return; }
         var reply = await Door.Call(new[] { "preview", "--operation", node.Id, "--file", file, "--out", folder, "--params", values }, 90_000);
@@ -323,7 +375,11 @@ public partial class MainWindow
         if (first.ValueKind == JsonValueKind.Object)
         {
             var full = first.GetProperty("full_pixels");
-            lines.Add(Lang.T("Результат") + ": " + $"{full[0].GetInt32()} × {full[1].GetInt32()} px");
+            int resultWidth = full[0].GetInt32(), resultHeight = full[1].GetInt32();
+            var result = Lang.T("Результат") + ": " + $"{resultWidth} × {resultHeight} px";
+            if (told.TryGetProperty("output_dpi", out var density) && density.TryGetDouble(out var outputDpi) && outputDpi > 0)
+                result += $" · {outputDpi:0.##} dpi · {resultWidth / outputDpi * 25.4:0.#} × {resultHeight / outputDpi * 25.4:0.#} " + Lang.T("мм");
+            lines.Add(result);
             if (made > 1) lines.Add(Lang.F("файлов из одной картинки: {0}", made));
         }
         return string.Join("\n", lines);

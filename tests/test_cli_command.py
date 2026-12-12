@@ -75,6 +75,7 @@ def test_describe_tells_the_whole_manifest(stand: Path) -> None:
     page = next(section for section in layout["sections"] if section["id"] == "size")["pages"][0]
     form = page["operations"][0]
     assert (page["id"], page["row"], form["direct"]) == ("downscale_percent", "images", False)
+    assert form["file_settings"] is True
     assert "input_path" not in {field["id"] for field in form["fields"]}
     tones = {option["value"]: option["tone"] for field in form["fields"] if field["id"] == "scale_mode" for option in field["options"]}
     assert tones == {"percent-25": "process", "percent-50": "process", "custom": "warn", "target-mb": "warn"}
@@ -100,6 +101,42 @@ def test_an_operation_runs_and_tells_how_far_it_is(stand: Path, pictures: tuple[
     assert files(target) == ["p0.png", "p1.png", "p2.png", "p3.png", "sub/p4.png", "sub/p5.png"]
     outcome = json.loads(result.read_text(encoding="utf-8"))
     assert (outcome["outcome"], outcome["ok"], outcome["operation"]) == ("done", True, "downscale_percent")
+
+
+def test_downscale_uses_individual_scales_and_formats(stand: Path, pictures: tuple[Path, Path], tmp_path: Path) -> None:
+    source, target = pictures
+    plan = tmp_path / "individual.json"
+    plan.write_text(json.dumps({
+        "p0.jpg": {"scale_mode": "percent-50"},
+        "p3.jpg": {"scale_mode": "target-mb", "target_mb": 0.1, "to": "jpg"},
+        "sub/p4.jpg": {"scale_mode": "custom", "custom_percent": 80, "to": "jpg", "jpeg_quality": 75},
+    }), encoding="utf-8")
+    done = cli(stand, "run", "--operation", "downscale_percent", "--source", str(source), "--target", str(target),
+               "--set", "scale_mode=percent-25", "--file-params", str(plan), "--live")
+    assert done.returncode == 0, done.stdout + done.stderr
+    assert files(target) == ["p0.png", "p1.png", "p2.png", "p3.jpg", "sub/p4.jpg", "sub/p5.png"]
+    expected = {"p0.png": (150, 100), "p1.png": (75, 50), "p3.jpg": (300, 200), "sub/p4.jpg": (240, 160)}
+    for name, size in expected.items():
+        with Image.open(target / name) as image:
+            assert image.size == size
+    shares = [line["progress"] for line in service_lines(done.stdout) if "progress" in line]
+    assert shares == sorted(shares) and shares[-1] == 1.0
+
+
+@pytest.mark.parametrize("changes", [
+    {"../p0.jpg": {"scale_mode": "percent-25"}},
+    {"p0.jpg": {"output_path": "other"}},
+    {"p0.jpg": {"scale_mode": "custom", "custom_percent": 401}},
+])
+def test_invalid_file_settings_are_refused_before_running(
+        stand: Path, pictures: tuple[Path, Path], tmp_path: Path, changes: dict[str, Any]) -> None:
+    source, target = pictures
+    plan = tmp_path / "individual.json"
+    plan.write_text(json.dumps(changes), encoding="utf-8")
+    done = cli(stand, "run", "--operation", "downscale_percent", "--source", str(source), "--target", str(target),
+               "--file-params", str(plan))
+    assert done.returncode == 2
+    assert not target.exists() and not service_lines(done.stdout)
 
 
 def test_a_batch_is_one_live_line_for_the_window_and_every_line_for_a_console(stand: Path, pictures: tuple[Path, Path], tmp_path: Path) -> None:
@@ -171,6 +208,87 @@ def test_one_file_may_be_the_source(stand: Path, pictures: tuple[Path, Path]) ->
     done = cli(stand, "run", "--operation", "downscale_percent", "--source", str(source / "p0.jpg"), "--target", str(target))
     assert done.returncode == 0, done.stdout[-1500:]
     assert files(target) == ["p0.png"]
+
+
+@pytest.mark.parametrize(("operation", "common", "patch", "other_patch", "densities"), [
+    ("plotter_size", ("--set", "target_mm=254"),
+     {"side": "long", "target_mm": 127}, {"target_mm": 127}, (20, 60, 40)),
+    ("plotter_dpi_only", ("--set", "dpi_preset=custom", "--set", "dpi_custom=450"),
+     {"dpi_preset": "150"}, {"dpi_custom": 525}, (450, 150, 525)),
+])
+def test_individual_print_settings_and_format_lists(stand, pictures, tmp_path, operation, common, patch,
+                                                   other_patch, densities):
+    source, target = pictures
+    plan = tmp_path / "individual.json"
+    plan.write_text(json.dumps({
+        "p0.jpg": {**patch, "to": ["jpg", "tiff"]},
+        "sub/p4.jpg": {**other_patch, "to": "png"},
+    }), encoding="utf-8")
+    done = cli(stand, "run", "--operation", operation, "--source", str(source), "--target", str(target),
+               "--set", "to=jpg,png", *common, "--file-params", str(plan))
+    assert done.returncode == 0, done.stdout + done.stderr
+    assert done.stdout.count("Run 1/1") == 1
+    common_dpi, first_dpi, fourth_dpi = densities
+    expected = {f"{fmt}/{name}.{fmt}": common_dpi
+                for name in ("p1", "p2", "p3", "sub/p5") for fmt in ("jpg", "png")}
+    expected.update({"jpg/p0.jpg": first_dpi, "tiff/p0.tiff": first_dpi, "sub/p4.png": fourth_dpi})
+    assert files(target) == sorted(expected)
+    for name, dpi in expected.items():
+        with Image.open(target / name) as image:
+            assert image.size == (300, 200)
+            assert image.info["dpi"] == pytest.approx((dpi, dpi), abs=0.02)
+
+
+def test_individual_splits_use_their_own_mode_direction_count_and_format(stand, pictures, tmp_path):
+    source, target = pictures
+    plan = tmp_path / "individual.json"
+    plan.write_text(json.dumps({
+        "p0.jpg": {"mode": "grid", "rows": 2, "columns": 3, "to": "jpg", "jpeg_quality": 90},
+        "sub/p4.jpg": {"orientation": "horizontal", "parts": 4},
+    }), encoding="utf-8")
+    done = cli(stand, "run", "--operation", "split_half", "--source", str(source), "--target", str(target),
+               "--file-params", str(plan))
+    assert done.returncode == 0, done.stdout + done.stderr
+    expected = {f"p0_{part:02d}.jpg": (100, 100) for part in range(1, 7)}
+    expected.update({f"p4_{part:02d}.png": (300, 50) for part in range(1, 5)})
+    expected.update({f"{name}_{part:02d}.png": (150, 200)
+                     for name in ("p1", "p2", "p3", "p5") for part in (1, 2)})
+    assert files(target) == sorted(expected)
+    for name, size in expected.items():
+        with Image.open(target / name) as image:
+            assert image.size == size
+
+
+def test_individual_turns_apply_each_angle_and_canvas(stand, pictures, tmp_path):
+    source, target = pictures
+    plan = tmp_path / "individual.json"
+    plan.write_text(json.dumps({
+        "p0.jpg": {"angle": -3.5, "fill": "transparent"},
+        "sub/p4.jpg": {"angle": "4,5", "fit": "keep", "fill": "black", "to": "tiff"},
+    }), encoding="utf-8")
+    done = cli(stand, "run", "--operation", "rotate_angle", "--source", str(source), "--target", str(target),
+               "--set", "angle=0", "--set", "to=png", "--file-params", str(plan))
+    assert done.returncode == 0, done.stdout + done.stderr
+    assert files(target) == ["p0.png", "p1.png", "p2.png", "p3.png", "sub/p4.tiff", "sub/p5.png"]
+    for original, output, angle, expand, mode, fill in (
+        ("p0.jpg", "p0.png", -3.5, True, "RGBA", (0, 0, 0, 0)),
+        ("p1.jpg", "p1.png", 0, True, "RGB", (255, 255, 255)),
+        ("sub/p4.jpg", "sub/p4.tiff", 4.5, False, "RGB", (0, 0, 0)),
+    ):
+        with Image.open(source / original) as before, Image.open(target / output) as after:
+            expected = before.convert(mode).rotate(-angle, resample=Image.Resampling.BICUBIC, expand=expand, fillcolor=fill)
+            assert (after.mode, after.size, after.tobytes()) == (mode, expected.size, expected.tobytes())
+
+
+@pytest.mark.parametrize("patch", [{"dpi_preset": "custom"}, {"to": []}])
+def test_invalid_individual_print_settings_refuse_the_batch(stand, pictures, tmp_path, patch):
+    source, target = pictures
+    plan = tmp_path / "individual.json"
+    plan.write_text(json.dumps({"p0.jpg": patch}), encoding="utf-8")
+    done = cli(stand, "run", "--operation", "plotter_dpi_only", "--source", str(source), "--target", str(target),
+               "--file-params", str(plan))
+    assert done.returncode == 2
+    assert not target.exists() and not service_lines(done.stdout)
 
 
 def test_images_to_pdf_writes_a_pdf_for_each_image(stand: Path, pictures: tuple[Path, Path]) -> None:

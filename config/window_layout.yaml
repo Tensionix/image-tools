@@ -117,8 +117,8 @@ sections:
     about_ru: "Печатный размер, те же пиксели"
     icon: ruler-dimension-line
     images:
-      - {op: plotter_size, icon: ruler}
-      - {op: plotter_dpi_only, icon: ruler-dimension-line}
+      - {op: plotter_size, icon: ruler, preview: true}
+      - {op: plotter_dpi_only, icon: ruler-dimension-line, preview: true}
     documents:
       - {op: docs_dpi_check, icon: scan-search, formats: [docx, pptx, pdf]}
       - {op: docs_dpi_raise, icon: image-upscale, formats: [docx, pptx, pdf]}

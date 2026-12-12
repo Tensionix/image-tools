@@ -5,6 +5,7 @@ import queue
 import shutil
 import subprocess
 import sys
+import tempfile
 import threading
 from dataclasses import replace
 from pathlib import Path
@@ -531,7 +532,9 @@ def _manifest_cli_runs(root: Path, operation: Any) -> list[tuple[list[str], dict
         raise RuntimeError('GUI CLI operation must provide parameters.fixed_args as a list.')
 
     multi_field = str(values.get('multi_field') or '')
-    if multi_field and isinstance(values.get(multi_field), list):
+    # With individual settings a file may pick its own formats. The plotter engine
+    # reads the lists in one pass and routes each file according to its selection.
+    if multi_field and isinstance(values.get(multi_field), list) and not values.get('file_settings_values'):
         selected_values = list(values.get(multi_field) or [])
     else:
         selected_values = [None]
@@ -624,7 +627,7 @@ def run_manifest_cli(context: JobContext) -> dict[str, Any]:
         # The engine once for every format ticked: the runs are parted by this line, a single run is not.
         context.log(paint(f'Run {index}/{len(runs)}', 'head' if len(runs) > 1 else 'muted'))
         context.progress(max(0.05, (index - 1) / max(1, len(runs))))
-        exit_code = _run_cli(context, args)
+        exit_code = _run_manifest_command(context, args)
         exit_codes.append(exit_code)
         if exit_code != 0:
             raise RuntimeError(f'CLI command failed with exit code {exit_code}')
@@ -633,6 +636,16 @@ def run_manifest_cli(context: JobContext) -> dict[str, Any]:
 
     context.progress(1.0)
     return {'runs': len(runs), 'exit_codes': exit_codes}
+
+
+def _run_manifest_command(context: JobContext, args: list[str]) -> int:
+    changes = context.operation.parameters.get('file_settings_values')
+    if not changes:
+        return _run_cli(context, args)
+    with tempfile.TemporaryDirectory(prefix='file-params-', dir=context.report_dir) as folder:
+        settings = Path(folder) / 'settings.json'
+        settings.write_text(json.dumps(changes, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+        return _run_cli(context, [*args, '--file-params', str(settings)])
 
 
 def run_documents_cli(context: JobContext) -> dict[str, Any]:
@@ -649,12 +662,6 @@ def run_documents_cli(context: JobContext) -> dict[str, Any]:
     return {'runs': len(runs), 'exit_codes': exit_codes, 'report': str(context.report_dir)}
 
 
-def _plotter_dpi_only_values(operation: Any) -> dict[str, Any]:
-    params = dict(operation.parameters)
-    defaults = params.get('defaults') if isinstance(params.get('defaults'), dict) else {}
-    return {**defaults, **params}
-
-
 def _plotter_dpi_from_values(values: dict[str, Any]) -> int:
     preset = str(values.get('dpi_preset') or values.get('dpi') or '300').lower()
     if preset in {'custom', 'manual', 'other'}:
@@ -666,12 +673,29 @@ def _plotter_dpi_from_values(values: dict[str, Any]) -> int:
     return dpi
 
 
-def run_plotter_dpi_only(context: JobContext) -> dict[str, Any]:
-    values = _plotter_dpi_only_values(context.operation)
+def _plotter_dpi_operation(operation: Any) -> Any:
+    params = dict(operation.parameters)
+    defaults = params.get('defaults') if isinstance(params.get('defaults'), dict) else {}
+    values = {**defaults, **params}
     dpi = _plotter_dpi_from_values(values)
-    operation = replace(context.operation, parameters={**context.operation.parameters, 'dpi': dpi})
+    params['dpi'] = dpi
+    if changes := params.get('file_settings_values'):
+        resolved = {}
+        for name, patch in changes.items():
+            individual_dpi = _plotter_dpi_from_values({**values, **patch})
+            engine_patch = {field: value for field, value in patch.items() if field not in {'dpi_preset', 'dpi_custom'}}
+            if individual_dpi != dpi:
+                engine_patch['dpi'] = individual_dpi
+            if engine_patch:
+                resolved[name] = engine_patch
+        params['file_settings_values'] = resolved
+    return replace(operation, parameters=params)
+
+
+def run_plotter_dpi_only(context: JobContext) -> dict[str, Any]:
+    operation = _plotter_dpi_operation(context.operation)
     run_manifest_cli(replace(context, operation=operation))
-    return {'dpi': dpi}
+    return {'dpi': operation.parameters['dpi']}
 
 
 def run_doctor(context: JobContext) -> dict[str, Any]:
