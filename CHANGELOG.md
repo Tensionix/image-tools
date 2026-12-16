@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.8.2 — 2026-12-14
+
+- Clarify the Russian label for fitting individual images to a file size in megabytes.
+
 ## 3.8.0 — 2026-12-10
 
 - Adjust the angle, canvas, fill and format for individual images in Turn by angle.

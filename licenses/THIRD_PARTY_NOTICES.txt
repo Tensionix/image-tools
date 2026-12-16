@@ -493,7 +493,7 @@ BUNDLED COMPONENTS
    Legal documents: L-f6fa51e9cc3f
 
 70. PyYAML
-   Version: 6.0.4
+   Version: 6.0.5
    License: MIT
    Source type: site-packages
    Provider: not recorded
@@ -780,7 +780,7 @@ BUNDLED COMPONENTS
    Legal documents: L-db2c46998b8b
 
 111. tqdm
-   Version: 4.70.1
+   Version: 4.70.2
    License: MPL-2.0 AND MIT
    Source type: site-packages
    Provider: not recorded
@@ -10033,7 +10033,7 @@ THE SOFTWARE.
 [L-8d3928f9dc44] LICENSE_1.txt
 SHA256: 8d3928f9dc4490fd635707cb88eb26bd764102a7282954307d3e5167a577e8a4
 Components: PyYAML
-Captured from: pyyaml-6.0.4/LICENSE_1.txt
+Captured from: pyyaml-6.0.5/LICENSE_1.txt
 --------------------------------------------------------------------------------
 Copyright (c) 2017-2021 Ingy döt Net
 Copyright (c) 2006-2016 Kirill Simonov
@@ -19782,7 +19782,7 @@ Captured from: audion-launcher-bundled/NOTICE-Audion-Launcher.md
 [L-fcff87c3a47c] LICENCE_1.txt
 SHA256: fcff87c3a47ce8028a8512aa182d4fcf0ad1c90544ee75cf9b343684cac194de
 Components: tqdm
-Captured from: tqdm-4.70.1/LICENCE_1.txt
+Captured from: tqdm-4.70.2/LICENCE_1.txt
 --------------------------------------------------------------------------------
 `tqdm` is a product of collaborative work.
 Unless otherwise stated, all authors (see commit logs) retain copyright

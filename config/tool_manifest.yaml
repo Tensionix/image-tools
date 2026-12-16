@@ -1677,7 +1677,7 @@ operation_groups:
                 label_ru: "Свой %"
               - value: "target-mb"
                 label: "Fit"
-                label_ru: "Подогнать"
+                label_ru: "подогнать размер в мегабайтах"
           - id: custom_percent
             type: "number"
             group: "parameters"

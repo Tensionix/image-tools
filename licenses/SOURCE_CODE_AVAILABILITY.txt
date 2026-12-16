@@ -549,10 +549,10 @@ version: 0.94.1
 url: https://github.com/tmds/Tmds.DBus.git
 
 Component: tqdm
-Version/profile: 4.70.1
+Version/profile: 4.70.2
 Method: upstream_pin
-version: 4.70.1
-url: https://pypi.org/project/tqdm/4.70.1/
+version: 4.70.2
+url: https://pypi.org/project/tqdm/4.70.2/
 
 
 OPTIONAL RUNTIME COMPONENTS

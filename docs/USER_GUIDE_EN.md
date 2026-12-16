@@ -3,6 +3,7 @@
 **Contents**
 
 - [Purpose](#purpose)
+- [Prepare scans for OCR](#prepare-scans-for-ocr)
 - [Quick Route](#quick-route)
 - [The Window](#the-window)
 - [Source and Target](#source-and-target)
@@ -20,6 +21,10 @@ This is the English companion to `USER_GUIDE_RU.md`.
 Audion Image Tools is a portable program for batch work on images, PDF, and the pictures inside DOCX, PPTX and PDF documents: conversion, PDF pages, images to PDF and pictures out of PDF, turning and cropping, size, DPI without touching pixels, colour profiles and correction, metadata, printable sheets, contact sheets, and the resolution and weight of the pictures in documents.
 
 `Start.exe` opens the window. Every button of the window is a run of the console command `image_cli.cmd` with the same settings; the same work can be done from a console (see "The console command").
+
+## Prepare scans for OCR
+
+Keep the original. For small tables export a full PDF page to PNG and check orientation and decimal separators. Pass the copy to Audion Office OCR AI. Make a separate smaller copy for delivery. The megabyte target applies to each image individually. Changing DPI without changing the pixel count does not recover detail.
 
 ## Quick Route
 

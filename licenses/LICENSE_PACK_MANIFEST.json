@@ -1,7 +1,7 @@
 {
   "schema": "audion.build_licenses.pack_manifest.v1",
-  "generated_utc": "2026-12-12T22:56:48Z",
-  "run_id": "20261212T225641Z_audion-image-tools_a752f89b",
+  "generated_utc": "2026-12-16T00:04:29Z",
+  "run_id": "20261216T000423Z_audion-image-tools_a4be67fd",
   "project_id": "audion-image-tools",
   "project_name": "Audion Image Tools",
   "scan_root": ".",
@@ -9,28 +9,28 @@
   "files": [
     {
       "name": "THIRD_PARTY_NOTICES.txt",
-      "sha256": "ef5f5a4af2af708d0900c8f279e7ee0991d739b7900c4d5c78846873260db526",
+      "sha256": "367141ff51f6bc39e8dcac74a4686fa15f0863481bd082f484241241be78cff2",
       "size": 976645
     },
     {
       "name": "SOURCE_CODE_AVAILABILITY.txt",
-      "sha256": "1c51adddf8499db63840c01fe5d823e684f4928a613d2ad6d0969bf7fad0784e",
+      "sha256": "ca3d124a1e50781cc306ea19e51e4ae45eb0b750cc46fd35e9d486a12e530525",
       "size": 13459
     },
     {
       "name": "COMPONENTS.json",
-      "sha256": "951fd1c38f8d59c2d479495c94418fe0133b454656e7f680d3a5514951984e23",
+      "sha256": "f6399c976411d2ed91922111a3b0543c43aad1786d49778f9ad5dddbe89f2352",
       "size": 189750
     },
     {
       "name": "_records.json",
-      "sha256": "e1bac88a2d2ba21adf5503a7dbd4d82987a8c7f7627bdc37a67628207e6a1345",
+      "sha256": "848b24af5e218256951e13e093452bea6eca39c14a85faaf943388d9623dc27b",
       "size": 51122
     },
     {
       "name": "LICENSE_SCAN_REPORT.md",
-      "sha256": "85d3bf2f7ed97215d3a3a7b1688c0fc49ecf69bebc0f917537040c3bc199cedb",
-      "size": 9438
+      "sha256": "ee5d30d627ff81c5ae425b8c552825664ff9127392a62d032f90e4e786eba06c",
+      "size": 8694
     }
   ]
 }
