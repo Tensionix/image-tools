@@ -14,7 +14,7 @@ def _within(inner: str, outer: str) -> bool:
     return inner == outer or inner.startswith(outer.rstrip("\\/") + os.sep)
 
 
-def routes_cross(source: Path, target: Path) -> str:
+def routes_cross(source: Path, target: Path, *, allow_parent_target: bool = False) -> str:
     """Why the Target may not take what the Source holds; "" - it may.
 
     A copy is written into the Target under the path it has in the Source. A Target that is the
@@ -31,7 +31,8 @@ def routes_cross(source: Path, target: Path) -> str:
         return "the Target is the Source itself: the copies would take the place of the originals. Choose another Target."
     if _within(dst, src):
         return "the Target lies inside the Source: its files would be read as originals and copies could land on them. Choose a Target outside the Source."
-    if _within(src, dst):
+    # A flat, create-only export may put its PDF beside the source folder.
+    if not allow_parent_target and _within(src, dst):
         return "the Source lies inside the Target: copies could land on the originals. Choose a Target that does not hold the Source."
     return ""
 

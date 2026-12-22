@@ -174,7 +174,7 @@ NEW_SINCE_THE_FORMER_WINDOW = {"docs_dpi_check", "docs_dpi_raise", "docs_shrink"
                                "quick_rotate_cw", "quick_rotate_ccw", "quick_rotate_180", "quick_flip_h", "quick_flip_v",
                                "rotate_angle", "add_margins",
                                "pdf_dpi_check", "pdf_dpi_raise", "pdf_shrink_images", "pdf_watermark",
-                               "pdf_rotate_pages", "pdf_merge", "pdf_split", "quick_pdf_clean_meta",
+                               "pdf_rotate_pages", "pdf_merge", "pdf_split", "quick_pdf_clean_meta", "trim_folders_pdf", "mapinfo_export",
                                "exact_size", "quick_scale_a3", "quick_scale_x2", "quick_scale_x3", "quick_strip_meta",
                                "frames_to_animation", "color_adjust", "png_palette", "quick_auto_levels", "quick_png_256"}
 

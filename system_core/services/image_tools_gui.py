@@ -639,6 +639,13 @@ def run_manifest_cli(context: JobContext) -> dict[str, Any]:
 
 
 def _run_manifest_command(context: JobContext, args: list[str]) -> int:
+    if context.operation.id == 'trim_folders_pdf':
+        # The parent owns scratch space even if STOP terminates the child. Never
+        # scan the destination (possibly a drive root) for other jobs' partial files.
+        target = Path(args[args.index('--destination') + 1])
+        target.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix='.audion-', dir=target) as scratch:
+            return _run_cli(context, [*args, '--work-dir', scratch])
     changes = context.operation.parameters.get('file_settings_values')
     if not changes:
         return _run_cli(context, args)

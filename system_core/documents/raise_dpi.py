@@ -1,6 +1,7 @@
 """The copy of a document whose pictures reach a resolution, with the check of the copy built in.
 
-Only the streams of the pictures are written: the text, the pages, the place and the size of every
+In page mode the sheet and content are scaled together without rewriting raster data.
+In the original modes only the streams of the pictures are written: the text, the pages, the place and the size of every
 picture stay as they are. A picture below the threshold gets pixels - every pixel repeated as a
 square of 2 x 2 (3 x 3 when two are not enough), or a smooth Lanczos resample; a picture already at
 the threshold keeps its pixels and only states the threshold of itself (JFIF and EXIF of a JPEG,
@@ -41,7 +42,7 @@ Image.MAX_IMAGE_PIXELS = MOST_PIXELS * 2
 @dataclass
 class Options:
     threshold: int = 300
-    # "actual" - pixels and the label; "label" - the label alone, no pixel is added.
+    # "actual" adds pixels, "label" changes metadata, "page" scales the sheet.
     what: str = "actual"
     # "repeat" - every pixel a square; "smooth" - Lanczos.
     method: str = "repeat"
@@ -620,6 +621,9 @@ def check_pdf(found: Scan, outcome: Outcome, options: Options) -> None:
 def raise_document(found: Scan, output: Path, options: Options, step=None) -> Outcome:
     if found.refusal:
         return Outcome(found.document, None, status="refused", reason=found.refusal)
+    if options.what == "page":
+        from .pdf_page_dpi import scale_pages
+        return scale_pages(found, output, options.threshold, step)
     try:
         if found.kind == "pdf":
             return raise_pdf(found, output, options, step)

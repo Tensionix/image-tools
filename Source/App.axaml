@@ -462,6 +462,10 @@
     <Application.Styles>
         <FluentTheme />
 
+        <Style Selector="ToolTip TextBlock">
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="MaxWidth" Value="460"/>
+        </Style>
         <Style Selector="ToolTip">
             <Setter Property="Background" Value="{DynamicResource TooltipBg}"/>
             <Setter Property="Foreground" Value="{DynamicResource TextMain}"/>
@@ -582,22 +586,16 @@
             <Setter Property="Width" Value="10"/>
             <Setter Property="Height" Value="10"/>
             <Setter Property="Stretch" Value="None"/>
-            <Setter Property="Stroke" Value="{DynamicResource TextMuted}"/>
-            <!-- Drawn on a 10 grid; App.CenterIcon moves each drawing to the middle of
-                 its box and shows it IconScale times larger (the clear space in a 24
-                 button was lavish). The line is thinner in the same measure: it still
-                 looks 1.4 thick. -->
-            <Setter Property="StrokeThickness" Value="1.11"/>
-            <Setter Property="StrokeLineCap" Value="Round"/>
-            <Setter Property="StrokeJoin" Value="Round"/>
+            <Setter Property="Fill" Value="{DynamicResource TextMuted}"/>
+            <Setter Property="StrokeThickness" Value="0"/>
             <Setter Property="HorizontalAlignment" Value="Center"/>
             <Setter Property="VerticalAlignment" Value="Center"/>
         </Style>
         <Style Selector="Button.small:pointerover Path.icon">
-            <Setter Property="Stroke" Value="{DynamicResource TextMain}"/>
+            <Setter Property="Fill" Value="{DynamicResource TextMain}"/>
         </Style>
         <Style Selector="Button.tool:pointerover Path.icon">
-            <Setter Property="Stroke" Value="{DynamicResource TextMain}"/>
+            <Setter Property="Fill" Value="{DynamicResource TextMain}"/>
         </Style>
 
         <!-- Switch: a row of mutually exclusive buttons instead of a drop-down. -->
@@ -629,7 +627,7 @@
             <Setter Property="BorderBrush" Value="{DynamicResource Quasar}"/>
         </Style>
         <Style Selector="Button.tool.mid.on Path.icon">
-            <Setter Property="Stroke" Value="{DynamicResource TextMain}"/>
+            <Setter Property="Fill" Value="{DynamicResource TextMain}"/>
         </Style>
         <!-- The power of the tunnel to the router of BASE: green while it is up, amber while its service stands but the tunnel is down. -->
         <Style Selector="Button.tool.mid.live">
@@ -641,7 +639,7 @@
             <Setter Property="BorderBrush" Value="{DynamicResource RunBorder}"/>
         </Style>
         <Style Selector="Button.tool.mid.live Path.icon">
-            <Setter Property="Stroke" Value="{DynamicResource DotOk}"/>
+            <Setter Property="Fill" Value="{DynamicResource DotOk}"/>
         </Style>
         <Style Selector="Button.tool.mid.down">
             <Setter Property="Background" Value="{DynamicResource WarnBg}"/>
@@ -652,7 +650,7 @@
             <Setter Property="BorderBrush" Value="{DynamicResource WarnBorder}"/>
         </Style>
         <Style Selector="Button.tool.mid.down Path.icon">
-            <Setter Property="Stroke" Value="{DynamicResource DotWarn}"/>
+            <Setter Property="Fill" Value="{DynamicResource DotWarn}"/>
         </Style>
         <!-- Audion Sync Tools: the badge of the probe - darker than the window, so it reads as an instrument, not as a caption. -->
         <Style Selector="Border.probe">
@@ -701,7 +699,7 @@
             <Setter Property="BorderBrush" Value="{DynamicResource DocInk}"/>
         </Style>
         <Style Selector="ToggleButton.switch.section.doc Path.icon, ToggleButton.switch.section.doc:checked Path.icon">
-            <Setter Property="Stroke" Value="{DynamicResource DocInk}"/>
+            <Setter Property="Fill" Value="{DynamicResource DocInk}"/>
         </Style>
         <Style Selector="ToggleButton.switch.section.doc TextBlock.sectionname">
             <Setter Property="Foreground" Value="{DynamicResource DocInk}"/>
@@ -795,7 +793,7 @@
             <Setter Property="Background" Value="{DynamicResource SwitchBg}"/>
             <Setter Property="BorderBrush" Value="{DynamicResource SwitchBorder}"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="CornerRadius" Value="999"/>
             <Setter Property="Padding" Value="8,0"/>
             <Setter Property="Height" Value="24"/>
         </Style>
@@ -836,7 +834,7 @@
             <Setter Property="VerticalAlignment" Value="Center"/>
         </Style>
         <Style Selector="ToggleButton.switch:checked Path.icon">
-            <Setter Property="Stroke" Value="{DynamicResource TextMain}"/>
+            <Setter Property="Fill" Value="{DynamicResource TextMain}"/>
         </Style>
         <Style Selector="ToggleButton.switch:checked Path.iconfill">
             <Setter Property="Fill" Value="{DynamicResource TextMain}"/>
@@ -915,7 +913,7 @@
             <Setter Property="VerticalContentAlignment" Value="Center"/>
         </Style>
         <Style Selector="Button.rootjump:pointerover Path.icon">
-            <Setter Property="Stroke" Value="{DynamicResource TextMain}"/>
+            <Setter Property="Fill" Value="{DynamicResource TextMain}"/>
         </Style>
         <!-- ⋮ on the active tab: its menu. Quiet until the pointer is on it. -->
         <Style Selector="Button.tabmenu">
@@ -1016,7 +1014,7 @@
         <Style Selector="Border.badge">
             <Setter Property="BorderBrush" Value="{DynamicResource BorderSoft}"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="CornerRadius" Value="7"/>
+            <Setter Property="CornerRadius" Value="999"/>
             <Setter Property="Padding" Value="9,3,10,3"/>
             <Setter Property="MinHeight" Value="30"/>
         </Style>
@@ -1031,7 +1029,7 @@
             <Setter Property="FontSize" Value="{DynamicResource FontPanel}"/>
         </Style>
         <!-- The icon of a menu line: Fluent holds it in a Viewbox that clips to the icon's 10 box, while
-             App.CenterIcon draws every icon 1.26 times larger than the box - the drives and ABOUT lost their
+             App.CenterIcon enlarges the icon beyond its layout box - the drives and ABOUT lost their
              edges (owner, 28.09). Nothing else overflows there: the column is 16 wide. -->
         <Style Selector="MenuItem /template/ ContentControl#PART_IconPresenter /template/ Viewbox">
             <Setter Property="ClipToBounds" Value="False"/>
@@ -1047,7 +1045,7 @@
         </Style>
         <!-- Restart and shut down: Burn Orange, the colour of what cannot be taken back. -->
         <Style Selector="Button.tool.mid.danger Path.icon">
-            <Setter Property="Stroke" Value="{DynamicResource BurnInk}"/>
+            <Setter Property="Fill" Value="{DynamicResource BurnInk}"/>
         </Style>
         <!-- The countdown before the computer or the screens change. -->
         <Style Selector="Border.countdown">
@@ -1206,7 +1204,7 @@
             <Setter Property="Foreground" Value="{DynamicResource BurnInk}"/>
         </Style>
         <Style Selector="ToggleButton.switch.burn:checked Path.icon">
-            <Setter Property="Stroke" Value="{DynamicResource BurnInk}"/>
+            <Setter Property="Fill" Value="{DynamicResource BurnInk}"/>
         </Style>
         <Style Selector="Button.step.burn, Button.small.burn">
             <Setter Property="Background" Value="{DynamicResource WarnBg}"/>
@@ -1214,7 +1212,7 @@
             <Setter Property="Foreground" Value="{DynamicResource BurnInk}"/>
         </Style>
         <Style Selector="Button.step.burn Path.icon, Button.small.burn Path.icon">
-            <Setter Property="Stroke" Value="{DynamicResource BurnInk}"/>
+            <Setter Property="Fill" Value="{DynamicResource BurnInk}"/>
         </Style>
         <Style Selector="Button.step.burn Path.iconfill">
             <Setter Property="Fill" Value="{DynamicResource BurnInk}"/>
@@ -1306,13 +1304,13 @@
         <Style Selector="Path.icon.flag">
             <Setter Property="Margin" Value="6,0,0,0"/>
             <Setter Property="VerticalAlignment" Value="Center"/>
-            <Setter Property="Stroke" Value="{DynamicResource AmberInk}"/>
+            <Setter Property="Fill" Value="{DynamicResource AmberInk}"/>
         </Style>
         <Style Selector="Path.icon.flag.bad">
-            <Setter Property="Stroke" Value="{DynamicResource BurnInk}"/>
+            <Setter Property="Fill" Value="{DynamicResource BurnInk}"/>
         </Style>
         <Style Selector="Path.icon.flag.quiet">
-            <Setter Property="Stroke" Value="{DynamicResource CrumbInk}"/>
+            <Setter Property="Fill" Value="{DynamicResource CrumbInk}"/>
         </Style>
         <!-- A number of the last run on its tile. -->
         <Style Selector="Border.tile">
@@ -1434,7 +1432,7 @@
             <Setter Property="Background" Value="{DynamicResource PinBg}"/>
         </Style>
         <Style Selector="Button.tool.on Path.icon">
-            <Setter Property="Stroke" Value="{DynamicResource AmberInk}"/>
+            <Setter Property="Fill" Value="{DynamicResource AmberInk}"/>
         </Style>
         <!-- A line of the list that opens under a button: a path of the history, its pin and its cross. -->
         <Style Selector="Button.histrow">
@@ -1531,10 +1529,10 @@
         </Style>
         <!-- The sign of a button that starts something wears the colour of its button. -->
         <Style Selector="Button.run Path.icon">
-            <Setter Property="Stroke" Value="{DynamicResource Run}"/>
+            <Setter Property="Fill" Value="{DynamicResource Run}"/>
         </Style>
         <Style Selector="Button.warn Path.icon, Button.danger Path.icon">
-            <Setter Property="Stroke" Value="{DynamicResource BurnInk}"/>
+            <Setter Property="Fill" Value="{DynamicResource BurnInk}"/>
         </Style>
         <!-- A switch or a small button in a cell of a grid: the grid gives the gaps. -->
         <Style Selector="ToggleButton.switch.cell, Button.small.cell">
@@ -1599,7 +1597,7 @@
             <Setter Property="Padding" Value="16,0"/>
         </Style>
         <Style Selector="Button.step.fill Path.icon">
-            <Setter Property="Stroke" Value="{DynamicResource FillInk}"/>
+            <Setter Property="Fill" Value="{DynamicResource FillInk}"/>
         </Style>
         <Style Selector="Button.step.fill TextBlock">
             <Setter Property="Foreground" Value="{DynamicResource FillInk}"/>
@@ -1653,11 +1651,37 @@
             <Setter Property="Padding" Value="12,9,12,9"/>
         </Style>
         <!-- A part of the machine in the header - Windows, the processor, a video card: a small badge. -->
+        <Style Selector="TextBlock.sheetvalue">
+            <Setter Property="FontSize" Value="{DynamicResource FontField}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextMain}"/>
+        </Style>
+        <Style Selector="Border.effect">
+            <Setter Property="Background" Value="{DynamicResource RowHover}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="CornerRadius" Value="999"/>
+            <Setter Property="Padding" Value="12,4"/>
+        </Style>
+        <Style Selector="Border.effect.keep">
+            <Setter Property="Background" Value="{DynamicResource RunBg}"/>
+        </Style>
+        <Style Selector="Border.effect.resize">
+            <Setter Property="Background" Value="{DynamicResource WarnBg}"/>
+        </Style>
+        <Style Selector="Border.effect TextBlock">
+            <Setter Property="FontSize" Value="{DynamicResource FontSwitch}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextMain}"/>
+        </Style>
+        <Style Selector="Border.effect.change TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource Quasar}"/>
+        </Style>
         <Style Selector="Border.spec">
             <Setter Property="Background" Value="{DynamicResource CardBg}"/>
             <Setter Property="BorderBrush" Value="{DynamicResource SepInk}"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="CornerRadius" Value="5"/>
+            <Setter Property="CornerRadius" Value="999"/>
             <Setter Property="Padding" Value="8,2,8,3"/>
             <Setter Property="Margin" Value="0,0,6,0"/>
         </Style>
@@ -1792,7 +1816,7 @@
             <Setter Property="Background" Value="{DynamicResource PanelBg}"/>
             <Setter Property="BorderBrush" Value="{DynamicResource SepInk}"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="CornerRadius" Value="5"/>
+            <Setter Property="CornerRadius" Value="999"/>
             <Setter Property="Padding" Value="9,0,10,0"/>
             <Setter Property="Height" Value="24"/>
         </Style>
@@ -1818,7 +1842,7 @@
             <Setter Property="BorderBrush" Value="{DynamicResource BurnInk}"/>
         </Style>
         <Style Selector="Button.tool.burn Path.icon">
-            <Setter Property="Stroke" Value="{DynamicResource BurnInk}"/>
+            <Setter Property="Fill" Value="{DynamicResource BurnInk}"/>
         </Style>
     </Application.Styles>
 </Application>

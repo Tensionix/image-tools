@@ -140,12 +140,6 @@ Method: upstream_pin
 version: 7.4.0
 url: https://github.com/json-everything/json-everything
 
-Component: Lucide
-Version/profile: 1.48.0
-Method: upstream
-version: 1.48.0
-url: https://github.com/lucide-icons/lucide
-
 Component: Markdig.Signed
 Version/profile: 0.44.0
 Method: upstream_pin
@@ -188,23 +182,11 @@ Method: upstream_pin
 version: 10.0.5
 url: https://github.com/dotnet/dotnet
 
-Component: Microsoft.Management.Infrastructure
-Version/profile: 3.0.0
-Method: upstream_pin
-version: 3.0.0
-url: https://github.com/PowerShell/MMI
-
 Component: Microsoft.Management.Infrastructure.CimCmdlets
 Version/profile: 7.6.7
 Method: upstream_pin
 version: 7.6.7
 url: https://github.com/PowerShell/PowerShell
-
-Component: Microsoft.Management.Infrastructure.Runtime.Win
-Version/profile: 3.0.0
-Method: upstream_pin
-version: 3.0.0
-url: https://github.com/PowerShell/MMI
 
 Component: Microsoft.NETCore.App.Runtime.win-x64
 Version/profile: 10.0.16
@@ -309,10 +291,10 @@ version: 13.0.4
 url: https://github.com/JamesNK/Newtonsoft.Json
 
 Component: pikepdf
-Version/profile: 10.18.4
+Version/profile: 10.18.5
 Method: upstream_pin
-version: 10.18.4
-url: https://pypi.org/project/pikepdf/10.18.4/
+version: 10.18.5
+url: https://pypi.org/project/pikepdf/10.18.5/
 
 Component: pymupdf
 Version/profile: 1.28.2
@@ -447,9 +429,9 @@ version: 7.6.7
 url: https://github.com/PowerShell/PowerShell
 
 Component: System.Net.Http.WinHttpHandler
-Version/profile: 10.0.5
+Version/profile: 10.0.16
 Method: upstream_pin
-version: 10.0.5
+version: 10.0.16
 url: https://github.com/dotnet/dotnet
 
 Component: System.Reflection.Context

@@ -257,8 +257,8 @@ public partial class MainWindow : Window
         if (_told is null) return;
         foreach (var node in _told.Layout.Service)
         {
-            var face = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6 };
-            if (Icons.Glyph(node.Icon) is not null) face.Children.Add(Icons.Sign(node.Icon));
+            var face = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
+            if (Icons.Has(node.Icon)) face.Children.Add(Icons.Sign(node.Icon, compact: true));
             face.Children.Add(new TextBlock { Text = Upper(node.Name) });
             var button = new Button { Classes = { "small" }, Content = face, Margin = new Thickness(0, 0, 4, 0) };
             button.Classes.Set("burn", node.Tone == "burn");
@@ -271,7 +271,7 @@ public partial class MainWindow : Window
         FolderTools.Children.Clear();
         foreach (var node in _told.Layout.Folders)
         {
-            var button = new Button { Classes = { "tool" }, Content = Icons.Sign(Icons.Glyph(node.Icon) is not null ? node.Icon : "trash-2"), Margin = new Thickness(4, 0, 0, 0) };
+            var button = new Button { Classes = { "tool" }, Content = Icons.Sign(Icons.Has(node.Icon) ? node.Icon : "trash-2"), Margin = new Thickness(4, 0, 0, 0) };
             button.Classes.Set("burn", node.Tone == "burn");
             Avalonia.Automation.AutomationProperties.SetAutomationId(button, "run_" + node.Id);
             ToolTip.SetTip(button, TipOf(node) + "\n" + FolderLines());
@@ -297,8 +297,8 @@ public partial class MainWindow : Window
         if (_told is null) return;
         foreach (var section in _told.Layout.Sections)
         {
-            var head = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 7, HorizontalAlignment = HorizontalAlignment.Center };
-            if (Icons.Glyph(section.Icon) is not null) head.Children.Add(Icons.Sign(section.Icon));
+            var head = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 9, HorizontalAlignment = HorizontalAlignment.Center };
+            if (Icons.Has(section.Icon)) head.Children.Add(Icons.Sign(section.Icon));
             head.Children.Add(new TextBlock { Classes = { "sectionname" }, Text = Upper(section.Name) });
             var face = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Children = { head } };
             // A line that does not fit - a larger font of SETTINGS, a narrow window - ends in an ellipsis, not at the rim.
@@ -329,8 +329,8 @@ public partial class MainWindow : Window
         PageRow.Break = -1;
         foreach (var page in section.Pages)
         {
-            var face = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 7, HorizontalAlignment = HorizontalAlignment.Center };
-            if (Icons.Glyph(page.Icon) is not null) face.Children.Add(Icons.Sign(page.Icon));
+            var face = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 9, HorizontalAlignment = HorizontalAlignment.Center };
+            if (Icons.Has(page.Icon)) face.Children.Add(Icons.Sign(page.Icon));
             face.Children.Add(new TextBlock { Classes = { "sectionname" }, Text = Upper(page.Name), TextTrimming = TextTrimming.CharacterEllipsis });
             // What an operation over documents takes, by the marks of the programs of those documents: the violet of the
             // row alone did not say that the button works on a DOCX and not on a picture (the owner, 15.10.2026).

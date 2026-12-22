@@ -380,3 +380,115 @@ def test_the_console_command_checks_and_raises(tmp_path: Path, docx: Path) -> No
     done = subprocess.run([sys.executable, "-X", "utf8", str(main), "docs-dpi-raise", "--input", str(source), "--output", str(source / "copies"),
                            "--log-dir", str(tmp_path / "logs")], capture_output=True, text=True, encoding="utf-8")
     assert done.returncode == 2 and "inside the Source" in done.stdout, done.stdout
+
+
+def test_pdf_page_size_scales_every_placement_and_box_without_resampling(tmp_path: Path):
+    src, dst = tmp_path / "source.pdf", tmp_path / "copy.pdf"
+    with pymupdf.open() as doc:
+        page = doc.new_page(width=360, height=432)
+        page.insert_text((32, 60), "Sample drawing")
+        xref = page.insert_image((40, 100, 184, 244), stream=picture((300, 300)))
+        page.insert_image((200, 150, 272, 222), xref=xref)
+        page.set_cropbox(pymupdf.Rect(10, 10, 340, 420))
+        page.set_rotation(90)
+        page = doc.new_page(width=144, height=144)
+        page.insert_image((0, 0, 72, 72), stream=picture((600, 600), "JPEG"))
+        doc.new_page(width=270, height=360).insert_text((24, 50), "Vector only")
+        doc.save(src, deflate=True)
+    raw = src.read_bytes()
+    result = raise_document(scan(src), dst, Options(what="page", threshold=300))
+    assert result.status == "done", result.reason
+    assert raw == src.read_bytes()
+    assert [p.ppi for p in scan(dst).placements] == [300, 600, 300]
+    with pymupdf.open(src) as a, pymupdf.open(dst) as b:
+        for i, factor in enumerate((0.5, 2, 1)):
+            assert b[i].rotation == a[i].rotation
+            assert b[i].get_text() == a[i].get_text()
+            assert tuple(b[i].cropbox) == pytest.approx([v * factor for v in a[i].cropbox])
+            assert tuple(b[i].mediabox) == pytest.approx([v * factor for v in a[i].mediabox])
+            for old, new in zip(a[i].get_image_info(xrefs=True), b[i].get_image_info(xrefs=True)):
+                assert old["digest"] == new["digest"]
+                assert new["bbox"] == pytest.approx([v * factor for v in old["bbox"]])
+
+
+def test_pdf_page_size_refuses_unsafe_or_empty_inputs_without_replacing_output(tmp_path: Path):
+    src, dst = tmp_path / "a.pdf", tmp_path / "b.pdf"
+    dst.write_bytes(b"existing")
+    for annotate in (False, True):
+        with pymupdf.open() as doc:
+            page = doc.new_page()
+            if annotate:
+                page.insert_image((0, 0, 72, 72), stream=picture((150, 150)))
+                page.add_text_annot((100, 120), "Comment")
+            doc.save(src)
+        result = raise_document(scan(src), dst, Options(what="page"))
+        assert result.status in ("failed", "refused") and result.output is None
+        assert dst.read_bytes() == b"existing"
+
+
+def test_map_dpi_float_noise_is_not_an_extra_repeat(tmp_path: Path):
+    from system_core.documents.placements import Placement, Picture
+    from system_core.documents.raise_dpi import target_pixels
+    pixels = (14007, 15193)
+    item = Placement(tmp_path / "map.pdf", "page 1", Picture("map", pixels),
+                     (6723.35986328125 / 72, 7292.64013671875 / 72))
+    assert item.ppi == 150
+    assert target_pixels(pixels, item.ppi, Options()) == (28014, 30386)
+    item.size_in = tuple(v / 2 for v in item.size_in)
+    assert item.ppi == 300
+    assert target_pixels(pixels, item.ppi, Options()) is None
+    item.size_in = (14007 / 299.99, 15193 / 299.99)
+    assert item.ppi < 300
+
+
+def test_sheet_preview_matches_saved_pdf_without_pixel_decoding(tmp_path: Path, monkeypatch):
+    from system_core.documents.pdf_page_dpi import sheet_preview
+    src = tmp_path / "test.pdf"
+    dst = tmp_path / "copy.pdf"
+    with pymupdf.open() as doc:
+        page = doc.new_page(width=360, height=432)
+        page.insert_image((40, 100, 184, 244), stream=picture((300, 300)))
+        page.insert_image((210, 250, 282, 322), stream=picture((350, 350)))
+        page.set_cropbox(pymupdf.Rect(10, 10, 340, 420))
+        page.set_rotation(90)
+        page = doc.new_page(width=144, height=144)
+        page.insert_image((0, 0, 72, 72), stream=picture((600, 600), "JPEG"))
+        doc.new_page(width=270, height=360).insert_text((24, 50), "Vector only")
+        doc.save(src, deflate=True)
+    raw = src.read_bytes()
+    with monkeypatch.context() as m:
+        read = pymupdf.Page.get_image_info
+        def matrices(page, *args, **kwargs):
+            assert not kwargs.get("xrefs") and not kwargs.get("hashes")
+            return read(page, *args, **kwargs)
+        m.setattr(pymupdf.Page, "get_image_info", matrices)
+        rows = sheet_preview(src)["sheets"]
+    assert src.read_bytes() == raw and not dst.exists()
+    assert [s["ppi"] for s in rows] == [150, 600, 0]
+    assert [s["factor"] for s in rows] == [.5, 2, 1]
+    assert rows[0]["width_mm"] == pytest.approx(410 * 25.4 / 72)
+    assert rows[0]["height_mm"] == pytest.approx(330 * 25.4 / 72)
+    assert sheet_preview(src, dpi=150)["sheets"][0]["factor"] == 1
+    assert sheet_preview(src, dpi=200)["sheets"][0]["factor"] == .75
+    assert sheet_preview(src, limit=1)["truncated"]
+    result = raise_document(scan(src), dst, Options(what="page", threshold=300))
+    assert result.status == "done", result.reason
+    assert any("scale changed" in note for note in result.notes)
+    for before, after in zip(rows, sheet_preview(dst)["sheets"], strict=True):
+        assert before["after_width_mm"] == pytest.approx(after["width_mm"])
+        assert before["after_height_mm"] == pytest.approx(after["height_mm"])
+
+
+def test_sheet_preview_issues_are_local_to_each_file(tmp_path: Path):
+    from system_core.documents.pdf_page_dpi import sheet_preview
+    assert sheet_preview(tmp_path)["sheets"] == []
+    (tmp_path / "a.pdf").write_bytes(b"bad")
+    with pymupdf.open() as doc:
+        page = doc.new_page()
+        page.insert_image((0, 0, 72, 72), stream=picture((150, 150)))
+        page.add_text_annot((100, 120), "Comment")
+        doc.save(tmp_path / "b.pdf")
+    bad, marked = sheet_preview(tmp_path)["sheets"]
+    assert bad["issue"] and marked["protected"]
+    with pytest.raises(ValueError):
+        sheet_preview(tmp_path, dpi=0)

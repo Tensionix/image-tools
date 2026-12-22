@@ -52,6 +52,58 @@ def service_lines(output: str) -> list[dict[str, Any]]:
     return [json.loads(line[len(CONTROL):]) for line in output.splitlines() if line.startswith(CONTROL)]
 
 
+def test_trim_folders_pdf_preset(stand: Path, tmp_path: Path) -> None:
+    source = tmp_path / "Проект"
+    first, second = source / "Листы", source / "Ещё" / "Листы"
+    for folder in (first, second):
+        folder.mkdir(parents=True)
+    for number, dpi in [(1, 150), (10, 300), (2, 200)]:
+        image = Image.new("RGB", (78, 60), "white")
+        # A near-white frame tests exact trimming, even at a difference of one.
+        image.paste((254, 254, 254), (4, 5, 74, 55))
+        image.paste((number, 20, 30), (5, 6, 73, 54))
+        image.save(first / f"{number}_лист.png", dpi=(dpi, dpi))
+    Image.new("RGB", (48, 36), "green").save(second / "лист.png", dpi=(300, 300))
+    before = {p: p.read_bytes() for p in source.rglob("*.png")}
+    existing = tmp_path / "Листы.pdf"
+    existing.write_bytes(b"previous result")
+    done = cli(stand, "run", "--operation", "trim_folders_pdf", "--source", str(source), "--target", str(tmp_path))
+    assert done.returncode == 0, done.stdout + done.stderr
+    assert before == {p: p.read_bytes() for p in source.rglob("*.png")}
+    assert existing.read_bytes() == b"previous result"
+    books = sorted(tmp_path.glob("Листы (*).pdf"))
+    assert len(books) == 2 and not list(tmp_path.glob(".audion-*"))
+    counts = []
+    for book in books:
+        with pymupdf.open(book) as doc:
+            counts.append(len(doc))
+            if len(doc) == 1:
+                continue
+            for page, (number, dpi) in zip(doc, [(1, 150), (2, 200), (10, 300)], strict=True):
+                assert page.rect.width == pytest.approx(70 * 72 / dpi, abs=0.001)
+                assert page.rect.height == pytest.approx(50 * 72 / dpi, abs=0.001)
+                (raster,) = page.get_images()
+                assert raster[8] == "FlateDecode"
+                pix = pymupdf.Pixmap(doc, raster[0])
+                assert (pix.width, pix.height) == (70, 50)
+                assert pix.pixel(0, 0) == (254, 254, 254)
+                assert pix.pixel(10, 10) == (number, 20, 30)
+    assert sorted(counts) == [1, 3]
+
+
+def test_trim_folders_pdf_refuses_incomplete_book_and_nested_output(stand: Path, tmp_path: Path) -> None:
+    src = tmp_path / "Photos"
+    src.mkdir()
+    Image.new("RGB", (64, 32)).save(src / "1.png")
+    (src / "2.png").write_bytes(b"corrupt")
+    for target in [src, src / "result", tmp_path]:
+        run = cli(stand, "run", "--operation", "trim_folders_pdf", "--source", str(src), "--target", str(target))
+        assert run.returncode != 0
+    assert not list(tmp_path.rglob("*.pdf"))
+    assert not list(tmp_path.rglob(".audion-*"))
+    assert not (src / "result").exists()
+
+
 def files(folder: Path) -> list[str]:
     return sorted(path.relative_to(folder).as_posix() for path in folder.rglob("*") if path.is_file()) if folder.exists() else []
 
@@ -60,17 +112,20 @@ def test_describe_tells_the_whole_manifest(stand: Path) -> None:
     done = cli(stand, "describe")
     assert done.returncode == 0
     told = json.loads(done.stdout)
-    # 27 of the window on NiceGUI the ten over documents and the seven of TRANSFORM (system_core\documents).
-    assert told["operations"] == 58 and told["language"] == "en"
+    assert told["operations"] == 60 and told["language"] == "en"
     assert told["version"] == json.loads((PROJECT / "config" / "version.json").read_text(encoding="utf-8"))["version"]
     size = next(node for node in told["nodes"] if node["id"] == "size")
     first = size["children"][0]
     routes = {field["id"]: field["route"] for field in first["fields"]}
     assert routes["input_path"] == "source" and routes["output_path"] == "target" and routes["scale_mode"] == ""
     assert cli(stand, "version").stdout.strip() == told["version"]
-    # The layout of the window comes with it: nine sections, the service of the header.
+    # The layout of the window comes with it: ten sections, the service of the header.
     layout = told["layout"]
-    assert len(layout["sections"]) == 9 and [node["id"] for node in layout["service"]] == ["formats", "info", "doctor"]
+    pdf = next(section for section in layout["sections"] if section["id"] == "pdf")
+    preset = next(op for page in pdf["pages"] for op in page["operations"] if op["id"] == "trim_folders_pdf")
+    assert not preset["direct"] and not preset["fields"]
+    assert [effect["text_ru"] for effect in preset["effects"]] == ["Без потерь", "Берём исходный DPI", "По PDF на папку"]
+    assert len(layout["sections"]) == 10 and [node["id"] for node in layout["service"]] == ["formats", "info", "doctor"]
     # A page is an operation with its form; the Source and the Target are not fields of a form.
     page = next(section for section in layout["sections"] if section["id"] == "size")["pages"][0]
     form = page["operations"][0]
@@ -384,3 +439,71 @@ def test_describe_tells_what_the_engine_can_do_here(stand: Path) -> None:
         assert isinstance(row["ok"], bool) and row["tip"] and row["tip_ru"] and row["text"]
     # The environment of the project carries the readers of HEIC and RAW.
     assert rows["heic"]["ok"] and rows["raw"]["ok"]
+
+
+def test_mapinfo_tiff_fgis_publishes_whole_batch(stand: Path, tmp_path: Path) -> None:
+    source, target = tmp_path/"source", tmp_path/"export"
+    source.mkdir()
+    Image.new("RGB", (240, 180), "white").save(source/"01.png", dpi=(300, 300))
+    result = tmp_path/"result.json"
+    done = cli(stand, "run", "--operation", "mapinfo_export", "--source", str(source),
+               "--target", str(target), "--set", "kind_input=png", "--set", "action=export",
+               "--set", "trim=false", "--set", "fgis_check=true", "--set", "to=png,tiff,pdf_screen",
+               "--result", str(result))
+    assert done.returncode == 0, done.stdout + done.stderr
+    data = json.loads(result.read_text(encoding="utf-8-sig"))["data"]
+    assert data["status"] == "done" and len(data["published"]) == 3
+    assert all(Path(name).is_file() for name in data["published"])
+    assert all(item["fgis"]["ok"] for item in data["outputs"])
+    tiff = next(out for out in data["outputs"] if out["format"] == "tiff")
+    assert tiff["fgis"]["dpi"][0] == pytest.approx([300, 300], abs=.05)
+
+
+@pytest.mark.parametrize("changes", [
+    {"native_label_300": "false"}, {"fgis_check": "false"}, {"trim": "false"},
+    {"native_dpi": "custom", "native_custom_dpi": ""},
+])
+def test_mapinfo_invalid_types_stop_before_open(stand: Path, tmp_path: Path, changes: dict) -> None:
+    params = tmp_path/"plan.json"
+    params.write_text(json.dumps(dict(export_mode="native", native_dpi_mode="fixed", **changes)))
+    done = cli(stand, "run", "--operation", "mapinfo_export", "--params", str(params))
+    assert done.returncode == 2 and not service_lines(done.stdout)
+
+
+def test_skill_catalogue_roundtrip(stand: Path) -> None:
+    import runpy
+    script = runpy.run_path(str(PROJECT/"Skill/render_action_tree.py"))
+    catalogue = json.loads(cli(stand, "describe", "--language", "ru").stdout)
+    sections = script["action_sections"](catalogue)
+    actions = {a["id"]:a for section in sections for a in section["actions"]}
+    raw = {o["id"]:o for s in catalogue["layout"]["sections"] for p in s["pages"]
+           for o in p["operations"] if o["kind"]=="safe"}
+    assert actions.keys() == raw.keys()
+    for key, op in raw.items():
+        assert actions[key]["file_settings"] == bool(op.get("file_settings"))
+        fields = {f["id"]:f for f in op["fields"] if not f.get("route")}
+        assert list(fields) == [f["id"] for f in actions[key]["fields"]]
+        for field in actions[key]["fields"]:
+            original = fields[field["id"]]
+            assert original["default"] == field["default"]
+            assert [v["value"] for v in original.get("options", [])] == [v["value"] for v in field.get("options", [])]
+
+    def load(step):
+        return script["initial_steps"]({"steps":[step]}, sections)[0]
+
+    for key in ("files", "folders"):
+        values = {"source_mode":key, key:["P:/первый", "P:/второй"], "native_dpi":150, "tolerance":3, "rectangles":"1,1,2,2"}
+        result = load({"id":"mapinfo_export", "values":values})["values"]
+        assert result[key] == "P:/первый\nP:/второй" and result["native_dpi"] == "150"
+        assert (result["trim_mode"],result["rect_unit"]) == ("corner","px")
+        with pytest.raises(ValueError):
+            load({"id":"mapinfo_export", "values":{key:["a\nb"]}})
+    files = {"Листы/01.png":{"scale_mode":"percent-25"}}
+    assert load({"id":"downscale_percent","file_params":files})["file_params"] == files
+    single = load({"id":"plotter_size","file_params":{"a.png":{"to":"png"}}})
+    assert single["file_params"]["a.png"]["to"] == ["png"]
+    for op, bad in [("mapinfo_export",files),("downscale_percent",{"../bad.png":{}}),
+                    ("downscale_percent",{"a.png":{"output_path":"x"}}),
+                    ("downscale_percent",{"a.png":{"custom_percent":401}})]:
+        with pytest.raises(ValueError):
+            load({"id":op,"file_params":bad})

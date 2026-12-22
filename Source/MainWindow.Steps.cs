@@ -27,6 +27,7 @@ namespace AudionImageTools;
 ///   wait=MS             waits
 ///   click=ID            presses the control of that automation id: a button, a switch, a tick
 ///   tick=FIELD:N        ticks the first N cards of a list that are not ticked yet
+///   tip=ID              the localized tooltip of the named control
 ///   say=FIELD           the value the page in sight holds for a field
 ///   on=ID               whether the switch of that id is on
 ///   count=PREFIX        how many controls in sight have an id that begins so, and how many of them are on
@@ -151,6 +152,13 @@ public partial class MainWindow
                 int count = int.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out var lastLines) && lastLines > 0 ? lastLines : 6;
                 var read = _logAll.ToString().Split('\n').Select(line => line.TrimEnd('\r')).Where(line => line.Length > 0).ToList();
                 foreach (var line in read.Skip(Math.Max(0, read.Count - count))) say("log | " + line);
+                break;
+            }
+            case "tip":
+            {
+                var found = Named().FirstOrDefault(pair => pair.Id == value).Control;
+                var tip = found == null ? null : ToolTip.GetTip(found)?.ToString();
+                say($"tip {value}: {tip ?? "(missing)"}");
                 break;
             }
             case "say":

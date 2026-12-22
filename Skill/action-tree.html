@@ -51,7 +51,8 @@
     #audion-image-tools-tree .ap-folder-path::placeholder { color: var(--ap-muted); opacity: 1; }
     #audion-image-tools-tree .ap-folder-pick { display: grid; place-items: center; min-width: 32px; padding: 0; color: var(--ap-muted); }
     #audion-image-tools-tree .ap-folder-pick:hover { background: var(--ap-panel2); }
-    #audion-image-tools-tree .ap-folder-pick i { font-style: normal; }
+    #audion-image-tools-tree svg[data-hairline] { display:block; flex:none; pointer-events:none; overflow:visible; }
+    #audion-image-tools-tree .ap-back:not([hidden]), #audion-image-tools-tree .ap-remove { display:inline-flex; gap:5px; align-items:center; justify-content:center; }
     #audion-image-tools-tree .ap-demo-body { display: grid; grid-template-columns: minmax(212px, .68fr) minmax(0, 1.5fr); }
     #audion-image-tools-tree .ap-tree { padding: 16px 12px; border-right: 1px solid var(--ap-line); background: var(--ap-panel); }
     #audion-image-tools-tree .ap-flow { padding: 16px 18px 18px; min-width: 0; display: grid; align-content: start; gap: 12px; }
@@ -63,7 +64,7 @@
       display: flex; align-items: center; gap: 8px; text-align: start; padding: 7px 8px; min-height: 33px;
       border-radius: 8px; border: 1px solid transparent; background: transparent; width: 100%;
     }
-    #audion-image-tools-tree .ap-tree-group { font-size: 14px; font-weight: 600; }
+    #audion-image-tools-tree .ap-tree-group { font-size: 14px; font-weight: 600; gap:9px; }
     #audion-image-tools-tree .ap-branch { margin-inline-start: 14px; border-inline-start: 1px solid var(--ap-line); padding-inline-start: 5px; }
     #audion-image-tools-tree .ap-leaf { font-size: 13px; }
     #audion-image-tools-tree :is(.ap-group-icon,.ap-chevron,.ap-add) {
@@ -78,9 +79,13 @@
       background: var(--ap-accentTint); color: var(--ap-accent); border-color: color-mix(in srgb, var(--ap-accent) 36%, var(--ap-line));
     }
     #audion-image-tools-tree .ap-add { font-size: 15px; }
-    #audion-image-tools-tree .ap-leaf-label, #audion-image-tools-tree .ap-step-name { display: flex; align-items: center; gap: 6px; }
+    #audion-image-tools-tree .ap-leaf-label, #audion-image-tools-tree .ap-step-name { display: flex; align-items: center; gap: 8px; }
     #audion-image-tools-tree .ap-quick { display: inline-flex; flex: 0 0 auto; align-items: center; color: var(--ap-amber); line-height: 1; }
-    #audion-image-tools-tree :is(.ap-group-icon,.ap-chevron,.ap-quick) i { font-style: normal; }
+    #audion-image-tools-tree :is(.ap-leaf-label,.ap-step-name,.ap-quick) svg[data-hairline] { width:14px; height:14px; }
+    #audion-image-tools-tree .ap-leaf-label > svg { color:var(--ap-muted); }
+    #audion-image-tools-tree .ap-leaf[aria-pressed="true"] .ap-leaf-label > svg { color:var(--ap-accent); }
+    #audion-image-tools-tree .ap-leaf .ap-quick { margin-inline-start:auto; }
+    #audion-image-tools-tree .ap-leaf .ap-quick + .ap-add { margin-inline-start:0; }
     #audion-image-tools-tree .ap-source { display: grid; gap: 4px; padding: 0 7px 9px; }
     #audion-image-tools-tree .ap-demo-select {
       max-width: 100%; min-width: 0; min-height: 34px; padding: 4px 7px; border-radius: 8px;
@@ -93,6 +98,25 @@
       display: grid; place-items: center; width: 23px; height: 23px; flex: 0 0 auto; border-radius: 50%;
       background: var(--ap-panel2); color: var(--ap-muted); font-size: 12px; font-variant-numeric: tabular-nums;
     }
+    #audion-image-tools-tree .ap-help {
+      position:fixed; pointer-events:none; z-index:1000; max-width:min(390px, calc(100vw - 20px));
+      width:max-content; padding:9px 12px; color:var(--ap-ink); background:var(--ap-panel);
+      border-radius:8px; box-shadow:0 3px 18px #0003,0 0 0 1px var(--ap-line);
+      font-size:13px; font-weight:400; line-height:1.45; white-space:pre-line; overflow-wrap:anywhere;
+    }
+    #audion-image-tools-tree .ap-effects { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+    #audion-image-tools-tree .ap-effect { border: 0; line-height: 1.5; font-size: 12px; font-weight: 500; border-radius: 999px; padding: 2px 10px; color: var(--ap-accent); background: var(--ap-accentTint); }
+    #audion-image-tools-tree .ap-effect.keep { color: var(--ap-green); background: var(--ap-greenTint); }
+    #audion-image-tools-tree .ap-effect.resize { color: var(--ap-amber); background: var(--ap-amberTint); }
+    #audion-image-tools-tree .ap-sheet {
+      display: grid; min-width: 0; gap: 7px; padding: 12px; border-radius: 10px;
+      background: var(--ap-panel); border: 1px solid var(--ap-line); font-variant-numeric: tabular-nums;
+    }
+    #audion-image-tools-tree .ap-sheet-head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; }
+    #audion-image-tools-tree .ap-sheet select { width: 100%; }
+    #audion-image-tools-tree .ap-measures { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,165px),1fr)); gap: 8px; }
+    #audion-image-tools-tree .ap-measures > span { display: grid; gap: 2px; min-width: 0; font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+    #audion-image-tools-tree .ap-measures > span:last-child:not(:only-child) { color: var(--ap-accent); }
     #audion-image-tools-tree .ap-step-copy { display: grid; min-width: 0; }
     #audion-image-tools-tree .ap-step-name { font-weight: 650; font-size: 13px; overflow-wrap: anywhere; }
     #audion-image-tools-tree .ap-detail { color: var(--ap-muted); font-size: 12px; overflow-wrap: anywhere; }
@@ -102,7 +126,6 @@
       display: grid; place-items: center; min-height: 32px; color: var(--ap-muted);
       touch-action: none; user-select: none; cursor: grab;
     }
-    #audion-image-tools-tree .ap-reorder i { font-size: 16px; font-style: normal; line-height: 1; }
     #audion-image-tools-tree .ap-reorder:disabled { opacity: .5; cursor: default; }
     #audion-image-tools-tree [data-dragging] .ap-reorder { color: var(--ap-accent); cursor: grabbing; }
     #audion-image-tools-tree [data-dragging] .ap-step-button { border-color: var(--ap-focus); }
@@ -119,7 +142,19 @@
     }
     #audion-image-tools-tree .ap-question h3 { font-size: 15px; line-height: 1.35; font-weight: 650; }
     #audion-image-tools-tree .ap-question-content { display: grid; gap: 9px; min-width: 0; }
+    #audion-image-tools-tree summary { display:flex; align-items:center; gap:5px; list-style:none; }
+    #audion-image-tools-tree summary::-webkit-details-marker { display:none; }
+    #audion-image-tools-tree details[open] > summary > svg[data-hairline] { transform:rotate(90deg); }
+    #audion-image-tools-tree .ap-files { min-width:0; font-size:13px; }
+    #audion-image-tools-tree .ap-files summary { color:var(--ap-accent); overflow-wrap:anywhere; padding:5px 0; }
+    #audion-image-tools-tree .ap-files form input { flex:1; min-width:145px; }
+    #audion-image-tools-tree .ap-file-list details { margin-top:8px; padding:6px 10px; border:1px solid var(--ap-line); border-radius:10px; }
+    #audion-image-tools-tree .ap-file-row { display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin:6px 0; }
+    #audion-image-tools-tree .ap-file-row .ap-detail { flex:1 1 115px; }
+    #audion-image-tools-tree .ap-file-row select { flex:1 1 120px; min-width:0; max-width:100%; }
+    #audion-image-tools-tree .ap-file-row button:disabled { opacity:.4; }
     #audion-image-tools-tree .ap-back { justify-self: start; font-size: 13px; }
+    #audion-image-tools-tree .ap-more-formats:not([open]) > .ap-options { display: none; }
     #audion-image-tools-tree .ap-options { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     #audion-image-tools-tree .ap-choice {
       display: inline-flex; gap: 6px; align-items: center; justify-content: center; text-align: start;
@@ -188,7 +223,10 @@
     #audion-image-tools-tree .ap-demo-top {padding:14px 16px}
     #audion-image-tools-tree .ap-preview-grid {padding:0}
     #audion-image-tools-tree .ap-demo {box-shadow:none}
-    #audion-image-tools-tree .ap-demo-top h2 {font-size:18px}
+    #audion-image-tools-tree .ap-demo-top h2 {font-size:18px; padding-inline-end:88px}
+    @media (max-width:400px) {
+      #audion-image-tools-tree .ap-demo-top h2 {font-size:15px; padding-inline-end:76px}
+    }
     #audion-image-tools-tree .ap-demo-body {font-size:14px}
     #audion-image-tools-tree .ap-flow:has(.ap-steps:empty) :is(.ap-flow-head,.ap-question,.ap-steps) {display:none}
     @media (max-width:590px){#audion-image-tools-tree .ap-flow {grid-row:1}}
@@ -203,14 +241,14 @@
             <label class="ap-folder-label" for="audion-tree-input-path">Входная папка</label>
             <input id="audion-tree-input-path" class="ap-folder-path" type="text" data-route="source" placeholder="Путь к папке" autocomplete="off" spellcheck="false" dir="ltr">
             <button type="button" class="ap-folder-pick cursor-interaction" data-picker="source-folder" aria-label="Выбрать входную папку" data-tooltip="Выбрать входную папку">
-              <i data-lucide="folder-input" aria-hidden="true">▱</i>
+              <i data-symbol="folder-input" aria-hidden="true"></i>
             </button>
           </div>
           <div class="ap-folder">
             <label class="ap-folder-label" for="audion-tree-output-path">Выходная папка</label>
             <input id="audion-tree-output-path" class="ap-folder-path" type="text" data-route="target" placeholder="Путь к папке" autocomplete="off" spellcheck="false" dir="ltr">
             <button type="button" class="ap-folder-pick cursor-interaction" data-picker="target-folder" aria-label="Выбрать выходную папку" data-tooltip="Выбрать выходную папку">
-              <i data-lucide="folder-output" aria-hidden="true">▱</i>
+              <i data-symbol="folder-output" aria-hidden="true"></i>
             </button>
           </div>
         </div>
@@ -224,6 +262,7 @@
             <select class="ap-demo-select cursor-interaction" id="audion-tree-source">
               <option value="image">Изображения</option>
               <option value="pdf">PDF</option>
+              <option value="mapinfo">MapInfo</option>
               <option value="office">DOCX / PPTX</option>
               <option value="all">Весь каталог</option>
             </select>
@@ -232,13 +271,13 @@
           <ul id="audion-tree-tree"></ul>
         </nav>
         <section class="ap-flow" aria-labelledby="audion-tree-chain-label">
-          <details class="au-guide" open><summary class="cursor-interaction">Обработка изображений</summary><p>Конвертируй снимки, готовь макеты к печати и работай с изображениями в PDF, DOCX и PPTX.</p>
-          <div class="au-tip"><i data-lucide="folder-input" aria-hidden="true"></i><span><b>Укажи папки.</b> Выбери исходники и место для результата.</span></div>
-          <div class="au-tip"><i data-lucide="list-plus" aria-hidden="true"></i><span><b>Собери цепочку.</b> Выбери действия в каталоге. Меняй порядок за ручку слева или клавишами ↑ и ↓ на ней.</span></div>
-          <div class="au-tip"><i data-lucide="message-square-text" aria-hidden="true"></i><span><b>Проверь настройки.</b> В конвертации можно выбрать несколько форматов. Передай готовый план агенту.</span></div>
+          <details class="au-guide" open><summary class="cursor-interaction">Обработка изображений</summary><p>В любой момент можно просто написать в чат, что сделать. Выбирать действия здесь необязательно.</p><p>Конвертируй снимки, готовь макеты к печати и работай с изображениями в PDF, DOCX и PPTX.</p>
+          <div class="au-tip"><i data-symbol="folder-input" aria-hidden="true"></i><span><b>Укажи папки.</b> Выбери исходники и место для результата.</span></div>
+          <div class="au-tip"><i data-symbol="list-plus" aria-hidden="true"></i><span><b>Собери цепочку.</b> Выбери действия в каталоге. Меняй порядок за ручку слева или клавишами ↑ и ↓ на ней.</span></div>
+          <div class="au-tip"><i data-symbol="message-square-text" aria-hidden="true"></i><span><b>Проверь настройки.</b> В конвертации можно выбрать несколько форматов. Передай готовый план агенту.</span></div>
         </details>
           <div data-intro>
-            <p class="ap-detail">Примеры заданий</p>
+            <p class="ap-detail">Готовые сценарии и примеры</p>
             <div class="au-examples"><button type="button" class="ap-ghost cursor-interaction" data-example>Пример для печати</button></div>
           </div>
           <div class="ap-flow-head">
@@ -247,9 +286,10 @@
           </div>
           <ol class="ap-steps" id="audion-tree-steps"></ol>
           <p class="sr-only" id="audion-tree-step-status" role="status"></p>
+          <section class="ap-sheet" data-print-preview hidden aria-live="polite" aria-label="Размер листа"></section>
           <div class="ap-question">
             <div class="ap-question-content" id="audion-tree-question" aria-live="polite"></div>
-            <button type="button" class="ap-ghost ap-back cursor-interaction" data-tree-back hidden>← К дереву</button>
+            <button type="button" class="ap-ghost ap-back cursor-interaction" data-tree-back hidden><i data-symbol="arrow-left" aria-hidden="true"></i> К дереву</button>
           </div>
           <div class="ap-handoff" hidden>
             <button type="button" class="ap-choice ap-primary cursor-interaction" data-handoff>Передать план агенту</button>
@@ -265,6 +305,49 @@
     (() => {
       "use strict";
       const root = document.getElementById("audion-image-tools-tree");
+      const bubble=document.createElement("div");
+      bubble.className="ap-help";
+      bubble.id="audion-field-help";
+      bubble.setAttribute("role","tooltip");
+      bubble.hidden=true;
+      root.append(bubble);
+      function explain(control,text) {
+        if(text) control.dataset.help=text;
+        return control;
+      }
+      let tipOwner,tipTimer;
+      function closeHelp() {
+        clearTimeout(tipTimer);
+        if(tipOwner?.getAttribute("aria-describedby")===bubble.id) tipOwner.removeAttribute("aria-describedby");
+        tipOwner=null;
+        bubble.hidden=true;
+      }
+      function showHelp(event) {
+        if(event.pointerType==="touch") return;
+        const owner=event.target.closest("[data-help]");
+        if(owner===tipOwner) return;
+        closeHelp();
+        if(!owner) return;
+        tipOwner=owner;
+        tipTimer=setTimeout(()=>{
+          if(!owner.isConnected || owner!==tipOwner) return;
+          bubble.textContent=owner.dataset.help;
+          bubble.hidden=false;
+          if(!owner.hasAttribute("aria-describedby")) owner.setAttribute("aria-describedby",bubble.id);
+          const box=owner.getBoundingClientRect();
+          const x=Math.max(10,Math.min(box.left,window.innerWidth-bubble.offsetWidth-10));
+          const y=box.bottom+8+bubble.offsetHeight<window.innerHeight?box.bottom+8:box.top-bubble.offsetHeight-8;
+          bubble.style.left=x+"px";
+          bubble.style.top=Math.max(8,y)+"px";
+        },event.type==="focusin"?450:650);
+      }
+      root.addEventListener("pointerover",showHelp);
+      root.addEventListener("focusin",showHelp);
+      root.addEventListener("pointerout",e=>{if(tipOwner && !tipOwner.contains(e.relatedTarget)) closeHelp()});
+      for (const type of ["pointerdown","focusout","input","change"]) root.addEventListener(type,closeHelp);
+      root.addEventListener("keydown",e=>{if(e.key==="Escape") closeHelp()});
+      window.addEventListener("scroll",closeHelp,true);
+      window.addEventListener("resize",closeHelp);
       const tree = root.querySelector("#audion-tree-tree");
       const stepList = root.querySelector("#audion-tree-steps");
       const stepStatus = root.querySelector("#audion-tree-step-status");
@@ -286,11 +369,14 @@
       const operations = Object.fromEntries(sections.flatMap(section => section.actions.map(op => [op.id, op])));
 
       const guided = {
+        mapinfo_export: ["kind_input", "source_mode", "recursive", "separate", "export_dpi", "variants", "rect_unit", "rectangles_cm", "rectangles", "columns", "rows", "to", "bundle", "action", "trusted"],
         trim_border: ["safety_margin_mm"],
         smart_crop_white: ["safety_margin_mm"],
         split_half: ["mode", "orientation", "parts", "rows", "columns"],
         plotter_size: ["target_mm", "to"],
         plotter_dpi_only: ["dpi_preset", "to"],
+        pdf_dpi_raise: ["what", "threshold_preset"],
+        docs_dpi_raise: ["what", "threshold_preset"],
         images_to_pdf: ["bundle", "mode"],
         convert_images: ["to"]
       };
@@ -299,6 +385,7 @@
         orientation: "В каком направлении разрезать?",
         parts: "На сколько частей разрезать?",
         target_mm: "Какая ширина рулона?",
+        what: "Как изменить DPI?",
         bundle: "Как собрать PDF?"
       };
       const numberChoices = {
@@ -306,12 +393,7 @@
         parts: { choices: [[2, "Две части"]], alternate: "Другое количество" },
         target_mm: { choices: [[1050, "1050 мм"]], alternate: "Другой размер" }
       };
-      const filters = { image: ["image"], pdf: ["pdf"], office: ["docx", "pptx"], all: ["image", "pdf", "docx", "pptx"] };
-      const sectionGlyphs = {
-        "repeat-2": "⇄", "file-type": "▤", files: "▥", "rotate-cw-square": "↻", crop: "⌗",
-        scaling: "⤢", "ruler-dimension-line": "↔", palette: "◉", images: "▧", sticker: "◇"
-      };
-
+      const filters = { mapinfo: ["mapinfo"], image: ["image"], pdf: ["pdf"], office: ["docx", "pptx"], all: ["image", "pdf", "docx", "pptx", "mapinfo"] };
       function element(tag, className, content) {
         const node = document.createElement(tag);
         if (className) node.className = className;
@@ -335,8 +417,9 @@
         ];
       }
 
-      function makeStep(id, values = {}) {
+      function makeStep(id, values = {}, files = {}) {
         const step = { id, values: { ...values } };
+        if (operations[id].file_settings) step.file_params = Object.assign(Object.create(null),files);
         if (id === "plotter_size") {
           const side = operations[id].fields.find(field => field.id === "side");
           if (side?.options && !side.options.some(option => option.value === step.values.side)) step.values.side = side.default;
@@ -345,11 +428,11 @@
       }
 
       function initialBranch(inputType) {
-        return inputType === "office" ? officeSection?.id ?? "" : "";
+        return inputType === "mapinfo" ? "mapinfo" : inputType === "office" ? officeSection?.id ?? "" : "";
       }
 
       let state = {
-        source: seed.source, branch: initialBranch(seed.source), steps: seed.steps.map(step => makeStep(step.id, step.values)),
+        source: seed.source, branch: initialBranch(seed.source), steps: seed.steps.map(step => makeStep(step.id, step.values, step.file_params)),
         step: -1, question: "", folders: { ...seed.folders }
       };
       let alternate = false;
@@ -379,9 +462,50 @@
         return true;
       }
 
+      function effectiveValues(step) {
+        const fields = operations[step.id].fields;
+        return { ...Object.fromEntries(fields.map(field => [field.id, field.default])), ...step.values };
+      }
+
+      function effectBadges(step) {
+        const row = element("span", "ap-effects");
+        const values = effectiveValues(step);
+        if (step.id === "mapinfo_export") {
+          if (values.kind_input === "wor") {
+            let style, warn = false;
+            if (values.pen === "auto") {
+              const known = seed.pen_data && state.folders.source === seed.folders.source &&
+                Object.entries(seed.pen_params).every(([key,v]) => JSON.stringify(values[key]) === JSON.stringify(v));
+              warn = !known || seed.pen_data.fallback || seed.pen_data.missing;
+              style = known ? seed.pen_data.styles.join(" / ") + (seed.pen_data.missing ? " · нет библиотеки" :
+                seed.pen_data.fallback ? " · по умолчанию" : "") : "по проекту · проверить в плане";
+            } else {
+              const pen = operations[step.id].fields.find(f => f.id === "pen");
+              style = pen.options.find(o => o.value === values.pen)?.label ?? values.pen;
+            }
+            const help=id=>operations[step.id].fields.find(f=>f.id===id)?.help;
+            row.append(explain(element("span", "ap-effect " + (warn ? "resize" : "keep"), "Стиль линий · " + style),help("pen")));
+            row.append(explain(element("span", "ap-effect", "Процессы MapInfo · " + values.mapinfo_processes),help("mapinfo_processes")));
+            if (values.export_mode === "native") {
+              row.append(explain(element("span", "ap-effect keep", "Единым листом · до 20 000 px"),help("export_mode")));
+              if (values.native_label_300) row.append(explain(element("span","ap-effect","Метка 300 DPI · сохраняем пиксели"),help("native_label_300")));
+            } else if (values.method === "auto") {
+              row.append(explain(element("span", "ap-effect", "Сшивание при необходимости"),help("export_mode")));
+            }
+          }
+          if (values.fgis_check) row.append(explain(element("span","ap-effect","ФГИС ТП · 200 МБ · 300 DPI"),operations[step.id].fields.find(f=>f.id==="fgis_check")?.help));
+        }
+        for (const effect of operations[step.id].effects ?? []) {
+          if (Object.entries(effect.when ?? {}).every(([id, expected]) => asList(expected).includes(values[id]))) {
+            row.append(element("span", "ap-effect " + effect.tone, effect.text_ru || effect.text));
+          }
+        }
+        return row;
+      }
+
       function liveFields(step) {
         const fields = operations[step.id].fields;
-        const values = { ...Object.fromEntries(fields.map(field => [field.id, field.default])), ...step.values };
+        const values = effectiveValues(step);
         return fields.filter(field =>
           (!field.visible_if || matches(field.visible_if, values)) &&
           (!field.visible_if_any || field.visible_if_any.some(condition => matches(condition, values))) &&
@@ -395,6 +519,7 @@
       function pending(step) {
         const fields = liveFields(step);
         const suggested = guided[step.id] ?? fields.slice(0, 1).map(field => field.id);
+        if (suggested.includes("what") && !Object.hasOwn(step.values, "what")) return "what";
         return fields.find(field => (field.required || suggested.includes(field.id)) && !Object.hasOwn(step.values, field.id))?.id ?? "";
       }
 
@@ -431,7 +556,7 @@
           const id = step?.id;
           if (!Object.hasOwn(operations, id) || !step?.values || typeof step.values !== "object") return false;
           const values = Object.fromEntries(Object.entries(step.values).filter(([key]) => operations[id].fields.some(field => field.id === key)));
-          steps.push(makeStep(id, values));
+          steps.push(makeStep(id, values, step.file_params));
         }
         state = {
           ...value,
@@ -466,21 +591,50 @@
         alternate = false;
       }
 
-      function decorativeIcon(name, className, fallback) {
-        const icon = element("span", className);
-        icon.setAttribute("aria-hidden", "true");
-        const glyph = element("i", "", fallback);
-        glyph.dataset.lucide = name;
-        icon.append(glyph);
+      // SVG stays inside the document and inherits the theme. Masks must be unique even
+      // when an action appears in the tree and in multiple steps at the same time.
+      const iconTemplates = new Map();
+      let iconNumber = 0;
+      function hairline(key, size = 16) {
+        const name = seed.icons.mapping[key];
+        const id = name + "-" + size;
+        if (!iconTemplates.has(id)) {
+          const svg = new DOMParser().parseFromString(seed.icons.artwork[name][size], "image/svg+xml").documentElement;
+          svg.setAttribute("aria-hidden","true");
+          svg.setAttribute("focusable","false");
+          svg.setAttribute("data-hairline",name);
+          iconTemplates.set(id,document.importNode(svg,true));
+        }
+        const icon = iconTemplates.get(id).cloneNode(true);
+        for (const mask of icon.querySelectorAll("mask")) {
+          const previous = "url(#" + mask.id + ")";
+          mask.id = "audion-mask-" + (++iconNumber);
+          for (const group of icon.querySelectorAll("[mask]")) {
+            if (group.getAttribute("mask") === previous) group.setAttribute("mask","url(#" + mask.id + ")");
+          }
+        }
         return icon;
       }
 
-      function quickIcon() {
-        return decorativeIcon("zap", "ap-quick", "⚡︎");
+      function decorativeIcon(name, className, size = 16) {
+        const icon = element("span", className);
+        icon.setAttribute("aria-hidden", "true");
+        icon.append(hairline(name,size));
+        return icon;
       }
 
-      function paintIcons() {
-        globalThis.lucide?.createIcons?.({ attrs: { width: 14, height: 14 } });
+      function disclosure(label) {
+        const summary = element("summary","cursor-interaction");
+        summary.append(hairline("chevron-right"), label);
+        return summary;
+      }
+
+      function quickIcon() {
+        return decorativeIcon("zap", "ap-quick");
+      }
+
+      for (const slot of root.querySelectorAll("[data-symbol]")) {
+        slot.replaceWith(hairline(slot.dataset.symbol,slot.closest(".ap-folder-pick") ? 20 : 16));
       }
 
       function visibleActions(section) {
@@ -508,15 +662,14 @@
             state.branch = expanded ? "" : section.id;
             renderTree();
             tree.querySelector('[aria-controls="' + branchId + '"]').focus();
-            paintIcons();
             remember();
           });
           head.setAttribute("aria-expanded", String(expanded));
           head.setAttribute("aria-controls", branchId);
           head.append(
-            decorativeIcon(section.icon, "ap-group-icon", sectionGlyphs[section.icon] ?? "▦"),
+            decorativeIcon(section.icon, "ap-group-icon"),
             element("span", "ap-group-label", section.label),
-            decorativeIcon(expanded ? "chevron-down" : "chevron-right", "ap-chevron", expanded ? "⌄" : "›")
+            decorativeIcon(expanded ? "chevron-down" : "chevron-right", "ap-chevron")
           );
           item.append(head);
           const leafList = element("ul", "ap-branch");
@@ -538,13 +691,14 @@
             leafButton.dataset.operation = id;
             leafButton.setAttribute("aria-pressed", String(added >= 0));
             const label = element("span", "ap-leaf-label");
+            label.append(hairline(op.icon));
             if (op.direct) {
-              label.append(quickIcon());
+              leafButton.append(quickIcon());
               leafButton.setAttribute("aria-label", op.name + ", быстрое действие");
             }
             label.append(element("span", "", op.name));
-            leafButton.append(label);
-            const mark = element("span", "ap-add", added < 0 ? "+" : "✓");
+            leafButton.prepend(label);
+            const mark = decorativeIcon(added < 0 ? "plus" : "check", "ap-add");
             mark.setAttribute("aria-hidden", "true");
             leafButton.append(mark);
             leaf.append(leafButton);
@@ -561,6 +715,7 @@
         const values = step.values;
         const operation = operations[step.id];
         if (operation.direct) return "Быстрое действие";
+        if (step.id === "trim_folders_pdf") return "Обрезка без отступа · страницы по номерам (1, 2, 10)";
         if (step.id === "split_half" && values.mode !== "grid") {
           const direction = values.orientation === "vertical" ? "вертикальный рез" :
             values.orientation === "horizontal" ? "горизонтальный рез" : "";
@@ -578,6 +733,16 @@
         const selected = liveFields(step).filter(field => Object.hasOwn(values, field.id))
           .map(field => asList(values[field.id]).map(value => field.options?.find(item => item.value === value)?.label || value).join(", "))
           .filter(Boolean).slice(0, 3);
+        if (step.id === "mapinfo_export") {
+          const p = effectiveValues(step);
+          const crop = !p.trim ? "Без обрезки" : p.manual_frame?.trim() ? "Рамка вручную"
+            : p.trim_mode === "corner" ? "По цвету угла" : "Умный кроп белого";
+          const fixed=p.native_dpi==="custom"?p.native_custom_dpi:p.native_dpi;
+          const nativeMode=p.native_dpi_mode==="fixed"?"Фиксированный · "+fixed+" DPI":"Адаптивный";
+          const mode=p.kind_input==="png"?"Готовые PNG":p.export_mode==="native"?"Штатный экспорт · "+nativeMode:
+            "Расширенный экспорт · "+(p.export_dpi==="custom"?p.custom_dpi:p.export_dpi)+" DPI";
+          return [mode,crop,asList(p.to).map(v=>({pdf_screen:"PDF для экрана",pdf_print:"PDF для печати"})[v]||v.toUpperCase()).join(", ")].join(" · ");
+        }
         return selected.join(" · ") || "Выбор параметров";
       }
 
@@ -590,7 +755,6 @@
         renderSteps();
         if (state.step < 0) renderQuestion();
         if (!planText.hidden) planText.value = planMessage();
-        paintIcons();
         stepList.children[to].querySelector(".ap-reorder").focus();
         stepStatus.textContent = `«${operations[moved.id].name}» теперь шаг ${to + 1} из ${state.steps.length}.`;
         remember();
@@ -641,7 +805,7 @@
         handle.setAttribute("aria-label", `Переместить шаг ${index + 1} «${name}»`);
         handle.setAttribute("aria-keyshortcuts", "ArrowUp ArrowDown");
         handle.dataset.tooltip = "Перетащи шаг или используй стрелки ↑ и ↓";
-        handle.append(decorativeIcon("grip-vertical", "ap-reorder-icon", "⠿"));
+        handle.append(decorativeIcon("grip-vertical", "ap-reorder-icon"));
         handle.addEventListener("pointerdown", event => {
           if (stepDrag || !event.isPrimary || event.button !== 0 || handle.disabled) return;
           handle.focus({ preventScroll: true });
@@ -660,7 +824,76 @@
         return handle;
       }
 
+      function renderSheet() {
+        const panel = root.querySelector("[data-print-preview]");
+        panel.replaceChildren();
+        panel.hidden = true;
+        const index = state.steps.findIndex(step => {
+          const spec = operations[step.id].sheet_preview;
+          return spec && Object.entries(spec.when).every(([id, value]) => effectiveValues(step)[id] === value);
+        });
+        if (index < 0) return;
+        panel.hidden = false;
+        const head = element("div", "ap-sheet-head");
+        head.append(element("strong", "ap-small-heading", "РАЗМЕР ЛИСТА"));
+        panel.append(head);
+        const note = text => panel.append(element("span", "ap-detail", text));
+        if (index > 0) return note("Для расчёта нужен PDF после предыдущего шага.");
+        const data = seed.print_data;
+        if (!state.folders.source) return note("Выбери исходный PDF или папку с PDF для расчёта размеров.");
+        if (!data || state.folders.source !== seed.folders.source || data.error) {
+          note("Для этого источника нужно заново прочитать размеры листов.");
+          panel.append(button("Обновить предпросмотр", "ap-choice", () => {
+            const context = {kind:"audion-image-tools-action-tree", action:"refresh_sheets", state:structuredClone(state)};
+            const title = "Обновить предпросмотр PDF";
+            sendOrShow({prompt:title, title, context}, folderRequest, title + String.fromCharCode(10) + JSON.stringify(context, null, 2));
+          }));
+          return;
+        }
+        if (!data.sheets.length) return note("В источнике нет PDF.");
+        const at = Number.isInteger(state.sheet) && data.sheets[state.sheet] ? state.sheet : 0;
+        const sheet = data.sheets[at];
+        const caption = s => s.file + (s.page ? " · Лист " + s.page : "");
+        if (data.sheets.length > 1) {
+          const picker = element("select", "ap-demo-select cursor-interaction");
+          picker.setAttribute("aria-label", "Выбрать лист PDF");
+          data.sheets.forEach((s, i) => picker.add(new Option(caption(s), i)));
+          picker.value = String(at);
+          picker.addEventListener("change", () => {
+            state.sheet = Number(picker.value);
+            renderSheet();
+            panel.querySelector("select")?.focus();
+            remember();
+          });
+          panel.append(picker);
+          if (data.truncated) note("Показаны первые " + data.sheets.length + " листов.");
+        } else note(caption(sheet));
+        if (sheet.issue) return note("Предпросмотр недоступен. Проверь PDF и ограничения документа.");
+        const step = state.steps[index], spec = operations[step.id].sheet_preview;
+        const values = effectiveValues(step);
+        const field = operations[step.id].fields.find(f => f.id === spec.custom);
+        const target = Number(values[spec.preset] === "custom" ? values[spec.custom] : values[spec.preset]);
+        const num = (x, places = 1) => x.toLocaleString("ru-RU", {minimumFractionDigits:places, maximumFractionDigits:places});
+        const measures = element("div", "ap-measures");
+        panel.append(measures);
+        const show = (name, dpi, k) => {
+          const entry = element("span");
+          entry.append(element("span", "ap-detail", name + (dpi ? " · " + dpi.toLocaleString("ru-RU") + " DPI" : "")),
+            element("span", "", num(sheet.width_mm * k) + " × " + num(sheet.height_mm * k) + " мм"));
+          measures.append(entry);
+        };
+        show("До", sheet.ppi, 1);
+        if (!sheet.ppi) return note("На листе нет растров. Размер не изменится.");
+        if (!Number.isInteger(target) || target < field.min || target > field.max) return note("Укажи допустимое значение DPI.");
+        const k = sheet.ppi / target;
+        if (k !== 1 && sheet.protected) return note("Изменение заблокировано из-за аннотаций или геопривязки.");
+        if (k !== 1 && (k < sheet.min_factor || k > sheet.max_factor)) return note("Размер листа выходит за допустимые пределы PDF.");
+        show("После", target, k);
+        if (k !== 1) head.append(element("span", "ap-effect resize", spec.warning_ru || spec.warning));
+      }
+
       function renderSteps() {
+        renderSheet();
         clearStepDrag();
         stepStatus.textContent = "";
         stepList.replaceChildren();
@@ -675,14 +908,21 @@
           number.setAttribute("aria-hidden", "true");
           const copy = element("span", "ap-step-copy");
           const name = element("span", "ap-step-name");
-          if (operations[step.id].direct) name.append(quickIcon());
+          const action = operations[step.id];
+          name.append(hairline(action.icon));
+          if (action.direct) name.append(quickIcon());
           name.append(element("span", "", operations[step.id].name));
           copy.append(name, element("span", "ap-detail", detail(step)));
+          const badges = effectBadges(step);
+          const count = Object.values(step.file_params ?? {}).filter(changes=>Object.keys(changes).length).length;
+          if (count) badges.append(element("span","ap-effect","Индивидуальные настройки · "+count));
+          if (badges.childElementCount) copy.append(badges);
           main.append(number, copy);
-          const remove = button("×", "ap-ghost ap-remove", () => {
+          const remove = button("", "ap-ghost ap-remove", () => {
             removeSteps((_, stepIndex) => stepIndex === index);
             updatePlan();
           });
+          remove.append(hairline("x"));
           remove.setAttribute("aria-label", "Убрать из цепочки «" + operations[step.id].name + "»");
           row.append(stepHandle(row, index, operations[step.id].name), main, remove);
           stepList.append(row);
@@ -695,7 +935,13 @@
         const custom = field.kind === "radio" && value === "custom" ? fieldForCustomChoice(step, field) : "";
         const next = custom || pending(step);
         if (next) state.question = next;
-        else selectPending();
+        else {
+          const spec = operations[step.id].sheet_preview;
+          const values = effectiveValues(step);
+          const previewing = spec && Object.entries(spec.when).every(([id, expected]) => values[id] === expected);
+          if (previewing && !state.steps.some(pending)) state.question = spec.preset;
+          else selectPending();
+        }
         alternate = false;
         updatePlan();
       }
@@ -709,11 +955,11 @@
         for (const option of choices) {
           const pick = button(option.label, "ap-choice", () => {
             step.values.side = option.value;
+            if (step.file_params && Object.keys(step.file_params).length) { updatePlan(); return; }
             for (const item of group.querySelectorAll("button")) {
               item.setAttribute("aria-pressed", String(item.dataset.side === option.value));
             }
             renderSteps();
-            paintIcons();
             planText.hidden = true;
             remember();
           });
@@ -729,15 +975,17 @@
         const select = element("select", "ap-demo-select cursor-interaction");
         for (const field of fields) {
           const option = element("option", "", field.label);
+          if(field.help) option.title=field.help;
           option.value = field.id;
           select.append(option);
         }
+        explain(select,active.help);
         select.value = active.id;
         select.addEventListener("change", () => {
           state.question = select.value;
           alternate = false;
           renderQuestion();
-          prompt.querySelector("select")?.focus();
+          prompt.querySelector(".ap-parameter select")?.focus();
           remember();
         });
         label.append(select);
@@ -746,14 +994,35 @@
 
       function renderMultiselect(field, value) {
         const form = element("form", "ap-options");
-        for (const option of field.options) {
+        let group = form;
+        let summary;
+        for (const [index, option] of field.options.entries()) {
+          if (field.primary_formats > 0 && index === field.primary_formats) {
+            const more = element("details", "ap-more-formats");
+            more.style.flexBasis = "100%";
+            summary = disclosure("Другие форматы");
+            summary.style.cssText = "color:var(--ap-accent);padding:6px 0;cursor:pointer";
+            group = element("div", "ap-options");
+            explain(summary,field.help);
+            more.append(summary, group);
+            form.append(more);
+          }
           const label = element("label", "ap-toggle-option cursor-interaction");
           const input = element("input");
           input.type = "checkbox";
           input.checked = asList(value).includes(option.value);
+          explain(label,option.help||field.help);
           input.dataset.option = JSON.stringify(option.value);
           label.append(input, element("span", "", option.label));
-          form.append(label);
+          group.append(label);
+        }
+        if (summary) {
+          const updateCount = () => {
+            const n = group.querySelectorAll("input:checked").length;
+            summary.lastChild.textContent = "Другие форматы" + (n ? " (" + n + ")" : "");
+          };
+          group.addEventListener("change", updateCount);
+          updateCount();
         }
         const submit = element("button", "ap-choice ap-primary cursor-interaction", "Принять");
         submit.type = "submit";
@@ -774,9 +1043,19 @@
         const label = element("label", "", field.label);
         label.htmlFor = "audion-tree-value";
         const isNumber = ["number", "slider", "quality"].includes(field.kind);
-        const input = element("input", "ap-number" + (isNumber ? "" : " ap-input-wide"));
+        const multi = field.kind === "textarea";
+        const input = element(multi ? "textarea" : "input", "ap-number" + (isNumber ? "" : " ap-input-wide"));
+        explain(input,field.help);
         input.id = label.htmlFor;
-        input.type = isNumber ? "number" : "text";
+        if (multi) {
+          input.rows = field.rows || 6;
+          input.wrap = "off";
+          input.placeholder = field.placeholder || "";
+          input.spellcheck = false;
+          input.style.cssText = "width:100%;max-width:100%;min-width:0;height:auto;min-height:132px;resize:both;overflow:scroll;white-space:pre;flex:0 0 auto;box-sizing:border-box";
+          form.style.display = "block";
+          label.style.display = "block";
+        } else input.type = isNumber ? "number" : "text";
         input.required = field.required || (isNumber && alternate);
         input.value = value ?? "";
         if (isNumber) {
@@ -804,16 +1083,25 @@
         if (guide.dataset.empty !== String(empty)) {
           guide.open = empty;
           guide.dataset.empty = String(empty);
-          guide.querySelector("summary").textContent = empty ? "Обработка изображений" : "Как работать";
+          guide.querySelector("summary").replaceChildren(hairline("chevron-right"), empty ? "Обработка изображений" : "Как работать");
         }
         intro.hidden = !empty;
         if (!empty) return;
         const examples = intro.querySelector(".au-examples");
         examples.replaceChildren(exampleButton);
         const visible = new Set(sections.flatMap(visibleActions).map(op => op.id));
+        if (visible.has("trim_folders_pdf")) {
+          const id = "trim_folders_pdf";
+          examples.prepend(button(operations[id].name, "ap-choice", () => {
+            if (state.steps.length) return;
+            state.steps = [makeStep(id)];
+            selectPending();
+            updatePlan();
+          }));
+        }
         exampleButton.hidden = !["trim_border", "split_half", "plotter_size"].every(id => visible.has(id));
         for (const [label, ids] of [
-          ["Фото для сайта", ["exact_size", "convert_images"]], ["Картинки в PDF", ["images_to_pdf"]],
+          ["Экспорт MapInfo", ["mapinfo_export"]], ["Фото для сайта", ["exact_size", "convert_images"]], ["Картинки в PDF", ["images_to_pdf"]],
           ["Извлечь из PDF", ["pdf_extract"]], ["Сжать документ", ["docs_fit_size"]]
         ]) {
           if (!ids.every(id => visible.has(id))) continue;
@@ -825,6 +1113,280 @@
           }));
         }
         intro.hidden = !examples.querySelector("button:not([hidden])");
+      }
+
+      function mapInfoSettings(step,available) {
+        const panel = element("div");
+        panel.style.cssText = "display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-items:center;margin-bottom:12px";
+        const values = effectiveValues(step);
+        const pen = available.find(f => f.id === "pen");
+        const flags = available.find(f => f.id === "export_flags");
+        const commit = () => {
+          renderSteps();
+          if (!planText.hidden) planText.value=planMessage();
+          remember();
+        };
+        function checkbox(label,checked,change) {
+          const wrap = element("label","ap-toggle-option cursor-interaction");
+          const input = element("input");
+          input.type="checkbox";
+          input.checked=checked;
+          input.addEventListener("change",()=>{change(input.checked);commit()});
+          wrap.append(input,element("span","",label));
+          return wrap;
+        }
+        if (pen && flags) {
+          const bar = element("div");
+          bar.style.cssText="display:flex;align-items:center;flex-wrap:wrap;gap:8px";
+          const controls = element("div");
+          controls.style.cssText="flex:1 1 338px;min-width:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap";
+          const count = available.find(f => f.id === "mapinfo_processes");
+          if (count) {
+            const row = element("label","ap-toggle-option",count.label);
+            row.style.whiteSpace="nowrap";
+            const spin = element("input","ap-demo-select");
+            spin.type="number";
+            spin.min=count.min; spin.max=count.max; spin.step=1;
+            spin.setAttribute("aria-label",count.label);
+            spin.style.width="64px";
+            spin.value=values[count.id];
+            spin.addEventListener("change",()=>{
+              const n = Number.isFinite(spin.valueAsNumber) ? Math.round(spin.valueAsNumber) : count.default;
+              step.values[count.id]=Math.min(count.max,Math.max(count.min,n));
+              spin.value=step.values[count.id];
+              commit();
+            });
+            explain(row,count.help);
+            row.append(spin);
+            controls.append(row);
+          }
+          const details = element("details");
+          const head = disclosure(flags.label);
+          head.style.color="var(--ap-accent)";
+          explain(head,flags.help);
+          details.append(head);
+          const list = element("div");
+          list.style.gridColumn="1/-1";
+          list.hidden=true;
+          details.addEventListener("toggle",()=>list.hidden=!details.open);
+          for (const opt of flags.options) {
+            const item=checkbox(opt.label,values.export_flags.includes(opt.value),on=>{
+              const selected=new Set(effectiveValues(step).export_flags);
+              if(on) selected.add(opt.value); else selected.delete(opt.value);
+              step.values.export_flags=[...selected];
+            });
+            explain(item,opt.help||flags.help);
+            item.style.display="flex";
+            list.append(item);
+          }
+          const picker=element("select","ap-demo-select cursor-interaction");
+          picker.setAttribute("aria-label",pen.label);
+          explain(picker,pen.help);
+          for(const opt of pen.options) {
+            const option=new Option(opt.label,opt.value);
+            option.title=opt.help||pen.help||opt.label;
+            picker.append(option);
+          }
+          picker.value=values.pen;
+          picker.addEventListener("change",()=>{step.values.pen=picker.value;commit()});
+          picker.style.flex="1 1 146px";
+          controls.prepend(picker);
+          bar.append(details,controls);
+          panel.append(bar,list);
+          const mode=available.find(f=>f.id==="export_mode");
+          if(mode){
+            function addChoices(line,field){
+              for(const opt of field.options){
+                const active=values[field.id]===opt.value;
+                const btn=button(opt.label,"ap-choice"+(active?" ap-primary":""),()=>{
+                  step.values[field.id]=opt.value;
+                  // Include the actual resolution in the chat plan even if the preset was never clicked.
+                  if(field.id==="native_dpi_mode" && opt.value==="fixed") step.values.native_dpi=values.native_dpi;
+                  if(field.id==="native_dpi" && opt.value==="custom") step.values.native_custom_dpi=values.native_custom_dpi;
+                  if(field.id==="export_mode" && !liveFields(step).some(f=>f.id===state.question))
+                    state.question=opt.value==="native"?"variants":"export_dpi";
+                  updatePlan();
+                  remember();
+                });
+                btn.setAttribute("aria-pressed",String(active));
+                line.append(explain(btn,opt.help||field.help));
+              }
+            }
+            const switches=element("div","ap-options");
+            addChoices(switches,mode);
+            panel.append(switches);
+            const tag=available.find(f=>f.id==="native_label_300");
+            if(tag) {
+              const policy=available.find(f=>f.id==="native_dpi_mode");
+              const dpi=available.find(f=>f.id==="native_dpi");
+              const custom=available.find(f=>f.id==="native_custom_dpi");
+              const row=element("div","ap-options");
+              addChoices(row,policy);
+              if(dpi){
+                row.append(explain(element("span","ap-muted",dpi.label),dpi.help));
+                addChoices(row,dpi);
+                if(custom){
+                  const spin=element("input","ap-demo-select");
+                  spin.type="number";
+                  spin.min=custom.min; spin.max=custom.max; spin.step=1;
+                  spin.setAttribute("aria-label",custom.label);
+                  spin.style.width="88px";
+                  spin.value=values[custom.id];
+                  spin.addEventListener("change",()=>{
+                    const n=Number.isFinite(spin.valueAsNumber)?Math.round(spin.valueAsNumber):custom.default;
+                    step.values[custom.id]=Math.min(custom.max,Math.max(custom.min,n));
+                    spin.value=step.values[custom.id];
+                    commit();
+                  });
+                  row.append(explain(spin,custom.help));
+                }
+              }else{
+                row.append(explain(element("span","ap-muted","Единым листом · 300 → 200 → 150 → 125 → 100 DPI"),policy.help));
+              }
+              panel.append(row);
+              const warning=element("span","ap-effect resize","Масштаб изображения изменится");
+              warning.hidden=!values.native_label_300;
+              const label=checkbox(tag.label,values.native_label_300,on=>{
+                step.values.native_label_300=on;
+                warning.hidden=!on;
+              });
+              const line=element("div","ap-effects");
+              line.append(explain(label,tag.help),explain(warning,tag.help));
+              panel.append(line);
+            }
+          }
+        }
+        const check=available.find(f=>f.id==="fgis_check");
+        if(check){
+          const item=checkbox(check.label,values.fgis_check,on=>step.values.fgis_check=on);
+          item.style.gridColumn="1/-1";
+          panel.append(explain(item,check.help));
+        }
+        return panel;
+      }
+
+      function fileFields(step, changes) {
+        return liveFields({ id:step.id, values:{ ...step.values, ...changes } });
+      }
+
+      function fileMissing(step, changes) {
+        const values = { ...effectiveValues(step), ...changes };
+        return fileFields(step,changes).some(f => f.required && (values[f.id] == null || values[f.id] === ""));
+      }
+
+      function individualSettings(step) {
+        const files = step.file_params;
+        const box = element("details", "ap-files");
+        const title = disclosure("Индивидуальные настройки файлов");
+        const form = element("form","ap-number-form");
+        const path = element("input","ap-demo-select");
+        path.setAttribute("aria-label","Путь относительно входной папки");
+        path.placeholder = "Подпапка/Лист 01.png";
+        path.required = true;
+        const add = element("button","ap-choice","Добавить файл");
+        add.type = "submit";
+        form.append(path,add);
+        const list = element("div","ap-file-list");
+        box.append(title,element("p","ap-detail","Укажи путь относительно входной папки этого шага. Меняй только нужные параметры. Остальные будут общими."),form,list);
+        box.open = Object.keys(files).length > 0;
+
+        function save() {
+          renderSteps();
+          renderHandoff();
+          planText.hidden = true;
+          remember();
+        }
+
+        function draw(active) {
+          list.replaceChildren();
+          for (const [name,changes] of Object.entries(files)) {
+            const pane = element("details");
+            pane.open = name === active || fileMissing(step,changes);
+            const head = disclosure(name);
+            pane.append(head);
+            const fields = fileFields(step,changes);
+            const values = { ...effectiveValues(step), ...changes };
+            function change(key,value) {
+              if (value === undefined) delete changes[key];
+              else changes[key] = value;
+              draw(name);
+              save();
+            }
+            for (const f of fields) {
+              const key = f.id;
+              const row = element("div","ap-file-row");
+              row.append(explain(element("span","ap-detail",f.label),f.help));
+              const reset = button("Сбросить","ap-ghost",()=>change(key,undefined));
+              reset.disabled = !Object.hasOwn(changes,key);
+              reset.setAttribute("aria-label","Сбросить · "+f.label);
+              if (f.kind === "checkboxes") {
+                const group = element("div","ap-options");
+                for (const opt of f.options) {
+                  const label = element("label","ap-toggle-option");
+                  const input = element("input");
+                  input.type = "checkbox";
+                  input.checked = asList(values[key]).includes(opt.value);
+                  input.addEventListener("change",()=>{
+                    const set = new Set(asList(values[key]));
+                    if (input.checked) set.add(opt.value); else set.delete(opt.value);
+                    if (set.size < f.min_selected) { input.checked=true; return; }
+                    change(key,[...set]);
+                  });
+                  label.append(input,element("span","",opt.label));
+                  group.append(label);
+                }
+                row.append(group);
+              } else if (f.kind === "radio") {
+                const select = element("select","ap-demo-select");
+                select.setAttribute("aria-label",f.label);
+                for (const opt of f.options) {
+                  const choice = element("option","",opt.label);
+                  choice.selected = opt.value === values[key];
+                  select.append(choice);
+                }
+                select.onchange = ()=>change(key,f.options[select.selectedIndex].value);
+                row.append(select);
+              } else {
+                const input = element("input","ap-number");
+                input.type = "number";
+                input.required = true;
+                input.setAttribute("aria-label",f.label);
+                if (f.min !== undefined) input.min=f.min;
+                if (f.max !== undefined) input.max=f.max;
+                input.step = f.whole ? 1 : "any";
+                input.value = values[key] ?? "";
+                input.onchange = ()=>{
+                  if (!input.reportValidity()) { input.value=values[key] ?? ""; return; }
+                  changes[key]=input.valueAsNumber;
+                  reset.disabled=false;
+                  save();
+                };
+                row.append(input);
+              }
+              row.append(reset);
+              pane.append(row);
+            }
+            pane.append(button("Убрать файл","ap-ghost",()=>{delete files[name]; draw(); save();}));
+            list.append(pane);
+          }
+        }
+        path.oninput = ()=>path.setCustomValidity("");
+        form.onsubmit = event=>{
+          event.preventDefault();
+          const name = path.value.trim().replace(/^"(.+)"$/,"$1").replaceAll("\\","/");
+          if (name.split("/").some(part=>!part || part===".." || part===".") || /[:*?"<>|\x00]/.test(name)) {
+            path.setCustomValidity("Укажи относительный путь к файлу без буквы диска и ..");
+            path.reportValidity();
+            return;
+          }
+          const target = Object.keys(files).find(k=>k.toLowerCase()===name.toLowerCase()) ?? name;
+          if (!Object.hasOwn(files,target)) files[target]={};
+          path.value="";
+          draw(target);
+          save();
+        };
+        draw(Object.keys(files)[0]);
+        return box;
       }
 
       function renderQuestion() {
@@ -842,7 +1404,10 @@
         }
         const step = state.steps[state.step];
         const available = liveFields(step);
-        const fields = available.filter(field => step.id !== "plotter_size" || field.id !== "side");
+        if (step.file_params) prompt.append(individualSettings(step));
+        if (step.id === "mapinfo_export") prompt.append(mapInfoSettings(step,available));
+        const fields = available.filter(field => (step.id !== "plotter_size" || field.id !== "side") &&
+          (step.id !== "mapinfo_export" || !["pen","export_flags","fgis_check","mapinfo_processes","export_mode","native_dpi_mode","native_dpi","native_custom_dpi","native_label_300"].includes(field.id)));
         const field = fields.find(field => field.id === state.question);
         if (!field) {
           prompt.append(element("h3", "ap-ready", operations[step.id].name + " · в цепочке"));
@@ -850,7 +1415,13 @@
         }
         const title = step.id === "images_to_pdf" && field.id === "mode"
           ? "Как хранить картинки внутри PDF?" : questions[field.id] || field.label;
-        prompt.append(element("h3", "", title));
+        prompt.append(explain(element("h3", "", title),field.help));
+        if (field.tips?.length) {
+          const list=element("ul");
+          list.style.cssText="padding-left:20px;margin:5px 0 10px;line-height:1.5;font-size:13px";
+          for (const tip of field.tips) list.append(element("li","",tip));
+          prompt.append(list);
+        }
         if (step.id === "plotter_size" && field.id === "target_mm" && available.some(field => field.id === "side")) {
           prompt.append(sideControls(step));
         }
@@ -865,7 +1436,9 @@
           (field.min === undefined || value >= field.min) && (field.max === undefined || value <= field.max))
           : (field.kind === "checkbox"
           ? [[true, "Да"], [false, "Нет"]]
-          : (field.options ?? []).map(option => [option.value, option.label]));
+          : (field.options ?? []).filter(option =>
+              !(state.source === "office" && field.id === "what" && option.value === "page")
+            ).map(option => [option.value, option.label]));
         const options = element("div", "ap-options");
         for (const [index, [choice, label]] of choices.entries()) {
           let choiceLabel = label;
@@ -882,7 +1455,7 @@
             pick.append(shape);
           }
           pick.append(element("span", "", choiceLabel));
-          options.append(pick);
+          options.append(explain(pick,field.options?.find(o=>o.value===choice)?.help||field.help));
         }
         if (choices.length && (number || field.kind === "quality") && !alternate) {
           const custom = button(number?.alternate || "Своё значение", "ap-choice", () => {
@@ -890,7 +1463,7 @@
             renderQuestion();
             prompt.querySelector("input").focus();
           });
-          options.append(custom);
+          options.append(explain(custom,field.help));
         }
         if (options.childElementCount) prompt.append(options);
         if (!choices.length || alternate) prompt.append(valueForm(field, value));
@@ -898,7 +1471,8 @@
       }
 
       function planReady() {
-        return state.steps.length > 0 && !state.steps.some(pending);
+        return state.steps.length > 0 && !state.steps.some(step =>
+          pending(step) || Object.values(step.file_params ?? {}).some(changes=>fileMissing(step,changes)));
       }
 
       function renderHandoff() {
@@ -915,6 +1489,7 @@
       function updateFolder(input) {
         // “Copy as path” on Windows puts double quotes around the path.
         state.folders[input.dataset.route] = input.value.trim().replace(/^"(.*)"$/, "$1");
+        if (input.dataset.route === "source") { state.sheet = 0; renderSteps(); }
         if (!planText.hidden) planText.value = planMessage();
         folderRequest.hidden = true;
       }
@@ -925,7 +1500,13 @@
           ...Object.fromEntries(Object.entries(state.folders).filter(([, path]) => path)),
           steps: state.steps.map(step => {
             const fields = liveFields(step).filter(field => Object.hasOwn(step.values, field.id));
-            return { id: step.id, values: Object.fromEntries(fields.map(field => [field.id, step.values[field.id]])) };
+            const files = Object.create(null);
+            for (const [name, changes] of Object.entries(step.file_params ?? {})) {
+              const active = fileFields(step,changes).filter(f=>Object.hasOwn(changes,f.id));
+              if (active.length) files[name] = Object.fromEntries(active.map(f=>[f.id,changes[f.id]]));
+            }
+            return { id: step.id, values: Object.fromEntries(fields.map(field => [field.id, step.values[field.id]])),
+              ...(Object.keys(files).length ? {file_params:files} : {}) };
           })
         };
       }
@@ -976,6 +1557,7 @@
       }
 
       function renderPlan() {
+        closeHelp();
         renderIntro();
         renderFolders();
         renderTree();
@@ -984,7 +1566,6 @@
         planText.hidden = true;
         folderRequest.hidden = true;
         renderHandoff();
-        paintIcons();
       }
 
       function updatePlan(operation = "") {
@@ -1026,7 +1607,6 @@
         state.branch = initialBranch(state.source);
         renderIntro();
         renderTree();
-        paintIcons();
         remember();
       });
       exampleButton.addEventListener("click", () => {

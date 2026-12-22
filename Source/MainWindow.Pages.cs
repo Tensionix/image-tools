@@ -26,6 +26,7 @@ public partial class MainWindow
         public required Form Form;
         public required ScrollViewer Root;
         public required StackPanel Cards;
+        public SheetPanel? Sheet;
         /// <summary>The buttons of the page that run something.</summary>
         public readonly List<Button> RunButtons = new();
         /// <summary>A page with one form keeps its name, its buttons and "back to the defaults" in the bar over the cards.</summary>
@@ -52,7 +53,7 @@ public partial class MainWindow
             HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled, VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
         };
         PageView? view = null;
-        var form = new Form(_store.Of(page), () => Outdated(view!)) { Grown = CentreWords, Documents = page.Row == "documents" };
+        var form = new Form(_store.Of(page), () => Outdated(view!)) { SourcePath = () => _source, Grown = CentreWords, Documents = page.Row == "documents" };
         view = new PageView { Page = page, Form = form, Root = root, Cards = cards };
         PageHost.Children.Add(root);
         return _views[KeyOf(page)] = view;
@@ -76,6 +77,8 @@ public partial class MainWindow
         // The values of the page: its fields are known before a condition reads them (Core\Values.cs, ValueStore.Open).
         _store.Open(page);
         if (view.Stale) Build(view, whole: false);
+        view.Sheet?.Read(_source);
+        view.Form.RefreshPen?.Invoke();
         Show(view);
         ShowPreview(page);
     }
@@ -88,6 +91,18 @@ public partial class MainWindow
         ActionButtons.Children.Clear();
         foreach (var button in view.BarButtons) ActionButtons.Children.Add(button);
         ActionTitle.Text = view.BarTitle;
+        ActionEffects.Children.Clear();
+        foreach (var effect in view.Page.Operations.SelectMany(node => node.Effects))
+        {
+            if (!view.Form.InSight(effect.When)) continue;
+            var chip = new Border
+            {
+                Classes = { "effect", effect.Tone },
+                Child = new TextBlock { Text = effect.Label },
+            };
+            ActionEffects.Children.Add(chip);
+        }
+        ActionEffects.IsVisible = ActionEffects.Children.Count > 0;
         ActionTitle.Classes.Set("doc", view.Page.Row == "documents");
         ActionReset.IsVisible = view.ResetFields.Count > 0;
         ActionBar.IsVisible = view.HasBar;
@@ -176,6 +191,23 @@ public partial class MainWindow
             }
             row.Children.Add(RunButton(view, host, inBlock: true));
         }
+        var spec = alone?.SheetPreview;
+        if (spec is not null && view.Form.InSight(spec.When))
+        {
+            var values = _store.Of(page);
+            var sheet = view.Sheet ??= new SheetPanel(spec.Notice);
+            view.Cards.Children.Add(sheet);
+            void UpdateDpi()
+            {
+                var preset = values.Get(spec.Preset);
+                var field = values.Find(spec.Custom);
+                sheet.SetDpi(preset == "custom" ? values.Get(spec.Custom) : preset, field?.Min, field?.Max);
+            }
+            if (values.Find(spec.Custom) is { } custom) view.Form.Watch(custom, UpdateDpi);
+            UpdateDpi();
+            sheet.Read(_source);
+        }
+        else view.Sheet = null;
         if (view.Form.Unknown.Count > 0)
         {
             AppendLines(new[] { Lang.F("[GUI] поля неизвестного вида не показаны: {0}", string.Join("; ", view.Form.Unknown)) });
@@ -199,6 +231,8 @@ public partial class MainWindow
     /// </summary>
     Control Card(PageView view, Node host, List<Node> guests, bool alone)
     {
+        foreach (var effect in host.Effects) view.Form.Shapes(effect.When.Keys);
+        if (host.SheetPreview is { } sheet) view.Form.Shapes(sheet.When.Keys.Append(sheet.Preset));
         var fields = host.Fields.ToList();
         var name = host.BlockName.Length > 0 ? host.BlockName : view.Page.Name;
         var buttons = new List<Button>();
@@ -250,10 +284,10 @@ public partial class MainWindow
     /// </summary>
     Button RunButton(PageView view, Node node, bool inBlock)
     {
-        var face = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+        var face = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
         // The run of a form says RUN: the name of the operation stands at the left of the same bar. No sign on it.
         bool runs = node.Tone == "run" && !inBlock;
-        if (!runs && Icons.Glyph(node.Icon) is not null) face.Children.Add(Icons.Sign(node.Icon));
+        if (!runs && Icons.Has(node.Icon)) face.Children.Add(Icons.Sign(node.Icon, compact: true));
         face.Children.Add(new TextBlock { Text = runs ? Upper(Lang.T("Запустить")) : Upper(node.Name) });
         var button = new Button
         {

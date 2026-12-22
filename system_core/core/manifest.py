@@ -102,6 +102,16 @@ def _parse_command_node(
     parameters = dict(inherited_parameters or {})
     parameters.update(_extract_parameters(item))
     fields = (*inherited_fields, *_extract_fields(item))
+    if item.get("id") == "mapinfo_export":
+        from system_core.mapinfo.pens import options
+        from system_core.mapinfo.parallel import recommended
+        from system_core.mapinfo.help_text import add_help
+        for field in fields:
+            if field.get("id") == "pen":
+                field["options"] = options()
+            elif field.get("id") == "mapinfo_processes":
+                field["default"] = recommended()
+            add_help(field)
     children_raw = item.get("children", [])
     children = tuple(
         _parse_command_node(child, parameters, fields)

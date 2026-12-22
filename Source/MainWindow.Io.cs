@@ -199,7 +199,12 @@ public partial class MainWindow
         _source = full;
         ShowPath(SourceBox, _source);
         ShowPins();
-        if (changed) PreviewSourceChanged();
+        if (changed)
+        {
+            PreviewSourceChanged();
+            _view?.Sheet?.Read(_source);
+            _view?.Form.RefreshPen?.Invoke();
+        }
     }
 
     void SetTarget(string path)

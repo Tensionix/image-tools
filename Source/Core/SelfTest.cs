@@ -54,6 +54,7 @@ public static class SelfTest
         foreach (var check in new (string Name, Action<Report> Body)[]
         {
             ("version", Number),
+            ("Hairline", IconSet),
             ("describe", Describe),
             ("forms", Forms),
             ("conditions", ConditionsOfFields),
@@ -226,6 +227,17 @@ public static class SelfTest
         report.Check("source: a run names the Source and the Target to the console command, and in the line a person reads",
             Names(launch.Args, "--source", folder) && Names(launch.Args, "--target", target) && Names(line, "--source", folder) && launch.Args.Contains("--live"),
             string.Join(" ", launch.Args.Skip(5).Take(10)));
+    }
+
+    static void IconSet(Report report)
+    {
+        var empty = new List<string>();
+        foreach (var name in Icons.Names)
+            foreach (var size in new[] { 16, 20 })
+                if (Icons.Glyph(name, size)?.Bounds is not { Width: > 0, Height: > 0 })
+                    empty.Add($"{name}/{size}");
+        report.Check("Hairline: all bundled outlines have visible geometry at both sizes",
+            Icons.Names.Any() && empty.Count == 0, string.Join(", ", empty));
     }
 
     // ------------------------------------------------------------ the number of the program

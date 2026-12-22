@@ -8,17 +8,17 @@ import math
 import subprocess
 import sys
 import tempfile
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATE = Path(__file__).with_name("action-tree.html")
 SEED_MARKER = "__AUDION_IMAGE_TOOLS_SEED__"
-INPUT_TYPES = ("image", "pdf", "office", "all")
+INPUT_TYPES = ("image", "pdf", "mapinfo", "office", "all")
 PICKERS = {"source-folder": "source", "target-folder": "target"}
 FIELD_KEYS = (
     "id", "kind", "default", "min", "max", "step", "whole", "required", "min_selected", "accept_single",
-    "placeholder", "visible_if", "visible_if_any", "hidden_if", "disabled_if", "disabled_if_any", "enabled_if",
+    "placeholder", "rows", "presentation", "primary_formats", "visible_if", "visible_if_any", "hidden_if", "disabled_if", "disabled_if_any", "enabled_if",
 )
 
 
@@ -32,12 +32,29 @@ def describe() -> dict:
     return json.loads(done.stdout)
 
 
+def sheet_data(source: str) -> dict:
+    """Snapshot only the selected source. The chat can recalculate for any target DPI locally."""
+    try:
+        done = subprocess.run(
+            [sys.executable, "-B", str(ROOT / "system_core" / "cli.py"), "pdf-sheets", "--source", source],
+            cwd=ROOT, capture_output=True, encoding="utf-8", timeout=60, check=True,
+        )
+        return json.loads(done.stdout)
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return {"sheets": [], "error": True}
+
+
 def action_field(raw: dict) -> dict:
     field = {key: raw[key] for key in FIELD_KEYS if key in raw}
     field["label"] = raw.get("label_ru") or raw["label"]
+    if raw.get("hint_ru"):
+        field["help"]=raw["hint_ru"]
+    if raw["id"]=="algorithm" and raw.get("hint_ru","").startswith("• "):
+        field["tips"]=[s.removeprefix("• ") for s in raw["hint_ru"].splitlines()]
     if raw.get("options"):
         field["options"] = [
-            {"value": option["value"], "label": option.get("label_ru") or option["label"]}
+            {"value": option["value"], "label": option.get("label_ru") or option["label"],
+             **({"help": option["tooltip_ru"]} if option.get("tooltip_ru") else {})}
             for option in raw["options"]
         ]
     return field
@@ -55,12 +72,19 @@ def action_sections(catalogue: dict) -> list[dict]:
                 media = page["formats"]
                 if not media:
                     # The PDF section puts its page commands alongside the image-to-PDF converter.
-                    media = ["pdf"] if section["id"] == "pdf" and operation["id"] != "images_to_pdf" else ["image"]
+                    from_images = operation["id"] in {"images_to_pdf", "trim_folders_pdf"}
+                    media = ["pdf"] if section["id"] == "pdf" and not from_images else ["image"]
+                if section["id"] == "mapinfo":
+                    media = ["mapinfo"]
                 action = {
                     "id": operation["id"],
                     "name": operation["title_ru"] or operation["title"],
+                    "icon": operation.get("icon") or page.get("icon") or section["icon"],
                     "direct": operation["direct"],
+                    "file_settings": operation.get("file_settings", False),
                     "media": media,
+                    "effects": operation.get("effects", []),
+                    "sheet_preview": operation.get("sheet_preview"),
                     "fields": [action_field(field) for field in operation["fields"] if not field.get("route")],
                 }
                 if {"docx", "pptx"}.intersection(media):
@@ -71,14 +95,15 @@ def action_sections(catalogue: dict) -> list[dict]:
         title = section["title_ru"] or section["title"]
         sections.append({
             "id": section["id"],
-            "label": title if title in {"DPI", "PDF"} else title.lower().capitalize(),
+            "label": title if title in {"DPI", "PDF"} else ("MapInfo" if section["id"] == "mapinfo" else title.lower().capitalize()),
             "icon": section.get("icon") or "folder",
             "actions": actions,
         })
     if office_actions:
         office_actions.sort(key=lambda action: action["id"] != "docs_shrink")
-        pdf_index = next((index for index, section in enumerate(sections) if section["id"] == "pdf"), len(sections) - 1)
-        sections.insert(pdf_index + 1, {
+        ids = [section["id"] for section in sections]
+        after = "mapinfo" if "mapinfo" in ids else "pdf"
+        sections.insert(ids.index(after) + 1 if after in ids else len(ids), {
             "id": "office",
             "label": "DOCX и PPTX",
             "icon": "files",
@@ -91,7 +116,7 @@ def valid_selection(field: dict, value: object) -> bool:
     kind = field["kind"]
     options = [option["value"] for option in field.get("options", ())]
     if kind == "radio":
-        return value in options
+        return any(type(value) is type(option) and value == option for option in options)
     if kind == "checkbox":
         return isinstance(value, bool)
     if kind == "checkboxes":
@@ -114,6 +139,33 @@ def read_plan(path: Path | None) -> dict:
     return plan
 
 
+def individual_values(raw: object, action: dict, fields: dict) -> dict:
+    if not isinstance(raw, dict) or (raw and not action["file_settings"]):
+        raise ValueError("Для этого шага нельзя задать параметры отдельных файлов")
+    result = {}
+    names = set()
+    for name, changes in raw.items():
+        path = PureWindowsPath(name)
+        if not path.parts or path.anchor or ".." in path.parts or path in names or ":" in name:
+            raise ValueError(f"Ожидается уникальный путь относительно входной папки: {name}")
+        names.add(path)
+        if not isinstance(changes, dict):
+            raise ValueError(f"Проверь параметры файла {name}")
+        normalized = {}
+        for key, value in changes.items():
+            field = fields.get(key)
+            if not field:
+                raise ValueError(f"Неизвестный параметр {key} для файла {name}")
+            if field.get("accept_single") and isinstance(value, str):
+                value = [value]
+            if not valid_selection(field, value):
+                raise ValueError(f"Проверь параметр {key} для файла {name}")
+            normalized[key] = value
+        if normalized:
+            result[path.as_posix()] = normalized
+    return result
+
+
 def initial_steps(plan: dict, sections: list[dict]) -> list[dict]:
     actions = {action["id"]: action for section in sections for action in section["actions"]}
     steps = []
@@ -124,6 +176,17 @@ def initial_steps(plan: dict, sections: list[dict]) -> list[dict]:
         fields = {field["id"]: field for field in actions[step["id"]]["fields"]}
         if not isinstance(values, dict) or values.keys() - fields.keys():
             raise ValueError(f"Параметры шага {number} не совпадают с каталогом")
+        values = dict(values)
+        if step["id"] == "mapinfo_export":
+            if str(ROOT) not in sys.path:
+                sys.path.insert(0, str(ROOT))
+            from system_core.core.operation_model import mapinfo_values
+            values = mapinfo_values(values)
+            for key in ("files", "folders"):
+                if isinstance(values.get(key), list):
+                    if not all(isinstance(row, str) and not any(c in row for c in "\r\n\0") for row in values[key]):
+                        raise ValueError(f"На шаге {number} нужен один путь на элемент {key}")
+                    values[key] = "\n".join(values[key])
         for key, value in values.items():
             field = fields[key]
             if field.get("accept_single") and isinstance(value, str):
@@ -131,7 +194,8 @@ def initial_steps(plan: dict, sections: list[dict]) -> list[dict]:
                 values[key] = value
             if not valid_selection(field, value):
                 raise ValueError(f"На шаге {number} значение параметра {key} не соответствует каталогу")
-        steps.append({"id": step["id"], "values": values})
+        files = individual_values(step.get("file_params", {}), actions[step["id"]], fields)
+        steps.append({"id": step["id"], "values": values, **({"file_params": files} if files else {})})
     return steps
 
 
@@ -188,14 +252,32 @@ def render(out: Path, input_type: str, plan: Path | None, *, source: str = "", t
         input_type = saved["source"]
     seed = {
         "version": catalogue["version"],
+        "icons": json.loads((ROOT / "config/hairline-icons.json").read_text(encoding="utf-8")),
         "source": input_type,
         "sections": sections,
         "steps": steps,
         "folders": folders,
     }
+    if input_type=="mapinfo" or any(s["id"]=="mapinfo_export" for s in steps):
+        params=next((step["values"] for step in steps if step["id"]=="mapinfo_export"),{})
+        if params.get("kind_input","wor")=="wor":
+            try:
+                reply=subprocess.run(
+                    [sys.executable,"-B",str(ROOT/"system_core"/"cli.py"),"mapinfo-pens","--params","-"],
+                    input=json.dumps(dict(params,input_path=folders["source"],pen="auto")),
+                    encoding="utf-8",capture_output=True,check=True,timeout=20,cwd=ROOT)
+                seed["pen_data"]=json.loads(reply.stdout)
+                seed["pen_params"]={key:params.get(key,default) for key,default in
+                    (("source_mode","header"),("files",""),("folders",""),("recursive",False))}
+            except (OSError,ValueError,subprocess.SubprocessError):
+                pass
+    if folders["source"] and (input_type in ("pdf", "all") or any(
+            step["id"] in ("pdf_dpi_raise", "docs_dpi_raise") for step in steps)):
+        seed["print_data"] = sheet_data(folders["source"])
     if resume:
         step = saved.get("step", -1)
         seed["position"] = {
+            "sheet": saved.get("sheet", 0) if not pick_path else 0,
             "branch": saved.get("branch", ""),
             "step": step if type(step) is int and -1 <= step < len(steps) else -1,
             "question": saved.get("question", ""),

@@ -465,9 +465,11 @@ def command_run(args: argparse.Namespace) -> int:
     refused = model.refusal(node, values, language)
     if refused:
         return usage_error(refused)
-    # An operation that reads the Source and writes the Target: the two must not hold each other.
+    # Only a flat, create-only export can safely write beside its source folder.
     routes = {model.is_target_field(field) for field in node.fields if model.is_route_field(field)}
-    if routes == {True, False} and (crossing := routes_cross(source, target)):
+    if routes == {True, False} and (crossing := routes_cross(
+        source, target, allow_parent_target=node.parameters.get("allow_parent_target") is True
+    )):
         return usage_error(crossing)
 
     parameters = model.build_parameters(node, values, source, target)
@@ -506,6 +508,10 @@ def command_run(args: argparse.Namespace) -> int:
     operation = with_parameters(node, parameters)
 
     control({"started": {"operation": operation.id, "source": str(source), "target": str(target)}})
+    if node.id == "mapinfo_export" and parameters.get("kind_input") == "wor":
+        ignored = sorted((given.keys() - parameters.keys()) & {"native_dpi", "native_custom_dpi", "export_dpi", "custom_dpi"})
+        if ignored:
+            tell("[WARN] Inactive DPI settings ignored: " + ", ".join(ignored))
     began = time.monotonic()
     # The services read the two folders from the parameters; logs and reports stay the program's.
     result = execute_operation(paths, operation, tell, progress.step,
@@ -660,6 +666,21 @@ def command_preview(args: argparse.Namespace) -> int:
     return answer(payload)
 
 
+def command_mapinfo_pens(args: argparse.Namespace) -> int:
+    from system_core.mapinfo.pens import preview
+    say(json.dumps(preview(json.loads(sys.stdin.buffer.read().decode("utf-8-sig") if args.params=="-" else args.params)),ensure_ascii=False))
+    return EXIT_OK
+
+
+def command_pdf_sheets(args: argparse.Namespace) -> int:
+    from system_core.documents.pdf_page_dpi import sheet_preview
+
+    root = Path(args.root).resolve() if args.root else ROOT
+    source = (root / (args.source or "input")).resolve()
+    say(json.dumps(sheet_preview(source, args.dpi), ensure_ascii=False, allow_nan=False))
+    return EXIT_OK
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="image_cli", description="Audion Image Tools: the console command.")
     parser.add_argument("--root", default="", help="The project folder; this one when not named.")
@@ -693,6 +714,15 @@ def build_parser() -> argparse.ArgumentParser:
     preview.add_argument("--side", type=int, default=PREVIEW_SIDE, help="The long side of the copy, px")
     preview.add_argument("--language", default=argparse.SUPPRESS)
     preview.set_defaults(func=command_preview)
+
+    pens = commands.add_parser("mapinfo-pens", help="Preview MapInfo project line styles")
+    pens.add_argument("--params", required=True)
+    pens.set_defaults(func=command_mapinfo_pens)
+
+    sheets = commands.add_parser("pdf-sheets", help="Read PDF sheet dimensions and print scale without writing")
+    sheets.add_argument("--source", default="", help="A PDF or a folder of PDFs")
+    sheets.add_argument("--dpi", type=int, default=300)
+    sheets.set_defaults(func=command_pdf_sheets)
 
     commands.add_parser("version", help="The version number").set_defaults(func=command_version)
     return parser

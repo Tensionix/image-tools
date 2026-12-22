@@ -78,6 +78,7 @@ replace it with them by default.
 | Resolution | writing a chosen resolution without touching pixels |
 | Cropping | a solid border, smart white-background crop, a safety margin in millimetres |
 | PDF assembly | straight after cropping, with embedded PNG or JPG |
+| Trim → PDF per folder | exact margin trimming, numeric page order and one lossless PDF per folder with source DPI |
 | Watermark | a caption in the corner or a diagonal protective line, with adjustable opacity and colour |
 | Tiling | one image across A5, A4, A3, or a roll — for stickers, with margins and gaps in millimetres |
 | Contact sheet | a grid of thumbnails: standard sizes or your own |

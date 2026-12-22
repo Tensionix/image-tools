@@ -90,7 +90,12 @@ def for_window(layout: dict[str, Any], manifest: Any) -> dict[str, Any]:
         found = model.find_node(manifest, place["op"])
         if found is None:
             raise ValueError(f"the layout names an operation the manifest does not have: {place['op']}")
-        return model.window_node(found, place["icon"], block)
+        result = model.window_node(found, place["icon"], block)
+        if preview := layout.get("sheet_previews", {}).get(found.id):
+            result["sheet_preview"] = preview
+        if effects := layout.get("effects", {}).get(found.id):
+            result["effects"] = effects
+        return result
 
     sections = []
     for section in told["sections"]:

@@ -352,19 +352,6 @@
     ]
   },
   {
-    "name": "Lucide",
-    "version": "1.48.0",
-    "license": "ISC AND MIT",
-    "source": "embedded-asset",
-    "license_files": [
-      "licenses/THIRD_PARTY_NOTICES.txt"
-    ],
-    "license_fingerprint": "47d3d9ed3e61dda526c5a2461991b39e9030ee993060079af76c65677eb8801b",
-    "legal_document_hashes": [
-      "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57"
-    ]
-  },
-  {
     "name": "lxml",
     "version": "6.2.1",
     "license": "BSD-3-Clause",
@@ -470,19 +457,6 @@
     ]
   },
   {
-    "name": "Microsoft.Management.Infrastructure",
-    "version": "3.0.0",
-    "license": "MIT",
-    "source": "dotnet-package",
-    "license_files": [
-      "licenses/THIRD_PARTY_NOTICES.txt"
-    ],
-    "license_fingerprint": "facc8e470c5f27ac2020f00802981911600829d2fc9aff7ef3b9504db19a37ae",
-    "legal_document_hashes": [
-      "882c3d656c343cb6d0744e34d9c6d2401c4a986efd1c02f1bb46f54f24615c52"
-    ]
-  },
-  {
     "name": "Microsoft.Management.Infrastructure.CimCmdlets",
     "version": "7.6.7",
     "license": "MIT",
@@ -493,19 +467,6 @@
     "license_fingerprint": "a83285d53a8bddba9e99260e4a628ab4d8d242d00cd67ccaebe39a575ac5e0a3",
     "legal_document_hashes": [
       "882c3d656c343cb6d0744e34d9c6d2401c4a986efd1c02f1bb46f54f24615c52"
-    ]
-  },
-  {
-    "name": "Microsoft.Management.Infrastructure.Runtime.Win",
-    "version": "3.0.0",
-    "license": "see LICENSE.txt of the package",
-    "source": "dotnet-package",
-    "license_files": [
-      "licenses/THIRD_PARTY_NOTICES.txt"
-    ],
-    "license_fingerprint": "b6bf429d1985bf680c4a5070dc686e599d75270babbb94af89928716a15b35d6",
-    "legal_document_hashes": [
-      "6b39d18b415106dc09a1692446ad9e44fb41e7944412d5afb0c289f912929c14"
     ]
   },
   {
@@ -776,7 +737,7 @@
   },
   {
     "name": "pikepdf",
-    "version": "10.18.4",
+    "version": "10.18.5",
     "license": "MPL-2.0",
     "source": "site-packages",
     "license_files": [
@@ -1282,15 +1243,15 @@
   },
   {
     "name": "System.Net.Http.WinHttpHandler",
-    "version": "10.0.5",
+    "version": "10.0.16",
     "license": "MIT",
     "source": "dotnet-package",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
-    "license_fingerprint": "799517efe649e2171a0e8507630b930a6fb6d0f100321137bba829f2510f53b9",
+    "license_fingerprint": "d7a1a666595322b23c321481e0e34d8b636a4c7c85bf3964c9ac292fb1df2ede",
     "legal_document_hashes": [
-      "c6926930d0181fa515076603e1305461b1bce5275a8b35337d75d2eef3acad4a"
+      "5ed09a1ca2a44d77d205c5d0a07dced30ca4fb95bd1874760ba646e8c3c7daff"
     ]
   },
   {

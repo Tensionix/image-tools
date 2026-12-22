@@ -89,8 +89,11 @@
           <!-- The actions of a page with one form: its name, its buttons, "back to the defaults".
                They stay in sight while the form under them scrolls. -->
           <Border Grid.Row="0" x:Name="ActionBar" Classes="hsep" BorderThickness="0,0,0,1" Margin="0" Padding="12,8,10,8" IsVisible="False">
-            <Grid ColumnDefinitions="Auto,*,Auto">
-              <TextBlock Grid.Column="0" x:Name="ActionTitle" Classes="pagetitle"/>
+            <Grid ColumnDefinitions="*,Auto,Auto">
+              <WrapPanel Orientation="Horizontal" ItemSpacing="7" LineSpacing="4" VerticalAlignment="Center">
+                <TextBlock x:Name="ActionTitle" Classes="pagetitle" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                <WrapPanel x:Name="ActionEffects" Orientation="Horizontal" ItemSpacing="5" LineSpacing="4" VerticalAlignment="Center"/>
+              </WrapPanel>
               <WrapPanel Grid.Column="1" x:Name="ActionButtons" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center"/>
               <Button Grid.Column="2" x:Name="ActionReset" Classes="tool" Margin="6,0,0,0" VerticalAlignment="Center"
                       ToolTip.Tip="К умолчаниям: вернуть поля этой страницы к значениям программы.">
@@ -170,29 +173,29 @@
             <WrapPanel Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" Orientation="Horizontal" Margin="0,8,0,0">
               <Button x:Name="ResetRouteButton" Classes="small" Margin="0,0,4,0" AutomationProperties.AutomationId="route_reset"
                       ToolTip.Tip="Вернуть оба пути на папки программы: input и output. История путей очищается, закреплённые остаются. Файлы не трогаются.">
-                <StackPanel Orientation="Horizontal" Spacing="6">
-                  <Path Classes="icon" Tag="undo-2"/>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <Path Classes="icon compact" Tag="undo-2"/>
                   <TextBlock Text="СБРОСИТЬ"/>
                 </StackPanel>
               </Button>
               <Button x:Name="ListButton" Classes="small" Margin="0,0,4,0" AutomationProperties.AutomationId="route_list"
                       ToolTip.Tip="Показать в журнале, что лежит в источнике: имена файлов, с вложенными папками.">
-                <StackPanel Orientation="Horizontal" Spacing="6">
-                  <Path Classes="icon" Tag="list"/>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <Path Classes="icon compact" Tag="list"/>
                   <TextBlock Text="СПИСОК"/>
                 </StackPanel>
               </Button>
               <Button x:Name="ToSourceButton" Classes="small" Margin="0,0,4,0" AutomationProperties.AutomationId="route_to_source"
                       ToolTip.Tip="Сделать результат источником следующей операции: источник очищается (в Корзину), затем содержимое назначения переносится в него. Назначение остаётся пустым. Перед этим окно спросит и назовёт обе папки.">
-                <StackPanel Orientation="Horizontal" Spacing="6">
-                  <Path Classes="icon" Tag="corner-up-left"/>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <Path Classes="icon compact" Tag="corner-up-left"/>
                   <TextBlock Text="В ИСТОЧНИК"/>
                 </StackPanel>
               </Button>
               <Button x:Name="ClearFoldersButton" Classes="small burn" Margin="0" AutomationProperties.AutomationId="route_clear"
                       ToolTip.Tip="Удалить содержимое источника, назначения или обоих - в Корзину. Сами папки остаются. Перед удалением окно спросит и назовёт пути.">
-                <StackPanel Orientation="Horizontal" Spacing="6">
-                  <Path Classes="icon" Tag="eraser"/>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <Path Classes="icon compact" Tag="eraser"/>
                   <TextBlock Text="ОЧИСТИТЬ"/>
                 </StackPanel>
               </Button>
@@ -210,15 +213,15 @@
               <StackPanel Grid.Column="2" Orientation="Horizontal">
                 <Button x:Name="ResultReportButton" Classes="small" Margin="0,0,4,0" AutomationProperties.AutomationId="result_report"
                         ToolTip.Tip="Открыть отчёт последней проверки: таблица в Markdown.">
-                  <StackPanel Orientation="Horizontal" Spacing="6">
-                    <Path Classes="icon" Tag="file-text"/>
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Path Classes="icon compact" Tag="file-text"/>
                     <TextBlock Text="ОТЧЁТ"/>
                   </StackPanel>
                 </Button>
                 <Button x:Name="ResultFolderButton" Classes="small" Margin="0,0,4,0" AutomationProperties.AutomationId="result_folder"
                         ToolTip.Tip="Открыть папку отчёта: таблица CSV для Excel и отчёт.">
-                  <StackPanel Orientation="Horizontal" Spacing="6">
-                    <Path Classes="icon" Tag="folder-open"/>
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Path Classes="icon compact" Tag="folder-open"/>
                     <TextBlock Text="ПАПКА"/>
                   </StackPanel>
                 </Button>
@@ -241,20 +244,20 @@
               <TextBlock Grid.Column="0" Classes="cardtitle" Text="ЖУРНАЛ" VerticalAlignment="Center"/>
               <StackPanel Grid.Column="2" Orientation="Horizontal">
                 <Button x:Name="LogsButton" Classes="small" Margin="0,0,4,0" ToolTip.Tip="Открыть папку logs: журнал каждой операции.">
-                  <StackPanel Orientation="Horizontal" Spacing="6">
-                    <Path Classes="icon" Tag="file-text"/>
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Path Classes="icon compact" Tag="file-text"/>
                     <TextBlock Text="LOGS"/>
                   </StackPanel>
                 </Button>
                 <Button x:Name="ReportButton" Classes="small" Margin="0,0,4,0" ToolTip.Tip="Открыть папку report: отчёты операций.">
-                  <StackPanel Orientation="Horizontal" Spacing="6">
-                    <Path Classes="icon" Tag="file-stack"/>
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Path Classes="icon compact" Tag="file-stack"/>
                     <TextBlock Text="REPORT"/>
                   </StackPanel>
                 </Button>
                 <Button x:Name="ConfigButton" Classes="small" Margin="0,0,4,0" ToolTip.Tip="Открыть папку config: настройки операций и профили ICC.">
-                  <StackPanel Orientation="Horizontal" Spacing="6">
-                    <Path Classes="icon" Tag="settings"/>
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Path Classes="icon compact" Tag="settings"/>
                     <TextBlock Text="CONFIG"/>
                   </StackPanel>
                 </Button>
@@ -340,8 +343,8 @@
         <TextBlock Grid.Column="1" x:Name="ClockText" Classes="num fact idle" Text="" Margin="0,0,12,0" VerticalAlignment="Center"/>
         <Button Grid.Column="2" x:Name="StopButton" Classes="small burn" IsVisible="False"
                 ToolTip.Tip="Остановить идущую операцию. Она останавливается сама в ближайшей безопасной точке; недокачанный файл остаётся для докачки. Повторное нажатие через несколько секунд завершает операцию сразу.">
-          <StackPanel Orientation="Horizontal" Spacing="6">
-            <Path Classes="icon" Tag="square"/>
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Path Classes="icon compact" Tag="square"/>
             <TextBlock Text="СТОП"/>
           </StackPanel>
         </Button>

@@ -1,29 +1,69 @@
-using Avalonia.Controls.Shapes;
+using System;
+using System.Collections.Generic;
+using System.Xml.Linq;
+using Avalonia;
 using Avalonia.Media;
 
 namespace AudionImageTools;
 
-/// <summary>
-/// How the signs of Icons.cs get onto the screen. A Lucide sign is strokes on a 24 grid, shown on
-/// the 10 grid of the style "Path.icon" (the shell of Audion Disk Tools: centred by App.CenterIcon,
-/// the line as thick as there).
-/// </summary>
 public static partial class Icons
 {
-    /// <summary>The geometry of a Lucide sign on the 10 grid; null when the set has no such name.</summary>
-    public static Geometry? Glyph(string name)
+    // The bundled Outline subset consists of round strokes, filled details, and white
+    // masks with black cutouts. Resolve these once into a single theme-coloured fill.
+    static Geometry Outline(string svg)
     {
-        if (Made.TryGetValue(name, out var made)) return made;
-        if (!Lucide.TryGetValue(name, out var data)) return null;
-        var geometry = Geometry.Parse(data);
-        // Scaled in the geometry, not by a Viewbox: the pen keeps the thickness of the style.
-        geometry.Transform = new ScaleTransform(10 / 24.0, 10 / 24.0);
-        // A sign is drawn hundreds of times on a page of cards: its drawing is read once and shared.
-        return Made[name] = geometry;
+        var root = XElement.Parse(svg);
+        var masks = new Dictionary<string, Geometry>();
+        var width = (double)root.Attribute("stroke-width")!;
+        return Merge(root);
+
+        static Geometry Circle(XElement element)
+        {
+            double r = (double)element.Attribute("r")!;
+            return new EllipseGeometry(new Rect((double)element.Attribute("cx")! - r,
+                (double)element.Attribute("cy")! - r, 2*r, 2*r));
+        }
+
+        Geometry Merge(XElement layer)
+        {
+            Geometry? result = null;
+            foreach (var part in layer.Elements())
+            {
+                var kind = part.Name.LocalName;
+                if (kind == "mask")
+                {
+                    masks.Add((string)part.Attribute("id")!, Merge(part));
+                    continue;
+                }
+                if (kind == "rect") continue; // Full white base of a mask.
+                Geometry shape;
+                if (kind == "g")
+                {
+                    var mask = (string)part.Attribute("mask")!;
+                    shape = new CombinedGeometry(GeometryCombineMode.Exclude, Merge(part), masks[mask[5..^1]]);
+                }
+                else
+                {
+                    var path = kind switch
+                    {
+                        "circle" => Circle(part),
+                        "path" => Geometry.Parse((string)part.Attribute("d")!),
+                        _ => throw new InvalidOperationException(kind)
+                    };
+                    var fill = (string?)part.Attribute("fill") is "currentColor" or "#000";
+                    var stroke = (string?)part.Attribute("stroke") ?? (string?)layer.Attribute("stroke");
+                    if (stroke == "none") shape = path;
+                    else
+                    {
+                        var pen = new Pen(Brushes.Black, (double?)part.Attribute("stroke-width") ?? width,
+                            null, PenLineCap.Round, PenLineJoin.Round);
+                        var ink = path.GetWidenedGeometry(pen);
+                        shape = fill ? new CombinedGeometry(GeometryCombineMode.Union, path, ink) : ink;
+                    }
+                }
+                result = result == null ? shape : new CombinedGeometry(GeometryCombineMode.Union, result, shape);
+            }
+            return result ?? throw new InvalidOperationException("Empty Hairline geometry");
+        }
     }
-
-    static readonly System.Collections.Generic.Dictionary<string, Geometry> Made = new();
-
-    /// <summary>A Lucide sign ready for a button.</summary>
-    public static Path Sign(string name) => new() { Classes = { "icon" }, Data = Glyph(name) };
 }

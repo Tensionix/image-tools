@@ -1,25 +1,25 @@
 # Audion Build Licenses Scan Report
 
 - Project: **Audion Image Tools** (`audion-image-tools`)
-- Run: `20261216T000423Z_audion-image-tools_a4be67fd`
+- Run: `20261222T010808Z_audion-image-tools_5232a71c`
 - Scan root (from the project root): `.`
 - Output (from the project root): `licenses`
 - Status: **REVIEW**
-- Components: 112
-- Bundled: 112
+- Components: 109
+- Bundled: 109
 - Optional runtime: 0
 
 ## Issues
 
 | Severity | Code | Component/path | Message |
 |---|---|---|---|
-| REVIEW | `COPYLEFT_LINKED_INTO_PROGRAM` | pymupdf | pymupdf is under GPL-3.0 and runs inside the program (python_import). The program as a whole is then distributed under the GPL: its complete source has to be offered. Decide whether that is intended, or run the component as a separate program. The licence of pymupdf was made out from a descriptive line ("Dual Licensed - GNU AFFERO GPL 3.0 or Artifex Commercial License"), not from an exact expression: check what the installed files are really under, and state it in a profile. |
+| REVIEW | `COPYLEFT_LINKED_INTO_PROGRAM` | pymupdf | pymupdf is under AGPL-3.0 and runs inside the program (python_import). The program as a whole is then distributed under the AGPL: its complete source has to be offered. Decide whether that is intended, or run the component as a separate program. |
 
 ## Changes since previous scan
 
 | Component | Change | Old | New |
 |---|---|---:|---:|
-| Audion launcher | `UNCHANGED` | bundled | bundled |
+| Audion launcher | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | bundled | bundled |
 | Avalonia | `UNCHANGED` | 12.1.4 | 12.1.4 |
 | Avalonia.Angle.Windows.Natives | `UNCHANGED` | 2.1.27548.20260419 | 2.1.27548.20260419 |
 | Avalonia.Desktop | `UNCHANGED` | 12.1.4 | 12.1.4 |
@@ -33,21 +33,20 @@
 | Avalonia.Themes.Fluent | `UNCHANGED` | 12.1.4 | 12.1.4 |
 | Avalonia.Win32 | `UNCHANGED` | 12.1.4 | 12.1.4 |
 | Avalonia.X11 | `UNCHANGED` | 12.1.4 | 12.1.4 |
-| build | `UNCHANGED` | 1.6.1 | 1.6.1 |
-| click | `UNCHANGED` | 8.5.1 | 8.5.1 |
-| colorama | `UNCHANGED` | 0.4.6 | 0.4.6 |
+| build | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 1.6.1 | 1.6.1 |
+| click | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 8.5.1 | 8.5.1 |
+| colorama | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 0.4.6 | 0.4.6 |
 | HarfBuzzSharp | `UNCHANGED` | 8.3.1.3 | 8.3.1.3 |
 | HarfBuzzSharp.NativeAssets.Win32 | `UNCHANGED` | 8.3.1.3 | 8.3.1.3 |
 | Humanizer.Core | `UNCHANGED` | 2.14.1 | 2.14.1 |
-| img2pdf | `UNCHANGED` | 0.6.3 | 0.6.3 |
-| iniconfig | `UNCHANGED` | 2.3.1 | 2.3.1 |
+| img2pdf | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 0.6.3 | 0.6.3 |
+| iniconfig | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 2.3.1 | 2.3.1 |
 | Inter | `UNCHANGED` | 3.019 | 3.019 |
 | JetBrains Mono | `UNCHANGED` | 2.211 | 2.211 |
 | Json.More.Net | `UNCHANGED` | 2.1.1 | 2.1.1 |
 | JsonPointer.Net | `UNCHANGED` | 5.3.1 | 5.3.1 |
 | JsonSchema.Net | `UNCHANGED` | 7.4.0 | 7.4.0 |
-| Lucide | `UNCHANGED` | 1.48.0 | 1.48.0 |
-| lxml | `UNCHANGED` | 6.2.1 | 6.2.1 |
+| lxml | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 6.2.1 | 6.2.1 |
 | Markdig.Signed | `UNCHANGED` | 0.44.0 | 0.44.0 |
 | MicroCom.Runtime | `UNCHANGED` | 0.11.6 | 0.11.6 |
 | Microsoft.ApplicationInsights | `UNCHANGED` | 2.23.0 | 2.23.0 |
@@ -55,9 +54,7 @@
 | Microsoft.CodeAnalysis.Common | `UNCHANGED` | 5.0.0 | 5.0.0 |
 | Microsoft.CodeAnalysis.CSharp | `UNCHANGED` | 5.0.0 | 5.0.0 |
 | Microsoft.Extensions.ObjectPool | `UNCHANGED` | 10.0.5 | 10.0.5 |
-| Microsoft.Management.Infrastructure | `UNCHANGED` | 3.0.0 | 3.0.0 |
 | Microsoft.Management.Infrastructure.CimCmdlets | `UNCHANGED` | 7.6.7 | 7.6.7 |
-| Microsoft.Management.Infrastructure.Runtime.Win | `UNCHANGED` | 3.0.0 | 3.0.0 |
 | Microsoft.NETCore.App.Runtime.win-x64 | `UNCHANGED` | 10.0.16 | 10.0.16 |
 | Microsoft.PowerShell.Commands.Diagnostics | `UNCHANGED` | 7.6.7 | 7.6.7 |
 | Microsoft.PowerShell.Commands.Management | `UNCHANGED` | 7.6.7 | 7.6.7 |
@@ -75,24 +72,24 @@
 | Microsoft.WSMan.Management | `UNCHANGED` | 7.6.7 | 7.6.7 |
 | Microsoft.WSMan.Runtime | `UNCHANGED` | 7.6.7 | 7.6.7 |
 | Newtonsoft.Json | `UNCHANGED` | 13.0.4 | 13.0.4 |
-| numpy | `UNCHANGED` | 2.5.5 | 2.5.5 |
-| packaging | `UNCHANGED` | 26.4 | 26.4 |
-| pikepdf | `UNCHANGED` | 10.18.4 | 10.18.4 |
-| pillow | `UNCHANGED` | 13.0.0 | 13.0.0 |
-| pillow_heif | `UNCHANGED` | 1.9.0 | 1.9.0 |
-| pip | `UNCHANGED` | 26.3.1 | 26.3.1 |
-| pip-tools | `UNCHANGED` | 7.7.0 | 7.7.0 |
-| pluggy | `UNCHANGED` | 1.7.0 | 1.7.0 |
-| Pygments | `UNCHANGED` | 2.21.0 | 2.21.0 |
-| pymupdf | `UNCHANGED` | 1.28.2 | 1.28.2 |
-| pyproject_hooks | `UNCHANGED` | 1.3.3 | 1.3.3 |
-| pytest | `UNCHANGED` | 9.2.0 | 9.2.0 |
-| Python Embedded | `UNCHANGED` | 3.12.x | 3.12.x |
-| PyYAML | `UNCHANGED` | 6.0.5 | 6.0.5 |
-| rawpy | `UNCHANGED` | 0.28.0 | 0.28.0 |
+| numpy | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 2.5.5 | 2.5.5 |
+| packaging | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 26.4 | 26.4 |
+| pikepdf | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 10.18.5 | 10.18.5 |
+| pillow | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 13.0.0 | 13.0.0 |
+| pillow_heif | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 1.9.0 | 1.9.0 |
+| pip | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 26.3.1 | 26.3.1 |
+| pip-tools | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 7.7.0 | 7.7.0 |
+| pluggy | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 1.7.0 | 1.7.0 |
+| Pygments | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 2.21.0 | 2.21.0 |
+| pymupdf | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 1.28.2 | 1.28.2 |
+| pyproject_hooks | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 1.3.3 | 1.3.3 |
+| pytest | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 9.2.0 | 9.2.0 |
+| Python Embedded | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 3.12.x | 3.12.x |
+| PyYAML | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 6.0.5 | 6.0.5 |
+| rawpy | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 0.28.0 | 0.28.0 |
 | runtime.native.System.Data.SqlClient.sni | `UNCHANGED` | 4.4.0 | 4.4.0 |
 | runtime.win-x64.runtime.native.System.Data.SqlClient.sni | `UNCHANGED` | 4.4.0 | 4.4.0 |
-| setuptools | `UNCHANGED` | 84.2.1 | 84.2.1 |
+| setuptools | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 84.2.1 | 84.2.1 |
 | SkiaSharp | `UNCHANGED` | 3.119.4 | 3.119.4 |
 | SkiaSharp.NativeAssets.Win32 | `UNCHANGED` | 3.119.4 | 3.119.4 |
 | System.CodeDom | `UNCHANGED` | 10.0.5 | 10.0.5 |
@@ -112,7 +109,7 @@
 | System.IO.Ports | `UNCHANGED` | 10.0.5 | 10.0.5 |
 | System.Management | `UNCHANGED` | 10.0.5 | 10.0.5 |
 | System.Management.Automation | `UNCHANGED` | 7.6.7 | 7.6.7 |
-| System.Net.Http.WinHttpHandler | `UNCHANGED` | 10.0.5 | 10.0.5 |
+| System.Net.Http.WinHttpHandler | `UNCHANGED` | 10.0.16 | 10.0.16 |
 | System.Reflection.Context | `UNCHANGED` | 10.0.5 | 10.0.5 |
 | System.Runtime.Caching | `UNCHANGED` | 10.0.5 | 10.0.5 |
 | System.Security.Cryptography.Pkcs | `UNCHANGED` | 10.0.13 | 10.0.13 |
@@ -129,27 +126,29 @@
 | System.Web.Services.Description | `UNCHANGED` | 8.1.2 | 8.1.2 |
 | System.Windows.Extensions | `UNCHANGED` | 10.0.5 | 10.0.5 |
 | Tmds.DBus.Protocol | `UNCHANGED` | 0.94.1 | 0.94.1 |
-| tqdm | `UNCHANGED` | 4.70.2 | 4.70.2 |
-| wheel | `UNCHANGED` | 0.48.0 | 0.48.0 |
+| tqdm | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 4.70.2 | 4.70.2 |
+| wheel | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 0.48.0 | 0.48.0 |
+| Microsoft.Management.Infrastructure | `REMOVED_COMPONENT` | 3.0.0 | - |
+| Microsoft.Management.Infrastructure.Runtime.Win | `REMOVED_COMPONENT` | 3.0.0 | - |
 
 ## Licence rules
 
-The project's own code is read as **Apache-2.0** (the licence skeleton of the orchestrator).
+The project's own code is read as **AGPL-3.0** (LICENSE).
 
 | Component | Licence, as read | Chosen from | In the program as | Licence texts |
 |---|---|---|---|---|
 | img2pdf | `LGPL-3.0` | - | python_import | LGPL 3.0: in the component; GPL 3.0: standard text supplied |
 | Inter | `OFL-1.1` | - | data | - |
 | JetBrains Mono | `OFL-1.1` | - | data | - |
-| Microsoft.Management.Infrastructure.Runtime.Win | `not recognised` | - | dynamic_library | - |
 | packaging | `BSD-2-Clause` | Apache-2.0 or BSD-2-Clause | python_import | - |
 | pikepdf | `MPL-2.0` | - | python_import | - |
-| pymupdf | `GPL-3.0 AND Proprietary` | - | python_import | GPL 3.0: standard text supplied |
+| pymupdf | `AGPL-3.0` | - | python_import | AGPL 3.0: standard text supplied |
 | tqdm | `MPL-2.0 AND MIT` | - | python_import | - |
 
 Documents the collector added to the pack itself:
 
-- GNU General Public License 3.0 (standard text) - LGPL-3.0 asks for a copy of the GPL 3.0: img2pdf, pymupdf
+- GNU Affero General Public License 3.0 (standard text) - AGPL-3.0 asks for a copy of the AGPL 3.0: pymupdf
+- GNU General Public License 3.0 (standard text) - LGPL-3.0 asks for a copy of the GPL 3.0: img2pdf
 
 ## Scope
 

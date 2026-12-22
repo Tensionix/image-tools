@@ -132,9 +132,30 @@ public sealed class Page
             .Select(host => (host, Operations.Where(guest => guest.Beside == host.Id).ToList())).ToList();
 }
 
+public sealed class SheetPreview
+{
+    public string Warning { get; set; } = "";
+    public string WarningRu { get; set; } = "";
+    [JsonIgnore] public string Notice => Words.Pick(WarningRu, Warning);
+    public Dictionary<string, JsonElement> When { get; set; } = new();
+    public string Preset { get; set; } = "";
+    public string Custom { get; set; } = "";
+}
+
+public sealed class EffectBadge
+{
+    public string Text { get; set; } = "";
+    public string TextRu { get; set; } = "";
+    public string Tone { get; set; } = "";
+    public Dictionary<string, JsonElement> When { get; set; } = new();
+    [JsonIgnore] public string Label => Words.Pick(TextRu, Text);
+}
+
 /// <summary>An operation as it stands on a page: what a button runs.</summary>
 public sealed class Node
 {
+    public SheetPreview? SheetPreview { get; set; }
+    public List<EffectBadge> Effects { get; set; } = new();
     public string Id { get; set; } = "";
     public string Title { get; set; } = "";
     public string TitleRu { get; set; } = "";
@@ -208,7 +229,9 @@ public sealed class Field
     public double? Max { get; set; }
     public double? Step { get; set; }
     public int MinSelected { get; set; }
+    public string Presentation { get; set; } = "";
     public int Rows { get; set; }
+    public int PrimaryFormats { get; set; }
     /// <summary>In the values of the form, never drawn: another control owns it on the screen.</summary>
     public bool Hidden { get; set; }
     public Dictionary<string, JsonElement>? VisibleWhen { get; set; }

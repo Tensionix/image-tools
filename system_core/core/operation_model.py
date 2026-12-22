@@ -31,6 +31,7 @@ LANGUAGES = ("en", "ru")
 WORDS = {
     "en": {
         "fill": "Fill in: {field}",
+        "boolean": "{field}: expected JSON true or false without quotes.",
         "tick": "Select at least one item: {field}",
         "number": "{field}: enter a number.",
         "whole": "{field}: enter a whole number.",
@@ -40,6 +41,7 @@ WORDS = {
     },
     "ru": {
         "fill": "Заполните поле: {field}",
+        "boolean": "{field}: укажи в JSON true или false без кавычек.",
         "tick": "Выберите хотя бы один пункт: {field}",
         "number": "{field}: нужно число.",
         "whole": "{field}: нужно целое число.",
@@ -225,10 +227,24 @@ def form_fields(node: Any) -> list[dict[str, Any]]:
     return [field for field in node.fields if not is_route_field(field)]
 
 
+def mapinfo_values(raw: dict[str, Any]) -> dict[str, Any]:
+    """Migrate explicit choices identically in the CLI and in imported Visualize plans."""
+    values = dict(raw)
+    for key in ("native_dpi", "export_dpi"):
+        if type(values.get(key)) is int:
+            values[key] = str(values[key])
+    if "tolerance" in values and "trim_mode" not in values and "white_tolerance" not in values:
+        values["trim_mode"] = "corner"
+    if values.get("rectangles") and not values.get("rectangles_cm") and "rect_unit" not in values:
+        values["rect_unit"] = "px"
+    return values
+
+
 def form_values(node: Any, values: dict[str, Any] | None = None) -> dict[str, Any]:
     """The default of every field of the node, what was given over them."""
     filled = {field_id(field): field_default(field) for field in node.fields if field_id(field)}
-    filled.update(values or {})
+    if values:
+        filled.update(mapinfo_values(values) if node.id == "mapinfo_export" else values)
     for field in node.fields:
         if field.get("accept_single"):
             key = field_id(field)
@@ -250,6 +266,8 @@ def refusal(node: Any, values: dict[str, Any], language: str = "en") -> str:
             continue
         key, kind, label = field_id(field), field_kind(field), field_label(field, language)
         raw = values.get(key, field_default(field)) if key else field_default(field)
+        if kind in TICKS and not isinstance(raw, bool):
+            return words["boolean"].format(field=label)
         if bool(field.get("required", False)):
             if kind in TICK_LISTS:
                 if not (raw if isinstance(raw, list) else []):
@@ -260,7 +278,7 @@ def refusal(node: Any, values: dict[str, Any], language: str = "en") -> str:
             elif is_empty(raw):
                 return words["fill"].format(field=label)
         if kind in NUMBERS:
-            if raw in {None, ""}:
+            if raw is None or raw == "":
                 continue
             try:
                 number = float(str(raw).replace(",", "."))
@@ -512,6 +530,12 @@ def window_field(field: dict[str, Any]) -> dict[str, Any]:
         "whole": is_whole(field, kind),
         "required": bool(field.get("required", False)), "wide": str(field.get("span", "")).lower() in {"full", "wide", "100%"},
     }
+    if field.get("presentation") in ("dropdown", "fold"):
+        told["presentation"] = field["presentation"]
+    if kind == "checkboxes" and field.get("primary_formats"):
+        told["primary_formats"] = int(field["primary_formats"])
+    if kind == "textarea" and field.get("rows"):
+        told["rows"] = int(field["rows"])
     if field.get("accept_single"):
         told["accept_single"] = True
     # A slider drawn in what it does - dark to light, grey to colour: its colours from end to end, no words needed.
@@ -531,6 +555,9 @@ def window_field(field: dict[str, Any]) -> dict[str, Any]:
             given = option if isinstance(option, dict) else {}
             item = {"value": option_value(option), "label": str(given.get("label", option_value(option))),
                     "label_ru": str(given.get("label_ru", "")), "tone": option_tone(field, option)}
+            for key in ("tooltip","tooltip_ru"):
+                if given.get(key):
+                    item[key]=str(given[key])
             if given.get("swatch") or given.get("color"):
                 item["swatch"] = str(given.get("swatch") or given.get("color"))
             told["options"].append(item)

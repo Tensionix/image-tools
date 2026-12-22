@@ -3,7 +3,6 @@
 **Contents**
 
 - [Purpose](#purpose)
-- [Prepare scans for OCR](#prepare-scans-for-ocr)
 - [Quick Route](#quick-route)
 - [The Window](#the-window)
 - [Source and Target](#source-and-target)
@@ -13,18 +12,17 @@
 - [Main Folders](#main-folders)
 - [The Console Command](#the-console-command)
 - [Before Release](#before-release)
+- [MapInfo](#mapinfo)
 
 This is the English companion to `USER_GUIDE_RU.md`.
 
 ## Purpose
 
+The Windows build includes its own .NET runtime and PowerShell engine. Normal operations require neither the .NET SDK nor an installed PowerShell 7. Custom CIM commands in the embedded console need PowerShell 7 installed for all users. For WOR export see MapInfo below.
+
 Audion Image Tools is a portable program for batch work on images, PDF, and the pictures inside DOCX, PPTX and PDF documents: conversion, PDF pages, images to PDF and pictures out of PDF, turning and cropping, size, DPI without touching pixels, colour profiles and correction, metadata, printable sheets, contact sheets, and the resolution and weight of the pictures in documents.
 
 `Start.exe` opens the window. Every button of the window is a run of the console command `image_cli.cmd` with the same settings; the same work can be done from a console (see "The console command").
-
-## Prepare scans for OCR
-
-Keep the original. For small tables export a full PDF page to PNG and check orientation and decimal separators. Pass the copy to Audion Office OCR AI. Make a separate smaller copy for delivery. The megabyte target applies to each image individually. Changing DPI without changing the pixel count does not recover detail.
 
 ## Quick Route
 
@@ -64,7 +62,7 @@ Until `SOURCE` and `TARGET` are chosen, an operation reads `input\` and writes i
 - `TO SOURCE` makes the result the source of the next operation: the source is cleared (into the Recycle Bin), then the contents of the target move into it.
 - `CLEAR` deletes the contents of the source, the target or both - into the Recycle Bin. The folders stay; before deleting, the window asks and names the paths.
 
-The folders inside the source are repeated in the target. `TARGET` may not be `SOURCE`, lie inside it or hold it - through a link to a folder as well: the copies of a run would be among its originals. Such a run is refused before it starts, nothing touched.
+The program normally preserves the source folder structure in the target. Choose separate folders with neither inside the other, including through links. The **Trim → PDF per folder** preset writes all PDFs directly to the target. Only this preset allows the source's parent folder or drive root as the target.
 
 ## Sections
 
@@ -81,6 +79,8 @@ Quick operations:
 `Animation from frames` puts the pictures of a folder into one GIF, WebP or APNG in the order of their names (2 before 10). The pauses come from `frames.json` when `Split into frames` left one, or from a frame rate.
 
 ### PDF
+
+- **Trim → PDF per folder**. Choose an image folder or a collection of folders and a destination. Run the preset to trim solid margins exactly to the frame, then assemble pages in numeric order (1, 2, 10). Each folder containing images produces a lossless PDF named after the folder, with the original page densities. You can save the PDFs beside the source folder. Duplicate names receive a numeric suffix. An unreadable page prevents publication of that folder's PDF while other folders continue.
 
 - `Images to PDF` offers `All images into one PDF`, `One PDF per image`, and `Separate PDFs by folder`. Choose `PNG lossless` or JPG 75/90 %. `Do not change DPI` sizes pages using the source DPI. `PDF DPI` sets the physical page size using the chosen resolution.
 - `PDF export` - pages through their embedded rasters or rendered at a DPI (up to 1200).
@@ -215,6 +215,17 @@ image_cli.cmd run --operation downscale_percent --set scale_mode=custom --set cu
 image_cli.cmd run --operation convert_images --source D:\Photos --target D:\Out --set to=jpg,png
 ```
 
+In Visualize, expand **Per-file settings**, enter a path relative to the step's input folder and choose **Add file**. Override just the values you need. Reset restores a shared value. Removing the override leaves the file in the queue.
+
+In chat plans, put `file_params` beside the step parameters. Use unquoted JSON booleans. For `downscale_percent`, `plotter_size`, `plotter_dpi_only`, `split_half` and `rotate_angle`, supply shared values with `--params` or `--set`. Pass the differences as JSON with `--file-params`. For the two plotter operations, `to` accepts a format or a list.
+
+```json
+{
+  "Sheet 01.png": { "scale_mode": "percent-25" },
+  "Details/Sheet 02.png": { "scale_mode": "custom", "custom_percent": 40, "to": "jpg" }
+}
+```
+
 `describe` prints every section, operation and field as JSON. Exit codes: `0` done, `1` failed, `130` stopped, `2` a wrong call - and then nothing is run. At every start the journal of the window writes the line that repeats the same operation from a console.
 
 The engine can be called directly as well:
@@ -235,3 +246,32 @@ cleanup_project.cmd
 ```
 
 It asks `Y/N/Q`. `Y` clears working results, the portable environment, wheelhouse, downloaded archives, caches and temporary files. The window `App\`, the source scripts, folders, documentation, licenses and settings stay.
+
+## MapInfo
+
+### Choosing a WOR export mode
+
+Open **MapInfo → Workspaces and PNG**. Use classic MapInfo 15 WOR reports with layout coordinates in inches, or start with existing PNG sheets. WOR export requires MapInfo Professional 15 on Windows, 32-bit PowerShell and MapInfo PDF Printer Version 15.0 calibrated for A4. PNG processing needs none of these. WorkspaceImage is not used.
+
+1. Select a file or paste Explorer paths, one per line. Include subfolders only when needed. Keep each job in its own output folder outside the input tree. Only open trusted WOR files because they can run commands.
+2. Check the list, select the reports and layout numbers, and arrange them in output order. Review **Plan** before exporting.
+3. **Extended export with stitching** is the default. **Auto** keeps the requested DPI and splits large reports into tiles up to 19,500 pixels per side. You can also force whole sheets or tiles.
+4. **Standard MapInfo export** produces a single image per report. **Adaptive** tries 300, 200, 150, 125 and 100 DPI in order. With A4 margins, neither dimension may exceed 20,000 pixels. After a memory failure or crash it retries the sheet at a lower setting within 240 megapixels. Switch to extended mode if none fits.
+5. For uniform resolution, choose **Fixed** in standard mode. Start at 150 DPI, select another preset or enter 50–1200 DPI. A single oversized sheet blocks the queue. Memory failures stop the job without silently reducing the resolution.
+6. Preview a proof, check the frame, legend and scale, then export. The crop picker applies the same coordinates to the selected sheets. Wait until the log confirms all source PNGs are complete before editing inputs.
+
+**Line styles.** Auto follows PathXmlClassifier in the nearest ProjectOptions.ini while searching up the directory tree. The fallback is MinEco 65. A missing library blocks export. Close MapInfo while the program switches and restores PEN files. If MAPINFOW.PEN.audion-backup exists after an interruption, inspect the active file before restoring. MapInfo transparency handling is off by default. Transparent raster ROP and True Color are on.
+
+Run 1–8 reports in parallel with the same PEN library. The default is one below 32 GB RAM, two from 32 GB and four from 64 GB. Page order is preserved. Verified reuse checks the WOR, settings, PEN, table sizes and modification times, and tile hashes. Disable reuse after changing fonts, printer drivers or linked rasters. Stitching verifies overlapping pixels and stops if no matching seam exists. Inspect the result before printing.
+
+**FGIS TP.** In standard mode only, the 300 DPI option changes metadata without resampling. A 150 DPI sheet then prints at half the width and height. Leave this off for true scale. Roll and explicit format DPI settings take precedence. The independent validation option checks each encoded file against 200,000,000 bytes inclusive and 300 DPI within 0.05 on both axes, on every PDF page. Missing DPI causes a warning. Check the badge and report for results. Validation changes no files and covers only those two requirements.
+
+**Outputs.** Use one folder per format. The defaults are PNG and screen PDF with JPEG quality 83. Print PDF is lossless. Matching JPEG settings allow reuse. More formats include TIFF, WebP, AVIF, HEIC, HEIF and ICO. Intermediate PNGs are temporary when PNG output is off. See report for results and workspace/mapinfo for tiles.
+
+### Sheet cropping
+
+Smart white crop runs on the entire stitched sheet or input PNG. The default tolerance of 10 treats RGB channels of 245 or higher as white. The margin starts at 0 mm. Transparency is retained and evaluated against white. Reduce tolerance to zero for pale borders, or choose corner colour for a solid tinted background. Manual X, Y, width and height in pixels on the original proof override automatic cropping. Turn off **Trim to outer frame** to retain the whole page. An empty crop blocks processing.
+
+### Rectangles and grid
+
+Enter one rectangle per line in centimetres, for example `2.5; 1; 21; 29.7`. The first two values are offsets from the left and top after cropping, followed by width and height. Use a dot or comma for decimals. Switch to pixels when needed and check the report. Coordinates use the source DPI before resizing. Adjacent rectangles share the same rounded boundary. **Strips and grid** starts with two columns and one row.

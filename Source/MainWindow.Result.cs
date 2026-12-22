@@ -69,7 +69,15 @@ public partial class MainWindow
             ResultTable.ColumnDefinitions.Clear();
             // The name of the run; a table of one document adds the name of the document to it.
             ResultTitle.Text = _runName;
-            if (kind == "dpi_check")
+            if (kind == "sheet_plan")
+            {
+                ResultSummary.Text = Lang.F("Листов в очереди · {0}   Файлов в плане · {1}   Создано · {2}",
+                    Number("sheets"), Number("files"), Number("published"));
+                int total = Number("fgis_total"), failed = Number("fgis_failed");
+                if (total > 0) ResultSummary.Text += "   " + Lang.F("ФГИС ТП · прошли {0} из {1}", total - failed, total);
+                ResultSummary.Classes.Set("good", Number("published") == Number("files") && failed == 0);
+            }
+            else if (kind == "dpi_check")
             {
                 var said = Lang.F("{0} из {1} вставок ниже {2} ppi", Number("below"), Number("measured"), threshold);
                 if (Number("unmeasured") > 0) said += "; " + Lang.F("не измерено: {0} (названы в таблице)", Number("unmeasured"));

@@ -39,6 +39,7 @@
 
   <!-- JetBrains Mono (SIL OFL) ships inside; the mark of the window is the same file the exe carries. -->
   <ItemGroup>
+    <EmbeddedResource Include="..\config\hairline-icons.json" LogicalName="AudionImageTools.Hairline" />
     <AvaloniaResource Include="Assets\**" />
     <AvaloniaResource Include="..\system_core\icons\app.ico" Link="Assets\app.ico" />
   </ItemGroup>

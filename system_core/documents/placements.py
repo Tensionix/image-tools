@@ -90,7 +90,12 @@ class Placement:
         seen_y = self.picture.pixels[1] * (1 - top - bottom)
         if seen_x <= 0 or seen_y <= 0:
             return None
-        return min(seen_x / width, seen_y / height)
+        ppi = min(seen_x / width, seen_y / height)
+        # PDF placement matrices are single precision in MuPDF. Snap only float noise.
+        nearest = round(ppi)
+        if self.document.suffix.lower() == ".pdf" and math.isclose(ppi, nearest, rel_tol=2e-7):
+            return float(nearest)
+        return ppi
 
 
 @dataclass
@@ -227,6 +232,12 @@ def pdf_refusal(path: Path) -> str:
     return ""
 
 
+def pdf_image_size(info: dict) -> tuple[float, float]:
+    """Lengths of the image axes in inches, including rotation and shear."""
+    a, b, c, d, _e, _f = info["transform"]
+    return math.hypot(a, b) / 72, math.hypot(c, d) / 72
+
+
 def scan_pdf(path: Path) -> Scan:
     import pymupdf
 
@@ -241,8 +252,7 @@ def scan_pdf(path: Path) -> Scan:
         for page in doc:
             for info in page.get_image_info(xrefs=True):
                 xref = int(info.get("xref") or 0)
-                a, b, c, d, _e, _f = info["transform"]
-                size = (math.hypot(a, b) / 72, math.hypot(c, d) / 72)
+                size = pdf_image_size(info)
                 if xref == 0:
                     # A picture written into the page itself (BI ... EI): named, never rewritten.
                     picture = Picture(part="inline", pixels=(int(info["width"]), int(info["height"])), stored="inline",

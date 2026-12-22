@@ -166,7 +166,7 @@ public static class Door
     /// A call that answers and ends - the description: the door is run and its output read whole. Never throws: a door that could not be started answers
     /// with the code -1 and the reason.
     /// </summary>
-    public static async Task<Reply> Call(IEnumerable<string> words, int timeoutMs = 180_000)
+    public static async Task<Reply> Call(IEnumerable<string> words, int timeoutMs = 180_000, string? input = null)
     {
         if (!Ready) return new Reply(-1, "", Trouble);
         var info = new ProcessStartInfo(Paths.Python)
@@ -184,6 +184,7 @@ public static class Door
         try
         {
             using var process = Process.Start(info) ?? throw new InvalidOperationException("the process was not created");
+            if (input != null) await process.StandardInput.WriteAsync(input);
             try { process.StandardInput.Close(); } catch { }
             var output = process.StandardOutput.ReadToEndAsync();
             var errors = process.StandardError.ReadToEndAsync();

@@ -157,9 +157,15 @@ def _output_for(document: Path, source: Path, target: Path) -> Path:
 def cmd_docs_dpi_raise(args) -> int:
     source = Path(args.input)
     target = Path(args.output)
-    documents = discover_documents(source, _kinds(args))
+    kinds = _kinds(args)
+    if args.what == "page":
+        if "pdf" not in kinds or not 1 <= int(args.threshold) <= 2400:
+            print("Page size requires PDF and a DPI from 1 to 2400.")
+            return 2
+        kinds = ("pdf",)
+    documents = discover_documents(source, kinds)
     if not documents:
-        print(f"No {', '.join(kind.upper() for kind in _kinds(args))} in {source}")
+        print(f"No {', '.join(kind.upper() for kind in kinds)} in {source}")
         return 1
     if crossing := routes_cross(source, target):
         print(crossing[0].upper() + crossing[1:])
@@ -369,8 +375,8 @@ def add_parsers(sub) -> None:
     raise_.add_argument("--output", required=True, help="The folder for the copies")
     raise_.add_argument("--threshold", type=int, default=300)
     raise_.add_argument("--kinds", default="docx,pptx,pdf", help="Which documents: docx, pptx, pdf, joined by commas")
-    raise_.add_argument("--what", choices=["actual", "label"], default="actual",
-                        help="actual - add pixels and state the threshold; label - only state it")
+    raise_.add_argument("--what", choices=["actual", "label", "page"], default="actual",
+                        help="actual - add pixels and state the threshold; label - only state it; page - scale PDF sheets without resampling")
     raise_.add_argument("--method", choices=["repeat", "smooth"], default="repeat")
     raise_.add_argument("--jpeg-quality", type=int, default=95)
     raise_.add_argument("--keep-lossless", action="store_true", help="A picture stored without loss stays without loss")

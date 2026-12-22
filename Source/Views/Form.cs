@@ -22,7 +22,7 @@ namespace AudionImageTools.Views;
 /// list. The form keeps nothing itself: every control reads and writes the <see cref="Values"/> of
 /// its page by the id of its field - the operations of one page share a field, two pages do not.
 /// </summary>
-public sealed class Form
+public sealed partial class Form
 {
     readonly Values _values;
     /// <summary>What a change of a field that decides the shape of the form asks for: the cards are built again.</summary>
@@ -32,6 +32,7 @@ public sealed class Form
     readonly Dictionary<string, List<Action>> _cells = new();
     /// <summary>The fields whose change alters what is in sight.</summary>
     readonly HashSet<string> _shaping = new();
+    readonly HashSet<string> _expandedFormats = new();
 
     /// <summary>Kinds of field met while building that the form cannot draw.</summary>
     public HashSet<string> Unknown { get; } = new();
@@ -60,6 +61,7 @@ public sealed class Form
     public void Forget()
     {
         _cells.Clear();
+        RefreshPen = null;
         _shaping.Clear();
         _build++;
     }
@@ -80,7 +82,7 @@ public sealed class Form
     /// <summary>The form of an operation over the pictures inside documents: its blocks wear the violet stripe.</summary>
     public bool Documents { get; set; }
 
-    void Watch(Field field, Action repaint)
+    public void Watch(Field field, Action repaint)
     {
         if (!_cells.TryGetValue(field.Id, out var list)) _cells[field.Id] = list = new List<Action>();
         list.Add(repaint);
@@ -122,6 +124,16 @@ public sealed class Form
         // The names of the fields of every block take one width: the controls begin on one line.
         Grid.SetIsSharedSizeScope(host, true);
         var seen = node.Fields.Where(InSight).ToList();
+        var pen = seen.FirstOrDefault(f => f.Presentation == "dropdown");
+        var flagsField = seen.FirstOrDefault(f => f.Presentation == "fold");
+        if (pen != null && flagsField != null)
+        {
+            host.Children.Add(ExportSettings(pen, flagsField));
+            seen.Remove(pen);
+            seen.Remove(flagsField);
+            seen.RemoveAll(f => f.Id is "mapinfo_processes" or "export_mode" or "native_dpi_mode"
+                or "native_dpi" or "native_custom_dpi" or "native_label_300");
+        }
         foreach (var group in InOrder(seen.GroupBy(field => field.Group), node.Groups))
         {
             var body = new StackPanel();
@@ -308,12 +320,18 @@ public sealed class Form
             "quality" => Quality(field),
             "rgb_color" => Rgb(field),
             // As tall as the manifest says; five lines where it says nothing. The box grows as it is typed in.
-            "textarea" => TextBox(field, lines: field.Rows > 0 ? field.Rows : 5),
+            "textarea" => field.Rows > 0 ? MultiLine(field) : TextBox(field, lines: 5),
             _ => TextBox(field, lines: 1),
         };
         // Switched off by the values of other fields: in sight, greyed, not to be set.
         control.IsEnabled = !Off(field);
         if (field.Name.Length == 0) return control;
+        if (field.Kind == "textarea" && field.Rows > 0)
+            return new StackPanel { Spacing = 4, Children =
+            {
+                new TextBlock { Classes = { "fieldname" }, Text = field.Name, TextWrapping = TextWrapping.Wrap },
+                control
+            } };
         var line = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*"), Margin = new Thickness(0, 0, 0, 2) };
         line.ColumnDefinitions[0].SharedSizeGroup = "FieldName";
         var label = new TextBlock { Classes = { "fieldname" }, Text = field.Name, Margin = new Thickness(1, 0, 14, 4), VerticalAlignment = VerticalAlignment.Center, MaxWidth = 210, TextWrapping = TextWrapping.Wrap };
@@ -569,6 +587,35 @@ public sealed class Form
         Grid? grid = null;
         foreach (var option in options)
         {
+            if (field.PrimaryFormats > 0 && ticks.Count == field.PrimaryFormats && !grouped && into == column)
+            {
+                var more = new StackPanel { IsVisible = _expandedFormats.Contains(field.Id) };
+                var arrow = Icons.Sign(more.IsVisible ? "chevron-down" : "chevron-right");
+                var label = new TextBlock { VerticalAlignment = VerticalAlignment.Center };
+                var faceMore = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6, Children = { arrow, label } };
+                var button = new Button { Classes = { "small" }, Content = faceMore, Margin = new Thickness(0, 0, 0, 6) };
+                Avalonia.Automation.AutomationProperties.SetAutomationId(button, $"field_{field.Id}_more");
+                ToolTip.SetTip(button, field.Tip);
+                var extra = real.Skip(field.PrimaryFormats).Select(o => o.Key).ToList();
+                Watch(field, () =>
+                {
+                    var picked = _values.Picked(field);
+                    int n = extra.Count(key => picked.Contains(key));
+                    label.Text = Lang.T("Другие форматы") + (n > 0 ? $" ({n})" : "");
+                });
+                button.Click += (_, _) =>
+                {
+                    more.IsVisible = !more.IsVisible;
+                    if (more.IsVisible) _expandedFormats.Add(field.Id);
+                    else _expandedFormats.Remove(field.Id);
+                    arrow.Data = Icons.Glyph(more.IsVisible ? "chevron-down" : "chevron-right");
+                    Grown?.Invoke();
+                };
+                column.Children.Add(button);
+                column.Children.Add(more);
+                into = more;
+                grid = null;
+            }
             if (option.Header && option.Note)
             {
                 // What the list is, in words, across the whole of it.
@@ -654,6 +701,67 @@ public sealed class Form
         }
         return block;
     }
+
+    // A resizable list stays inside the page. A trailing inset avoids a fixed width on window resize.
+    Control MultiLine(Field field)
+    {
+        int initial = Math.Max(96, 22 * (field.Rows > 0 ? field.Rows : 5));
+        var box = TextBox(field, lines: Math.Max(2, field.Rows));
+        box.MinHeight = 64;
+        box.MaxHeight = double.PositiveInfinity;
+        box.Margin = new Thickness(0);
+        box.TextWrapping = TextWrapping.NoWrap;
+        box.VerticalContentAlignment = VerticalAlignment.Top;
+        ScrollViewer.SetVerticalScrollBarVisibility(box, ScrollBarVisibility.Visible);
+        ScrollViewer.SetHorizontalScrollBarVisibility(box, ScrollBarVisibility.Visible);
+        var host = new Grid { Margin = new Thickness(0, 0, 0, 6), ClipToBounds = true };
+        var body = new Grid { Height = initial };
+        var grip = new Border
+        {
+            Width = 19, Height = 19, HorizontalAlignment = HorizontalAlignment.Right,
+            VerticalAlignment = VerticalAlignment.Bottom, Cursor = new Cursor(StandardCursorType.BottomRightCorner),
+            Child = new TextBlock { Text = "◢", FontSize = 15, HorizontalAlignment = HorizontalAlignment.Center }
+        };
+        Avalonia.Automation.AutomationProperties.SetAutomationId(grip, "resize_" + field.Id);
+        ToolTip.SetTip(grip, Lang.T("Потяни за угол, чтобы изменить размер поля."));
+        body.Children.Add(box);
+        body.Children.Add(grip);
+        host.Children.Add(body);
+        double inset = 0, height = initial;
+        if (_areas.TryGetValue(field.Id, out var saved)) (inset, height) = saved;
+        void Fit()
+        {
+            body.Height = height;
+            body.Margin = new Thickness(0, 0, Math.Clamp(inset, 0, Math.Max(0, host.Bounds.Width - 200)), 0);
+        }
+        host.SizeChanged += (_, _) => Fit();
+        Fit();
+        Point? start = null;
+        double oldInset = 0, oldHeight = 0;
+        grip.PointerPressed += (_, e) =>
+        {
+            if (!e.GetCurrentPoint(grip).Properties.IsLeftButtonPressed) return;
+            e.Pointer.Capture(grip);
+            start = e.GetPosition(host);
+            oldInset = body.Margin.Right;
+            oldHeight = height;
+            e.Handled = true;
+        };
+        grip.PointerMoved += (_, e) =>
+        {
+            if (start is not { } origin || e.Pointer.Captured != grip) return;
+            var at = e.GetPosition(host);
+            height = Math.Clamp(oldHeight + at.Y - origin.Y, 84, 1800);
+            inset = Math.Clamp(oldInset + origin.X - at.X, 0, Math.Max(0, host.Bounds.Width - 200));
+            _areas[field.Id] = (inset, height);
+            Fit();
+        };
+        grip.PointerReleased += (_, e) => { if (start.HasValue) e.Pointer.Capture(null); start = null; };
+        grip.PointerCaptureLost += (_, _) => start = null;
+        return host;
+    }
+
+    readonly Dictionary<string, (double Inset, double Height)> _areas = new();
 
     TextBox TextBox(Field field, int lines)
     {

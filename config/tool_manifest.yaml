@@ -1711,8 +1711,8 @@ operation_groups:
             group: "parameters"
             label: "Algorithm"
             label_ru: "Алгоритм"
-            hint: "Lanczos: best visual quality for photos and soft images, but can create halos and inflate PNG maps. Bicubic: good photo/JPG compromise; smoother and smarter than simple averaging, but may add intermediate colors around sharp map lines. Box: dry averaging filter for maps, plans, screenshots and flat graphics; fewer halos and usually smaller PNG than Lanczos/Bicubic. Nearest: no new colors, often smallest PNG, but diagonals and text can become jagged."
-            hint_ru: "Lanczos: лучшее визуальное качество для фото и мягких изображений, но может давать ореолы и раздувать PNG-карты. Bicubic: хороший компромисс для фото/JPG; умнее простого усреднения, но может добавлять промежуточные цвета вокруг резких линий карты. Box: сухое усреднение для карт, планов, скриншотов и плоской графики; меньше ореолов и обычно легче PNG, чем Lanczos/Bicubic. Nearest: не создаёт новых цветов, часто даёт самый маленький PNG, но диагонали и текст могут стать ступенчатыми."
+            hint: "• Lanczos — photos and soft scans. May create halos around lines.\n• Bicubic — smooth photo and JPEG resizing. Adds intermediate colours.\n• Box — maps, plans and screenshots. Averages colours for compact PNGs.\n• Nearest — palettes and pixel art. Preserves colours but may leave jagged edges."
+            hint_ru: "• Lanczos — фото и мягкие сканы. На контрастных линиях возможны ореолы.\n• Bicubic — мягкое сглаживание для фото и JPG. Добавляет промежуточные цвета.\n• Box — карты, чертежи и скриншоты. Усредняет цвета, обычно даёт компактный PNG.\n• Nearest — палитры и пиксельная графика. Сохраняет цвета, но даёт ступеньки на диагоналях."
             default: "lanczos"
             choice_style: "segmented"
             span: "full"
@@ -2211,8 +2211,8 @@ operation_groups:
             group: "parameters"
             label: "Algorithm"
             label_ru: "Алгоритм"
-            hint: "Lanczos: photographs. Bicubic: a softer compromise. Box: maps, plans, screenshots. Nearest: no new colours - pixel art and palettes; diagonals become steps."
-            hint_ru: "Lanczos: фотографии. Bicubic: мягкий компромисс. Box: карты, планы, скриншоты. Nearest: без новых цветов - пиксельная графика и палитры; диагонали становятся ступенями."
+            hint: "• Lanczos — photos and soft scans. May create halos around lines.\n• Bicubic — smooth photo and JPEG resizing. Adds intermediate colours.\n• Box — maps, plans and screenshots. Averages colours for compact PNGs.\n• Nearest — palettes and pixel art. Preserves colours but may leave jagged edges."
+            hint_ru: "• Lanczos — фото и мягкие сканы. На контрастных линиях возможны ореолы.\n• Bicubic — мягкое сглаживание для фото и JPG. Добавляет промежуточные цвета.\n• Box — карты, чертежи и скриншоты. Усредняет цвета, обычно даёт компактный PNG.\n• Nearest — палитры и пиксельная графика. Сохраняет цвета, но даёт ступеньки на диагоналях."
             default: "lanczos"
             options:
               - value: "lanczos"
@@ -2420,12 +2420,13 @@ operation_groups:
       - id: docs_dpi_raise
         title: "Raise to DPI"
         title_ru: "Довести до DPI"
-        description: "Write a copy of every document of the Source into the Target, its pictures at the threshold. Only the pictures change: the text, the pages, the place and the size of every picture stay. A picture below the threshold gets pixels; one at it keeps its pixels and states the threshold of itself. Word and PowerPoint are told not to compress the pictures back. Every copy is checked before it is called done; a signed or encrypted document is refused."
-        description_ru: "Записать в назначение копию каждого документа источника, картинки в ней - не ниже порога. Меняются только картинки: текст, страницы, место и размер каждой вставки остаются. Картинке ниже порога добавляются пиксели; картинка на пороге и выше сохраняет пиксели и только пишет о себе порог. Word и PowerPoint получают запрет сжимать картинки обратно. Каждая копия проверяется, прежде чем названа готовой; документ с подписью или шифром - отказ."
+        description: "Add pixels, change the density label alone, or scale PDF sheets without resampling. Page size uses the lowest PPI on each sheet and changes print scale. In PDFs only JPEG supports label changes."
+        description_ru: "Можно добавить пиксели, изменить только метку или изменить размер листов PDF без пересчёта пикселей. Размер страницы меняет масштаб печати по самому низкому PPI на каждом листе. В PDF менять метку можно только у JPEG."
         service: "system_core.services.image_tools_gui:run_documents_cli"
         kind: "safe"
         fields:
-          - *documents_kinds_field
+          - <<: *documents_kinds_field
+            hidden_if: {field: what, equals: page}
           - *documents_threshold_field
           - *documents_threshold_custom_field
           - &documents_what_field
@@ -2434,8 +2435,8 @@ operation_groups:
             group: "parameters"
             label: "What to raise"
             label_ru: "Что приводить"
-            hint: "Pixels and label: the picture gets the pixels it lacks and states the threshold of itself. Label only: no pixel is added, the picture only states the threshold - its real resolution stays what it was."
-            hint_ru: "Пиксели и метку: картинка получает недостающие пиксели и пишет о себе порог. Только метку: пиксели не добавляются, картинка лишь пишет о себе порог - настоящее разрешение остаётся прежним."
+            hint: "Page size processes PDFs only. Each sheet scales to the requested minimum PPI. Label only leaves print size unchanged and applies only to JPEG in PDF."
+            hint_ru: "Размер страницы обрабатывает только PDF. Масштаб печати меняется по минимальному PPI каждого листа. Только метку сохраняет размер листа и в PDF действует лишь на JPEG."
             default: "actual"
             options:
               - value: "actual"
@@ -2444,6 +2445,9 @@ operation_groups:
               - value: "label"
                 label: "Label only"
                 label_ru: "Только метку"
+              - value: "page"
+                label: "PDF page size"
+                label_ru: "Размер страницы PDF"
           - &documents_method_field
             id: method
             type: "radio"
@@ -2453,9 +2457,7 @@ operation_groups:
             hint: "Repeat: every pixel becomes a square of 2 x 2 (3 x 3 when two are not enough) - the picture looks exactly as before, the file grows. Smooth: Lanczos to the threshold - a smaller file, fine detail softens."
             hint_ru: "Повтор: каждый пиксель становится квадратом 2 × 2 (3 × 3, если двух мало) - картинка выглядит точно как раньше, файл растёт. Плавный: пересчёт Lanczos до порога - файл меньше, мелкое размывается."
             default: "repeat"
-            disabled_if:
-              field: "what"
-              equals: "label"
+            visible_if: {field: what, equals: actual}
             options:
               - value: "repeat"
                 label: "Repeat pixels"
@@ -2469,9 +2471,7 @@ operation_groups:
             group: "format"
             label: "JPEG quality"
             label_ru: "Качество JPEG"
-            disabled_if:
-              field: "what"
-              equals: "label"
+            visible_if: {field: what, equals: actual}
             default: 95
             options:
               - value: 90
@@ -2481,6 +2481,7 @@ operation_groups:
                 label: "95% quality"
                 label_ru: "95% качества"
           - &documents_keep_lossless_field
+            visible_if: {field: what, equals: actual}
             id: keep_lossless
             type: "checkbox"
             group: "format"
@@ -2490,6 +2491,7 @@ operation_groups:
             hint_ru: "PNG и картинка Flate остаются без потерь. Выключено - становятся JPEG, если у них нет маски, палитры или одного бита на пиксель."
             default: false
           - id: office_may_compress
+            hidden_if: {field: what, equals: page}
             type: "checkbox"
             group: "output"
             label: "Let Word and PowerPoint compress the pictures"
@@ -2811,8 +2813,8 @@ operation_groups:
       - id: pdf_dpi_raise
         title: "Raise to DPI"
         title_ru: "Довести до DPI"
-        description: "Write a copy of every PDF of the Source into the Target, its pictures at the threshold: only the streams of the pictures change, the pages, their text and the place of every picture stay. Every copy is checked by a second reader before it is called done; a signed or encrypted PDF is refused."
-        description_ru: "Записать в назначение копию каждого PDF источника, картинки в ней - не ниже порога: меняются только потоки картинок, страницы, их текст и место каждой картинки остаются. Каждая копия проверяется вторым читателем, прежде чем названа готовой; PDF с подписью или шифром - отказ."
+        description: "Add pixels, change the density label alone, or scale PDF sheets without resampling. Page size uses the lowest PPI on each sheet and changes print scale. In PDFs only JPEG supports label changes."
+        description_ru: "Можно добавить пиксели, изменить только метку или изменить размер листов PDF без пересчёта пикселей. Размер страницы меняет масштаб печати по самому низкому PPI на каждом листе. В PDF менять метку можно только у JPEG."
         service: "system_core.services.image_tools_gui:run_documents_cli"
         kind: "safe"
         fields:
@@ -3123,6 +3125,23 @@ operation_groups:
             input_path: "input"
             output_path: "output/pdf_embedded_images"
             jpeg_quality: 90
+
+      - id: trim_folders_pdf
+        title: "Trim → PDF per folder"
+        title_ru: "По рамке → PDF по папкам"
+        description: "Trim solid margins exactly to the frame. Collect each folder's images in numeric order (1, 2, 10) into a lossless PDF named after the folder. Source DPI and originals are preserved."
+        description_ru: "Сценарий обрезает однотонные поля до рамки и собирает изображения по номерам (1, 2, 10). Каждая папка даёт один PDF с её именем. Исходники остаются на месте."
+        service: "system_core.services.image_tools_gui:run_manifest_cli"
+        kind: "safe"
+        parameters:
+          fixed_args: ["trim-folders-pdf"]
+          allow_parent_target: true
+          value_args:
+            "--input": "input_path"
+            "--destination": "output_path"
+          defaults:
+            input_path: "input"
+            output_path: "output"
 
       - id: images_to_pdf
         title: "Images to PDF"
@@ -3963,6 +3982,655 @@ operation_groups:
       defaults:
         input_path: "input"
         output_file: "output/contact_sheet.png"
+
+  - id: mapinfo
+    title: "MapInfo"
+    title_ru: "MapInfo"
+    description: "Workspace export and sheet delivery"
+    description_ru: "Экспорт отчётов и обработка листов"
+    fields: *module_io_fields
+    children:
+      - id: mapinfo_export
+        title: "Workspaces and PNG"
+        title_ru: "Рабочие наборы и PNG"
+        description: "Check the queue first. Export trusted classic MapInfo 15 layouts or process existing PNGs. Empty copy DPI inherits the sheet resolution."
+        description_ru: "Сначала проверь очередь. Экспортируй доверенные классические отчёты MapInfo 15 или обработай PNG. Пустое поле DPI копии сохраняет разрешение листа."
+        service: "system_core.mapinfo.service:run"
+        kind: "safe"
+        fields:
+          - id: "kind_input"
+            type: "radio"
+            group: "source"
+            label: "Input kind"
+            label_ru: "Обрабатываем"
+            default: "wor"
+            options:
+              - {"value":"wor","label":"WOR workspaces","label_ru":"Наборы WOR"}
+              - {"value":"png","label":"Existing PNGs","label_ru":"Готовые PNG"}
+            span: "full"
+          - id: "source_mode"
+            type: "radio"
+            group: "source"
+            label: "Source mode"
+            label_ru: "Источник данных"
+            default: "header"
+            options:
+              - {"value":"header","label":"Source bar","label_ru":"Из поля источника"}
+              - {"value":"files","label":"File list","label_ru":"Список путей"}
+              - {"value":"folders","label":"Folder list","label_ru":"Папка или список папок"}
+            span: "full"
+          - id: "files"
+            type: "textarea"
+            group: "source"
+            label: "File paths"
+            label_ru: "Пути к файлам"
+            default: ""
+            required: true
+            rows: 7
+            span: "full"
+            placeholder: "Ctrl+V"
+            hint: "One full path per line. Quotes are optional. Drag the bottom right corner to resize."
+            hint_ru: "По одному полному пути на строку. Можно с кавычками. Потяни за правый нижний угол для изменения размера."
+            visible_if: {"field":"source_mode","equals":"files"}
+          - id: "folders"
+            type: "textarea"
+            group: "source"
+            label: "Folder paths"
+            label_ru: "Пути к папкам"
+            default: ""
+            required: true
+            rows: 7
+            span: "full"
+            placeholder: "Ctrl+V"
+            hint: "One full path per line. Quotes are optional. Drag the bottom right corner to resize."
+            hint_ru: "По одному полному пути на строку. Можно с кавычками. Потяни за правый нижний угол для изменения размера."
+            visible_if: {"field":"source_mode","equals":"folders"}
+          - id: "recursive"
+            type: "checkbox"
+            group: "source"
+            label: "Include subfolders"
+            label_ru: "Включить вложенные папки"
+            default: false
+            visible_if: {"field":"source_mode","equals":["header","folders"]}
+          - id: "separate"
+            type: "checkbox"
+            group: "source"
+            label: "Group results by input folder"
+            label_ru: "Разложить результаты по исходным папкам"
+            default: true
+          - id: "layouts"
+            type: "text"
+            group: "source"
+            label: "Layout numbers per WOR"
+            label_ru: "Номера отчётов в WOR"
+            default: ""
+            placeholder: "1, 2, 3"
+            hint: "Empty selects all layouts."
+            hint_ru: "Пусто — все отчёты."
+            visible_if: {"field":"kind_input","equals":"wor"}
+          - id: "order"
+            type: "text"
+            group: "source"
+            label: "Select and order items"
+            label_ru: "Выбор и порядок позиций"
+            default: ""
+            placeholder: "3, 1, 2"
+            hint: "Position numbers from the plan. Empty selects all."
+            hint_ru: "Номера листов из полного плана. Пусто — все листы."
+          - id: "action"
+            type: "radio"
+            group: "run"
+            label: "Action"
+            label_ru: "Действие"
+            default: "plan"
+            options:
+              - {"value":"plan","label":"Check and list","label_ru":"Проверить и показать план"}
+              - {"value":"proof","label":"Proof and crop picker","label_ru":"Превью и выбор областей"}
+              - {"value":"export","label":"Export","label_ru":"Выполнить"}
+            span: "full"
+          - id: "trusted"
+            type: "checkbox"
+            group: "run"
+            label: "I trust these workspaces and allow execution"
+            label_ru: "Доверяю этим WOR и разрешаю их запуск"
+            default: false
+            hint_ru: "Рабочие наборы содержат исполняемые команды MapBasic."
+            hint: "WOR files contain executable MapBasic statements."
+            visible_if: {"all":[{"field":"kind_input","equals":"wor"},{"field":"action","equals":["export","proof"]}]}
+          - id: "resume"
+            type: "checkbox"
+            group: "run"
+            label: "Cache and reuse verified tiles"
+            label_ru: "Сохранять и повторно использовать проверенные фрагменты"
+            default: true
+            visible_if: {"field":"kind_input","equals":"wor"}
+          - id: "mapinfo_processes"
+            type: "number"
+            group: "parameters"
+            label: "MapInfo processes"
+            label_ru: "Процессы MapInfo"
+            hint: "Concurrent layouts with the same line style. Default by installed RAM: 16 GB — 1, 32 GB — 2, 64 GB or more — 4."
+            hint_ru: "Одновременно обрабатываются листы с одним стилем линий. По памяти компьютера — 16 ГБ · 1, 32 ГБ · 2, от 64 ГБ · 4."
+            default: 1
+            min: 1
+            max: 8
+            step: 1
+            visible_if: {"field":"kind_input","equals":"wor"}
+          - id: "pen"
+            type: "select"
+            presentation: "dropdown"
+            group: "parameters"
+            label: "Line styles (*.pen)"
+            label_ru: "Стили линий (*.pen)"
+            default: "auto"
+            options:
+              - {"value":"auto","label":"Auto · from project","label_ru":"Авто · из проекта"}
+              - {"value":"active","label":"Current MapInfo","label_ru":"Текущая MapInfo"}
+            hint: "A different library temporarily replaces the profile PEN during export. Close MapInfo first."
+            hint_ru: "Для другой библиотеки закрой MapInfo. На время экспорта программа заменит PEN профиля и затем вернёт исходный файл."
+            span: "full"
+            visible_if: {"field":"kind_input","equals":"wor"}
+          - id: "export_flags"
+            type: "checkboxes"
+            presentation: "fold"
+            group: "parameters"
+            label: "Export settings"
+            label_ru: "Настройки экспорта"
+            default: ["rop","truecolor"]
+            min_selected: 0
+            options:
+              - {"value":"internal","label":"Handle fill and symbol transparency in MapInfo","label_ru":"Прозрачность штриховки и символов обрабатывается программой"}
+              - {"value":"rop","label":"Use ROP for transparent rasters","label_ru":"Использовать РОП-метод для отображения прозрачного растра"}
+              - {"value":"truecolor","label":"Export raster in True Color when possible","label_ru":"Экспортировать растр в True Color когда возможно"}
+            span: "full"
+            visible_if: {"field":"kind_input","equals":"wor"}
+          - id: "fgis_check"
+            type: "checkbox"
+            group: "parameters"
+            label: "FGIS TP requirement: 200 MB and 300 DPI"
+            label_ru: "Требование ФГИС ТП: 200 мегабайт и 300 DPI"
+            hint: "Check each output file after encoding. Does not change quality or resolution."
+            hint_ru: "Проверка каждого файла после записи. Не меняет качество или разрешение."
+            default: false
+          - id: "export_mode"
+            type: "radio"
+            group: "parameters"
+            label: "Export mode"
+            label_ru: "Режим экспорта"
+            default: "extended"
+            options:
+              - {"value":"native","label":"Standard MapInfo export (up to 20,000 px)","label_ru":"Штатный экспорт MapInfo (до 20 000 пикселей)"}
+              - {"value":"extended","label":"Extended export with tile stitching","label_ru":"Расширенный экспорт со сшиванием фрагментов"}
+            hint_ru: "Штатный режим выводит целый лист с автоматическим подбором DPI или единым DPI для всей очереди. Расширенный сохраняет заданный DPI и при необходимости сшивает фрагменты до 19 500 пикселей по стороне."
+            hint: "Standard renders a single image at adaptive or fixed DPI. Extended preserves the chosen DPI and stitches tiles of up to 19,500 px per side when needed."
+            span: "full"
+            visible_if: {"field":"kind_input","equals":"wor"}
+          - id: "native_dpi_mode"
+            type: "radio"
+            group: "parameters"
+            label: "DPI selection"
+            label_ru: "Подбор DPI"
+            default: "adaptive"
+            options:
+              - {"value":"adaptive","label":"Adaptive","label_ru":"Адаптивный"}
+              - {"value":"fixed","label":"Fixed","label_ru":"Фиксированный"}
+            span: "full"
+            visible_if: {"all":[{"field":"kind_input","equals":"wor"},{"field":"export_mode","equals":"native"}]}
+          - id: "native_dpi"
+            type: "radio"
+            group: "parameters"
+            label: "Render DPI"
+            label_ru: "DPI экспорта"
+            default: "150"
+            options:
+              - {"value":"300","label":"300","label_ru":"300"}
+              - {"value":"200","label":"200","label_ru":"200"}
+              - {"value":"150","label":"150","label_ru":"150"}
+              - {"value":"125","label":"125","label_ru":"125"}
+              - {"value":"100","label":"100","label_ru":"100"}
+              - {"value":"600","label":"600","label_ru":"600"}
+              - {"value":"custom","label":"Custom","label_ru":"Свой"}
+            span: "full"
+            visible_if: {"all":[{"field":"kind_input","equals":"wor"},{"field":"export_mode","equals":"native"},{"field":"native_dpi_mode","equals":"fixed"}]}
+          - id: "native_custom_dpi"
+            type: "number"
+            group: "parameters"
+            label: "Custom DPI"
+            label_ru: "Свой DPI"
+            default: 150
+            required: true
+            min: 50
+            max: 1200
+            step: 1
+            visible_if: {"all":[{"field":"kind_input","equals":"wor"},{"field":"export_mode","equals":"native"},{"field":"native_dpi_mode","equals":"fixed"},{"field":"native_dpi","equals":"custom"}]}
+          - id: "native_label_300"
+            type: "checkbox"
+            group: "parameters"
+            label_ru: "Для ФГИС ТП · 300 DPI без пересчёта пикселей"
+            label: "FGIS TP · 300 DPI without resampling"
+            default: false
+            hint_ru: "Метка 300 DPI сохраняет число пикселей при любом DPI экспорта. Масштаб изображения изменится. Настройки рулона и явно заданный DPI формата имеют приоритет."
+            hint: "The 300 DPI tag preserves the pixel count at any render DPI. The print scale changes. Roll width and explicit format DPI take precedence."
+            visible_if: {"all":[{"field":"kind_input","equals":"wor"},{"field":"export_mode","equals":"native"}]}
+          - id: "export_dpi"
+            type: "radio"
+            group: "parameters"
+            label: "Render DPI"
+            label_ru: "DPI экспорта"
+            default: "300"
+            options:
+              - {"value":"300","label":"300","label_ru":"300"}
+              - {"value":"200","label":"200","label_ru":"200"}
+              - {"value":"150","label":"150","label_ru":"150"}
+              - {"value":"125","label":"125","label_ru":"125"}
+              - {"value":"100","label":"100","label_ru":"100"}
+              - {"value":"600","label":"600","label_ru":"600"}
+              - {"value":"custom","label":"Custom","label_ru":"Свой"}
+            span: "full"
+            visible_if: {"all":[{"field":"kind_input","equals":"wor"},{"field":"export_mode","equals":"extended"}]}
+          - id: "custom_dpi"
+            type: "number"
+            group: "parameters"
+            label: "Custom DPI"
+            label_ru: "Свой DPI"
+            default: 400
+            min: 50
+            max: 1200
+            step: 1
+            visible_if: {"all":[{"field":"kind_input","equals":"wor"},{"field":"export_mode","equals":"extended"},{"field":"export_dpi","equals":"custom"}]}
+          - id: "fallback_dpi"
+            type: "number"
+            group: "parameters"
+            label: "DPI for untagged PNG"
+            label_ru: "DPI для PNG без метки"
+            default: ""
+            min: 1
+            max: 1200
+            step: 1
+            visible_if: {"field":"kind_input","equals":"png"}
+          - id: "method"
+            type: "radio"
+            group: "parameters"
+            label: "Render method"
+            label_ru: "Способ экспорта"
+            default: "auto"
+            options:
+              - {"value":"auto","label":"Auto","label_ru":"Авто"}
+              - {"value":"direct","label":"Whole","label_ru":"Целиком"}
+              - {"value":"tiles","label":"Tiles","label_ru":"Фрагментами"}
+            span: "full"
+            visible_if: {"all":[{"field":"kind_input","equals":"wor"},{"field":"export_mode","equals":"extended"}]}
+          - id: "trim"
+            type: "checkbox"
+            group: "parameters"
+            label: "Trim to outer frame"
+            label_ru: "Обрезать по внешней рамке"
+            default: true
+          - id: "trim_mode"
+            type: "radio"
+            group: "parameters"
+            label: "Crop method"
+            label_ru: "Способ обрезки"
+            default: "white"
+            options:
+              - {"value":"white","label":"Smart crop white","label_ru":"Умный кроп белого"}
+              - {"value":"corner","label":"Corner colour","label_ru":"По цвету угла"}
+            visible_if: {"field":"trim","equals":true}
+            span: "full"
+          - id: "margin_mm"
+            type: "number"
+            group: "parameters"
+            label: "Margin, mm"
+            label_ru: "Отступ, мм"
+            default: 0
+            min: 0
+            max: 500
+            step: 0.1
+            visible_if: {"field":"trim","equals":true}
+          - id: "white_tolerance"
+            type: "number"
+            group: "parameters"
+            label: "White tolerance"
+            label_ru: "Допуск белого"
+            default: 10
+            min: 0
+            max: 254
+            step: 1
+            visible_if: {"all":[{"field":"trim","equals":true},{"field":"trim_mode","equals":"white"}]}
+          - id: "tolerance"
+            type: "number"
+            group: "parameters"
+            label: "Background tolerance"
+            label_ru: "Допуск цвета фона"
+            default: 0
+            min: 0
+            max: 254
+            step: 1
+            visible_if: {"all":[{"field":"trim","equals":true},{"field":"trim_mode","equals":"corner"}]}
+          - id: "manual_frame"
+            type: "text"
+            group: "parameters"
+            label: "Manual frame · X, Y, width, height (px)"
+            label_ru: "Рамка вручную · X, Y, ширина, высота (px)"
+            hint_ru: "Вместо автоматической обрезки и отступа. Координаты на исходном листе."
+            hint: "Overrides automatic crop and margin. Coordinates on the original sheet."
+            default: ""
+            visible_if: {field: trim, equals: true}
+          - id: "variants"
+            type: "checkboxes"
+            group: "format"
+            label: "Sheet variants"
+            label_ru: "Варианты листа"
+            default: ["sheet"]
+            options:
+              - {"value":"sheet","label":"Sheet","label_ru":"Целый лист"}
+              - {"value":"roll","label":"Roll","label_ru":"Под рулон"}
+              - {"value":"rect","label":"Rectangles","label_ru":"Вырезки"}
+              - {"value":"grid","label":"Strips and grid","label_ru":"Полосы и сетка"}
+            min_selected: 1
+            span: "full"
+          - id: "to"
+            type: "checkboxes"
+            group: "format"
+            label: "Output formats"
+            label_ru: "Форматы вывода"
+            default: ["pdf_screen","png"]
+            primary_formats: 4
+            options:
+              - {"value":"pdf_screen","label":"Screen PDF","label_ru":"PDF для экрана"}
+              - {"value":"pdf_print","label":"Print PDF","label_ru":"PDF для печати"}
+              - {"value":"png","label":"PNG","label_ru":"PNG"}
+              - {"value":"jpg","label":"JPG","label_ru":"JPG"}
+              - {"value":"tiff","label":"TIFF","label_ru":"TIFF"}
+              - {"value":"webp","label":"WebP","label_ru":"WebP"}
+              - {"value":"avif","label":"AVIF","label_ru":"AVIF"}
+              - {"value":"heic","label":"HEIC","label_ru":"HEIC"}
+              - {"value":"heif","label":"HEIF","label_ru":"HEIF"}
+              - {"value":"ico","label":"ICO","label_ru":"ICO"}
+            min_selected: 1
+            span: "full"
+          - id: "bundle"
+            type: "radio"
+            group: "output"
+            label: "PDF grouping"
+            label_ru: "Сборка PDF"
+            default: "folders"
+            options:
+              - {"value":"folders","label":"By folder","label_ru":"По папкам"}
+              - {"value":"files","label":"One per sheet","label_ru":"По одному на лист"}
+              - {"value":"all","label":"Combined","label_ru":"Один общий"}
+            span: "full"
+            visible_if: {"field":"to","contains":["pdf_screen","pdf_print"]}
+          - id: "roll_mm"
+            type: "number"
+            group: "output"
+            label: "Roll width, mm"
+            label_ru: "Ширина рулона, мм"
+            default: 1050
+            min: 1
+            max: 20000
+            step: 1
+            visible_if: {"field":"variants","contains":"roll"}
+          - id: "side"
+            type: "radio"
+            group: "output"
+            label: "Roll side"
+            label_ru: "Сторона рулона"
+            default: "short"
+            options:
+              - {"value":"short","label":"Short","label_ru":"Короткая"}
+              - {"value":"long","label":"Long","label_ru":"Длинная"}
+            span: "full"
+            visible_if: {"field":"variants","contains":"roll"}
+          - id: "columns"
+            type: "number"
+            group: "output"
+            label: "Columns"
+            label_ru: "Столбцы"
+            default: 2
+            min: 1
+            max: 100
+            step: 1
+            visible_if: {"field":"variants","contains":"grid"}
+          - id: "rows"
+            type: "number"
+            group: "output"
+            label: "Rows"
+            label_ru: "Строки"
+            default: 1
+            min: 1
+            max: 100
+            step: 1
+            visible_if: {"field":"variants","contains":"grid"}
+          - id: "rect_unit"
+            type: "radio"
+            group: "output"
+            label: "Crop units"
+            label_ru: "Единицы вырезок"
+            default: "cm"
+            options:
+              - {"value":"cm","label":"cm","label_ru":"см"}
+              - {"value":"px","label":"px","label_ru":"пиксели"}
+            visible_if: {"field":"variants","contains":"rect"}
+          - id: "rectangles_cm"
+            type: "textarea"
+            group: "output"
+            label: "Crop rectangles · X, Y, width, height (cm)"
+            label_ru: "Вырезки в см · X, Y, ширина, высота"
+            hint_ru: "От левого верхнего угла после обрезки. Одна область на строку. Пример 2,5; 1; 21; 29,7"
+            hint: "From the top left after trimming. One area per line. Example 2.5; 1; 21; 29.7"
+            default: ""
+            rows: 4
+            span: "full"
+            placeholder: "2,5; 1; 21; 29,7"
+            required: true
+            visible_if: {"all":[{"field":"variants","contains":"rect"},{"field":"rect_unit","equals":"cm"}]}
+          - id: "rectangles"
+            type: "textarea"
+            group: "output"
+            label: "Crop rectangles · X, Y, width, height"
+            label_ru: "Вырезки в пикселях · X, Y, ширина, высота"
+            default: ""
+            rows: 4
+            span: "full"
+            placeholder: "0, 0, 1500, 900"
+            required: true
+            visible_if: {"all":[{"field":"variants","contains":"rect"},{"field":"rect_unit","equals":"px"}]}
+          - id: "png_level"
+            type: "number"
+            group: "encoding"
+            label: "PNG compression"
+            label_ru: "Сжатие PNG"
+            default: 6
+            min: 0
+            max: 9
+            step: 1
+            visible_if: {"field":"to","contains":"png"}
+          - id: "png_dpi"
+            type: "number"
+            group: "encoding"
+            label: "PNG · copy DPI"
+            label_ru: "PNG · DPI копии"
+            default: ""
+            min: 1
+            max: 1200
+            step: 1
+            visible_if: {"field":"to","contains":"png"}
+          - id: "png_mode"
+            type: "radio"
+            group: "encoding"
+            label: "PNG · DPI effect"
+            label_ru: "PNG · при смене DPI"
+            default: "physical"
+            options:
+              - {"value":"physical","label":"Keep paper size","label_ru":"Сохранить размер листа"}
+              - {"value":"pixels","label":"Keep pixels","label_ru":"Сохранить пиксели"}
+            span: "full"
+            visible_if: {"all":[{"field":"to","contains":"png"},{"field":"png_dpi","not_equals":["",null]}]}
+          - id: "jpg_quality"
+            type: "number"
+            group: "encoding"
+            label: "JPG · quality, %"
+            label_ru: "JPG · качество, %"
+            default: 83
+            min: 1
+            max: 100
+            step: 1
+            visible_if: {"field":"to","contains":"jpg"}
+          - id: "jpg_dpi"
+            type: "number"
+            group: "encoding"
+            label: "JPG · copy DPI"
+            label_ru: "JPG · DPI копии"
+            default: ""
+            min: 1
+            max: 1200
+            step: 1
+            visible_if: {"field":"to","contains":"jpg"}
+          - id: "jpg_mode"
+            type: "radio"
+            group: "encoding"
+            label: "JPG · DPI effect"
+            label_ru: "JPG · при смене DPI"
+            default: "physical"
+            options:
+              - {"value":"physical","label":"Keep paper size","label_ru":"Сохранить размер листа"}
+              - {"value":"pixels","label":"Keep pixels","label_ru":"Сохранить пиксели"}
+            span: "full"
+            visible_if: {"all":[{"field":"to","contains":"jpg"},{"field":"jpg_dpi","not_equals":["",null]}]}
+          - id: "tiff_dpi"
+            type: "number"
+            group: "encoding"
+            label: "TIFF · copy DPI"
+            label_ru: "TIFF · DPI копии"
+            default: ""
+            min: 1
+            max: 1200
+            step: 1
+            visible_if: {"field":"to","contains":"tiff"}
+          - id: "tiff_mode"
+            type: "radio"
+            group: "encoding"
+            label: "TIFF · DPI effect"
+            label_ru: "TIFF · при смене DPI"
+            default: "physical"
+            options:
+              - {"value":"physical","label":"Keep paper size","label_ru":"Сохранить размер листа"}
+              - {"value":"pixels","label":"Keep pixels","label_ru":"Сохранить пиксели"}
+            span: "full"
+            visible_if: {"all":[{"field":"to","contains":"tiff"},{"field":"tiff_dpi","not_equals":["",null]}]}
+          - id: "webp_quality"
+            type: "number"
+            group: "encoding"
+            label: "WebP · quality, %"
+            label_ru: "WebP · качество, %"
+            default: 83
+            min: 1
+            max: 100
+            step: 1
+            visible_if: {"field":"to","contains":"webp"}
+          - id: "avif_quality"
+            type: "number"
+            group: "encoding"
+            label: "AVIF · quality, %"
+            label_ru: "AVIF · качество, %"
+            default: 83
+            min: 1
+            max: 100
+            step: 1
+            visible_if: {"field":"to","contains":"avif"}
+          - id: "heic_quality"
+            type: "number"
+            group: "encoding"
+            label: "HEIC · quality, %"
+            label_ru: "HEIC · качество, %"
+            default: 83
+            min: 1
+            max: 100
+            step: 1
+            visible_if: {"field":"to","contains":"heic"}
+          - id: "heif_quality"
+            type: "number"
+            group: "encoding"
+            label: "HEIF · quality, %"
+            label_ru: "HEIF · качество, %"
+            default: 83
+            min: 1
+            max: 100
+            step: 1
+            visible_if: {"field":"to","contains":"heif"}
+          - id: "pdf_print_dpi"
+            type: "number"
+            group: "encoding"
+            label: "Print PDF · lossless · copy DPI"
+            label_ru: "PDF для печати · без потерь · DPI копии"
+            default: ""
+            min: 1
+            max: 1200
+            step: 1
+            visible_if: {"field":"to","contains":"pdf_print"}
+          - id: "pdf_print_mode"
+            type: "radio"
+            group: "encoding"
+            label: "Print PDF · lossless · DPI effect"
+            label_ru: "PDF для печати · без потерь · при смене DPI"
+            default: "physical"
+            options:
+              - {"value":"physical","label":"Keep paper size","label_ru":"Сохранить размер листа"}
+              - {"value":"pixels","label":"Keep pixels","label_ru":"Сохранить пиксели"}
+            span: "full"
+            visible_if: {"all":[{"field":"to","contains":"pdf_print"},{"field":"pdf_print_dpi","not_equals":["",null]}]}
+          - id: "pdf_screen_quality"
+            type: "number"
+            group: "encoding"
+            label: "Screen PDF · JPG · quality, %"
+            label_ru: "PDF для экрана · JPG · качество, %"
+            default: 83
+            min: 1
+            max: 100
+            step: 1
+            visible_if: {"field":"to","contains":"pdf_screen"}
+          - id: "pdf_screen_dpi"
+            type: "number"
+            group: "encoding"
+            label: "Screen PDF · JPG · copy DPI"
+            label_ru: "PDF для экрана · JPG · DPI копии"
+            default: ""
+            min: 1
+            max: 1200
+            step: 1
+            visible_if: {"field":"to","contains":"pdf_screen"}
+          - id: "pdf_screen_mode"
+            type: "radio"
+            group: "encoding"
+            label: "Screen PDF · JPG · DPI effect"
+            label_ru: "PDF для экрана · JPG · при смене DPI"
+            default: "physical"
+            options:
+              - {"value":"physical","label":"Keep paper size","label_ru":"Сохранить размер листа"}
+              - {"value":"pixels","label":"Keep pixels","label_ru":"Сохранить пиксели"}
+            span: "full"
+            visible_if: {"all":[{"field":"to","contains":"pdf_screen"},{"field":"pdf_screen_dpi","not_equals":["",null]}]}
+          - id: "timeout"
+            type: "number"
+            group: "advanced"
+            label: "MapInfo timeout, s"
+            label_ru: "Ожидание MapInfo, с"
+            default: 240
+            min: 30
+            max: 3600
+            step: 1
+            visible_if: {"field":"kind_input","equals":"wor"}
+          - id: "period"
+            type: "number"
+            group: "advanced"
+            label: "Hatch period, px · 0 auto"
+            label_ru: "Период узора, px · 0 авто"
+            default: 0
+            min: 0
+            max: 512
+            step: 1
+            visible_if: {"field":"kind_input","equals":"wor"}
 
   - id: diagnostics
     title: "Diagnostics"

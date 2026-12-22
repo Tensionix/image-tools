@@ -42,6 +42,7 @@ from image_tools.constants import (
     RESAMPLE_ALGORITHM_CHOICES,
 )
 from image_tools.io_utils import configure_image_pixel_guard
+from image_tools.folder_pdf import cmd_trim_folders_pdf
 
 
 def detect_python_mode(root: Path) -> str:
@@ -377,6 +378,14 @@ def build_parser() -> argparse.ArgumentParser:
     pdf_extract.add_argument('--log-dir', default='logs')
     add_safety_options(pdf_extract)
     pdf_extract.set_defaults(func=cmd_pdf_extract_embedded)
+
+    folders_pdf = sub.add_parser('trim-folders-pdf', help='Trim margins and build one lossless PDF per folder')
+    folders_pdf.add_argument('--input', required=True)
+    folders_pdf.add_argument('--destination', required=True)
+    folders_pdf.add_argument('--work-dir')
+    folders_pdf.add_argument('--log-dir', default='logs')
+    add_safety_options(folders_pdf)
+    folders_pdf.set_defaults(func=cmd_trim_folders_pdf)
 
     images_to_pdf = sub.add_parser('images-to-pdf', help='Build PDF from images using lossless-preferred or JPG-high modes')
     images_to_pdf.add_argument('--input', required=True)

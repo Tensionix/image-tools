@@ -24,6 +24,50 @@
 # An operation of the manifest that stands nowhere here fails a test
 # (tests\test_window_layout.py), and so does one that stands twice.
 
+sheet_previews:
+  pdf_dpi_raise: &print_preview
+    when: {what: page}
+    preset: threshold_preset
+    custom: threshold_custom
+    warning: Image scale will change
+    warning_ru: Масштаб изображения изменится
+  docs_dpi_raise: *print_preview
+
+# Shared by the desktop window and the action tree. All matching badges are visible.
+effects:
+  plotter_size: &density
+    - &keep {tone: keep, text: Keep pixels, text_ru: Сохраняем пиксели}
+    - &dpi {tone: change, text: Change DPI, text_ru: Меняем DPI}
+  plotter_dpi_only: *density
+  docs_dpi_raise: &raise
+    - {<<: *keep, when: {what: [label, page]}}
+    - &resize {tone: resize, text: Change pixel dimensions, text_ru: Изменяем размер в пикселях, when: {what: actual}}
+    - {<<: *dpi, when: {what: [actual, page]}}
+    - {tone: change, text: DPI label only, text_ru: Только метка DPI, when: {what: label}}
+    - {tone: resize, text: PDF labels only for JPEG, text_ru: В PDF — только JPEG, when: {what: label}}
+  pdf_dpi_raise: *raise
+  docs_dpi_check: &check
+    - *keep
+    - {tone: change, text: Check DPI only, text_ru: Только проверяем DPI}
+  pdf_dpi_check: *check
+  trim_folders_pdf:
+    - {tone: keep, text: Lossless, text_ru: Без потерь}
+    - {tone: keep, text: Use source DPI, text_ru: Берём исходный DPI}
+    - {tone: change, text: One PDF per folder, text_ru: По PDF на папку}
+  images_to_pdf:
+    - {tone: keep, text: Keep pixel dimensions, text_ru: Сохраняем размер в пикселях}
+    - {tone: keep, text: Use source DPI, text_ru: Берём исходный DPI, when: {preserve_dpi: true}}
+    - {<<: *dpi, when: {preserve_dpi: false}}
+  pdf_export:
+    - {<<: *keep, when: {mode: embedded}}
+    - {<<: *resize, when: {mode: render}}
+    - {tone: change, text: Render at chosen DPI, text_ru: Задаём DPI рендеринга, when: {mode: render}}
+  exact_size: &dimensions
+    - {<<: *resize, when: {}}
+  downscale_percent: *dimensions
+  aspect_fit: *dimensions
+  resize_screen: *dimensions
+
 sections:
   - id: convert
     title: "CONVERT"
@@ -49,6 +93,7 @@ sections:
     icon: file-type
     images:
       - {op: images_to_pdf, icon: file-input}
+      - {op: trim_folders_pdf, icon: square-dashed}
       - {op: pdf_export, icon: file-output}
       - {op: pdf_extract, icon: file-image}
       - {op: pdf_rotate_pages, icon: rotate-cw}
@@ -62,6 +107,15 @@ sections:
       - {op: docs_extract_media, icon: images, formats: [docx, pptx]}
     quick:
       - {op: quick_pdf_clean_meta, icon: eraser}
+
+  - id: mapinfo
+    title: "MAPINFO"
+    title_ru: "MAPINFO"
+    about: "Workspaces and large sheets"
+    about_ru: "Рабочие наборы и большие листы"
+    icon: layers
+    images:
+      - {op: mapinfo_export, icon: file-stack}
 
   - id: crop
     title: "TRANSFORM"
@@ -113,8 +167,8 @@ sections:
   - id: dpi
     title: "DPI"
     title_ru: "DPI"
-    about: "Print size, same pixels"
-    about_ru: "Печатный размер, те же пиксели"
+    about: "Print size and resolution"
+    about_ru: "Размер печати и разрешение"
     icon: ruler-dimension-line
     images:
       - {op: plotter_size, icon: ruler, preview: true}

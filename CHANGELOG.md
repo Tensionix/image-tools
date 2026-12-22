@@ -1,5 +1,78 @@
 # Changelog
 
+## 3.20.0 — 2026-12-21
+
+- Use Hairline Outline from one offline catalogue in the desktop window and Visualize. Keep the public icon keys, use both optical sizes, and preserve the original masks, fills and theme colours.
+- Use 16 px section icons and 14 px compact icons with more space before the label. Keep standalone controls at their original size.
+- Give quick actions their own operation icons alongside the lightning mark. Check the bundled artwork without requiring an external icon directory.
+- Include the Hairline UI MIT notice in the catalogue and NOTICE.
+- Distribute the combined application under AGPL-3.0-only. Preserve Apache-2.0 for Audion sources.
+- Load PowerShell management infrastructure from the computer instead of redistributing Runtime.Win.
+  The built-in workflow works without an installed SDK or PowerShell 7. Custom CIM queries in the
+  embedded console require a machine-wide PowerShell 7 installation.
+- Update System.Net.Http.WinHttpHandler in the bundled PowerShell host to 10.0.16 (GHSA-8965-ccpx-x224).
+
+## 3.19.0 — 2026-12-21
+
+- Expose per-file settings in Visualize for the five operations supporting CLI file overrides. Preserve overrides across plan export and reload.
+- Accept MapInfo path arrays and integer DPI presets in saved plans, align legacy crop and region settings with the CLI, and reject quoted JSON booleans.
+- Serialize TIFF resolution as ordinary numbers and validate the complete FGIS TP report before publication. Cover CLI and Skill parity with regression tests.
+
+## 3.18.0 — 2026-12-21
+
+- Add fixed DPI for a whole standard MapInfo export queue, initially 150 DPI. Keep adaptive selection as the standard mode default. Report all oversized device windows before launch and never lower a fixed DPI after a failure.
+- Match the desktop and Visualize controls, tooltips and pill-shaped badges. Keep the existing toggle outlines.
+
+## 3.17.1 — 2026-12-21
+
+- Centre the MapInfo export settings button and chevron vertically with the line style picker and process count.
+
+## 3.17.0 — 2026-12-21
+
+- Share contextual help across the MapInfo desktop form and Visualize. Cover individual choices, controls, flags, badges and format settings, including scale changes and FGIS TP validation.
+
+- Add standard whole-sheet export to MapInfo, with per-layout DPI selection up to 20,000 px per side. Retry only renderer memory failures or crashes at a lower DPI within 240 MP. Keep extended export and limit each tile to 19,500 px.
+- Offer opt-in 300 DPI tagging for FGIS TP separately from output validation. Report render DPI and print scale. Align borderless status badges, show the process count next to line styles and display the four interpolation hints as a list.
+
+## 3.16.0 — 2026-12-21
+
+- Process up to eight compatible MapInfo layouts concurrently in isolated COM sessions. Keep one PEN profile per group and preserve delivery order.
+
+## 3.15.0 — 2026-12-21
+
+- Finish the entire WOR queue as lossless local PNGs first, even for JPEG-only and PDF-only delivery. Log the release of MapInfo inputs, then produce copies from the PNGs. Encode screen JPEGs in memory when no separate JPEG is requested.
+
+- Resolve the MapInfo line library per WOR from ProjectOptions.ini. Add a line style dropdown, an effective style badge and three collapsible export settings to the desktop and action tree. Verify the PEN seen by MapInfo and isolate cached tiles by style and settings.
+- Add optional per-file FGIS TP checks for 200,000,000 bytes and 300 DPI. Report results without resampling or changing compression.
+- Support two-pixel bends in exact seam search and verified single-pixel steps on solid frame and fill edges. Reject unverified cuts.
+
+## 3.14.0 — 2026-12-21
+
+- Add smart white cropping to both MapInfo input modes. Apply it once after assembly with a default white tolerance of 10. Keep the corner-colour method, manual frame override and no-crop option.
+
+## 3.13.0 — 2026-12-21
+
+- Add the MapInfo section immediately after PDF with a shared job plan, ordered workspace and folder inputs, prepared PNG mode, independent derivatives, tiled export for supported classic layouts and checked seam assembly. This is a backward-compatible feature addition.
+- Add resizable multi-line inputs and separate output groups for batch work. MapInfo shows screen PDF first, selects screen PDF (JPEG 83%) and PNG by default, and groups six additional formats under a disclosure button. Rectangular crops default to centimetres with pixel support for saved jobs.
+
+## 3.12.0 — 2026-12-21
+
+- Add a shared trim-to-frame and lossless PDF preset for the window, CLI and interactive action tree. Preserve source DPI and numeric page order in a separate, safely named PDF per folder.
+- Remove the form close button and keep chat instructions available at any time.
+
+## 3.11.0 — 2026-12-21
+
+- Close and reopen the interactive action tree without losing the current plan. The skill accepts chat instructions at any point.
+
+## 3.10.0 — 2026-12-21
+
+- Preview PDF sheet size in millimetres and flag changes in print scale in the window and the action tree. Report sheet dimensions and scale for each adjusted page.
+
+## 3.9.0 — 2026-12-21
+
+- Set PDF print size from a target DPI without resampling. Correct PDF threshold comparisons near integer DPI.
+- Show pixel and DPI effects in the window and the interactive action tree.
+
 ## 3.8.2 — 2026-12-14
 
 - Clarify the Russian label for fitting individual images to a file size in megabytes.

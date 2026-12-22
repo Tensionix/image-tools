@@ -50,9 +50,6 @@ public partial class App : Application
         });
     }
 
-    /// <summary>How much larger than its 10 grid a sign is shown.</summary>
-    const double IconScale = 1.26;
-
     /// <summary>
     /// A sign drawn off the middle of its 10 box is moved by the exact bounds of its drawing to
     /// the middle, then scaled around it.
@@ -61,6 +58,7 @@ public partial class App : Application
     {
         if (!path.Classes.Contains("icon") || path.Data is not { } data) return;
         var bounds = data.Bounds;
+        var iconScale = path.Classes.Contains("compact") ? 1.4 : 1.6;
         var dx = 5 - (bounds.X + bounds.Width / 2);
         var dy = 5 - (bounds.Y + bounds.Height / 2);
         path.RenderTransformOrigin = new RelativePoint(0.5, 0.5, RelativeUnit.Relative);
@@ -68,7 +66,7 @@ public partial class App : Application
         var settle = path.RenderTransform is TransformGroup { Children.Count: 3 } old ? old.Children[2] : new TranslateTransform();
         path.RenderTransform = new TransformGroup
         {
-            Children = { new TranslateTransform(dx, dy), new ScaleTransform(IconScale, IconScale), settle },
+            Children = { new TranslateTransform(dx, dy), new ScaleTransform(iconScale, iconScale), settle },
         };
     }
 
