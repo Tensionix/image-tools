@@ -106,6 +106,8 @@ Every copy of a PDF is checked (pages, text, the place of the pictures) before i
 
 Quick operations: `90° clockwise`, `90° counter-clockwise`, `Turn 180°`, `Mirror left-right`, `Mirror top-bottom`. A JPEG is turned without loss (jpegtran) when its sides are whole numbers of its JPEG blocks; otherwise it is written again at quality 95, and the journal names it.
 
+The Full archive includes `jpegtran`. When building from source, use 7-Zip to extract it. Setup checks standard 7-Zip and PeaZip locations, the program’s Tools folder, a neighbouring Audion Disk Tools installation and PATH. To override detection, set `AUDION_7ZIP` to the absolute path of `7z.exe`. To repair the installation, run `install\launcher-tools-update_jpegtran.cmd` followed by `install\verify_portable_env.cmd`.
+
 ### CROP
 
 - `Trim border` samples the background from the top-left pixel and keeps the bounding box of all pixels that differ from it by more than the tolerance in any RGB channel.

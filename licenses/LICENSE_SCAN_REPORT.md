@@ -1,7 +1,7 @@
 # Audion Build Licenses Scan Report
 
 - Project: **Audion Image Tools** (`audion-image-tools`)
-- Run: `20261222T010808Z_audion-image-tools_5232a71c`
+- Run: `20261222T013415Z_audion-image-tools_0509bc0a`
 - Scan root (from the project root): `.`
 - Output (from the project root): `licenses`
 - Status: **REVIEW**
@@ -128,8 +128,6 @@
 | Tmds.DBus.Protocol | `UNCHANGED` | 0.94.1 | 0.94.1 |
 | tqdm | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 4.70.2 | 4.70.2 |
 | wheel | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 0.48.0 | 0.48.0 |
-| Microsoft.Management.Infrastructure | `REMOVED_COMPONENT` | 3.0.0 | - |
-| Microsoft.Management.Infrastructure.Runtime.Win | `REMOVED_COMPONENT` | 3.0.0 | - |
 
 ## Licence rules
 

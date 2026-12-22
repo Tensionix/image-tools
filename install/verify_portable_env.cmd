@@ -9,8 +9,8 @@ rem What a release is checked for. The environment: Python and the packages of
 rem the engine. The door: it reads the manifest. The window: App\ is not built
 rem by a build and travels as it is, so it is checked to be in place and to
 rem check itself - its markup, its forms, every field of the manifest of this
-rem version. jpegtran is said, not required: without it a JPEG is turned by its
-rem pixels. Nothing here needs the .NET SDK.
+rem version. The release must include jpegtran even though the application can
+rem re-encode a JPEG without it. Nothing here needs the .NET SDK.
 if not exist "%ROOT%\runtime\python.exe" goto ERR_PYTHON
 if not exist "%ROOT%\system_core\doctor.py" goto ERR_DOCTOR
 call "%ROOT%\install\Check-CmdEncoding.cmd"
@@ -28,7 +28,11 @@ echo [OK] The door reads the manifest.
 echo.
 echo [JPEGTRAN] Turns of a JPEG without loss...
 "%ROOT%\runtime\python.exe" "%ROOT%\install\get_jpegtran.py" --check
-if errorlevel 1 echo [WARN] jpegtran is not in place: a JPEG is turned by its pixels - install\launcher-tools-update_jpegtran.cmd
+if errorlevel 1 (
+  echo [ERROR] Lossless JPEG transforms are unavailable. Run install\launcher-tools-update_jpegtran.cmd and verify again.
+  set "RC=1"
+  goto DONE_VERIFY
+)
 echo.
 echo [WINDOW] Checking the built window in App\ ...
 set "RC=1"

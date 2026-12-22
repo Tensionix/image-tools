@@ -21,7 +21,7 @@ GNU AGPL 3.0. Its complete source code is in the repository of the project:
 https://github.com/Tensionix/image-tools
 
 Corresponding source for this version, including build scripts and dependency pins:
-https://github.com/Tensionix/image-tools/tree/v3.20.0
+https://github.com/Tensionix/image-tools/tree/v3.20.1
 The source directories are also included in this distribution.
 Build the window with install/Build-App.cmd and Start.exe with
 install/Build-StartLauncher.cmd. Use install/Build_Portable_Env_Build.cmd

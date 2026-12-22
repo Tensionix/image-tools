@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.20.1 — 2026-12-22
+
+- Restore lossless JPEG turns and mirroring for compatible JPEGs in the Full archive.
+- Find 7-Zip in portable Audion Disk Tools, PeaZip and standard Windows installations during setup.
+- Require a working jpegtran when verifying the release so that missing tools are reported before packaging.
+
 ## 3.20.0 — 2026-12-21
 
 - Use Hairline Outline from one offline catalogue in the desktop window and Visualize. Keep the public icon keys, use both optical sizes, and preserve the original masks, fills and theme colours.
