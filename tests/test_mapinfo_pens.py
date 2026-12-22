@@ -27,7 +27,10 @@ def library(tmp_path,monkeypatch):
 def test_manifest_and_defaults(library,tmp_path):
     node=model.find_node(load_manifest(Path(__file__).resolve().parents[1]/"config/tool_manifest.yaml"),"mapinfo_export")
     vals=model.form_values(node,{})
-    assert vals["pen"]=="auto"
+    assert vals["pen"]==pens.DEFAULT
+    assert vals["source_mode"]=="folders" and vals["action"]=="export"
+    assert vals["export_mode"]=="native" and vals["native_dpi_mode"]=="adaptive"
+    assert vals["bundle"]=="files" and vals["to"]==["pdf_screen","png"]
     assert vals["export_flags"]==["rop","truecolor"]
     assert vals["fgis_check"] is False
     for flags in ([],["internal"],["truecolor","rop","internal"]):
@@ -44,27 +47,28 @@ def test_ini_project_and_subfolders(library,tmp_path,enc):
     b.mkdir(parents=True)
     ini=a/"ProjectOptions.ini"
     ini.write_text('PathXmlClassifier="Z:\\504\\Классификатор Минэконом приказ 65 (ПК).mixml"\r\n',encoding=enc)
-    assert pens.resolve(b)["name"]==pens.DEFAULT
-    assert not pens.resolve(b)["fallback"]
+    assert pens.resolve(b,"auto")["name"]==pens.DEFAULT
+    assert not pens.resolve(b,"auto")["fallback"]
     local=b/"ProjectOptions.ini"
     local.write_text("PathXmlClassifier=Классификатор Минэконом приказ 504.mixml",encoding=enc)
-    assert pens.resolve(b)["label"]=="MinEco 504"
-    assert pens.resolve(b,pens.DEFAULT)["label"]=="MinEco 65"
-    result=pens.preview({"source_mode":"files","files":f'"{a}/1.wor"\n"{b}/2.wor"'})
+    assert pens.resolve(b,"auto")["label"]=="MinEco 504"
+    assert pens.resolve(b)["label"]=="MinEco 65"
+    assert pens.preview({"folders":str(b)})["styles"]==["MinEco 65"]
+    result=pens.preview({"pen":"auto","source_mode":"files","files":f'"{a}/1.wor"\n"{b}/2.wor"'})
     assert set(result["styles"])=={"MinEco 504","MinEco 65"}
     assert not result["missing"] and not result["fallback"]
     local.write_text("PathXmlClassifier=Классификатор Минэконом.mixml",encoding=enc)
-    assert pens.resolve(b)["label"]=="MinEco"
+    assert pens.resolve(b,"auto")["label"]=="MinEco"
     local.write_text("PathXmlClassifier=Минэконом приказ 503.mixml",encoding=enc)
-    assert not pens.resolve(b)["sha256"]
-    assert pens.resolve(b)["label"]=="MinEco 503"
+    assert not pens.resolve(b,"auto")["sha256"]
+    assert pens.resolve(b,"auto")["label"]=="MinEco 503"
 
 
 def test_missing_classifier_and_bad_choice(library,tmp_path):
-    assert pens.resolve(tmp_path)["fallback"]
-    assert pens.resolve(tmp_path)["name"]==pens.DEFAULT
+    assert pens.resolve(tmp_path,"auto")["fallback"]
+    assert pens.resolve(tmp_path,"auto")["name"]==pens.DEFAULT
     (tmp_path/"ProjectOptions.ini").write_text("PathXmlClassifier=Unknown 65.mixml")
-    assert pens.resolve(tmp_path)["fallback"]
+    assert pens.resolve(tmp_path,"auto")["fallback"]
     with pytest.raises(ValueError):
         pens.selected("../MAPINFOW.PEN")
 
@@ -122,6 +126,37 @@ def test_edge_steps_and_hard_seams(tmp_path):
 
 
 
+@pytest.mark.parametrize("action",["plan","proof",None])
+def test_wor_actions_without_confirmation(tmp_path,library,monkeypatch,action):
+    from types import SimpleNamespace
+    from system_core.mapinfo import service
+    source=tmp_path/"workspaces"
+    source.mkdir()
+    (source/"one.wor").write_text('!Workspace\n!Version 700\n!Charset WindowsCyrillic\nLayout\nSet CoordSys Layout Units "in"\nCreate Frame (0,0) (1,1)\n')
+    node=model.find_node(load_manifest(Path(__file__).resolve().parents[1]/"config/tool_manifest.yaml"),"mapinfo_export")
+    target=tmp_path/"result"
+    vals=model.form_values(node,dict(folders=str(source),mapinfo_processes=1,trim=False))
+    if action:
+        vals["action"]=action
+    params=model.build_parameters(node,vals,source,target)
+    assert "trusted" not in params
+    rendered=[]
+    def render(batch,w,h):
+        rendered.append(batch.grid.dpi)
+        return np.full((h,w,3),125,dtype="u1")
+    monkeypatch.setattr(service,"assemble",render)
+    monkeypatch.setattr(service,"ps32",lambda:Path(__file__))
+    ctx=SimpleNamespace(operation=SimpleNamespace(parameters=params),paths=SimpleNamespace(workspace=tmp_path/"scratch"),
+                        report_dir=tmp_path,cancelled=lambda:False,progress=lambda n:None,log=lambda msg:None)
+    result=service.run(ctx)
+    assert result["status"]=={"plan":"planned","proof":"preview",None:"done"}[action]
+    assert rendered==([] if action=="plan" else [300])
+    if action is None:
+        assert {p.name for p in target.rglob("*") if p.is_file()}=={"one.png","one.pdf"}
+    else:
+        assert not list(target.rglob("*"))
+
+
 @pytest.mark.parametrize("formats",[
     ["jpg"],["pdf_screen"],["pdf_screen","jpg","png"],["pdf_print","png","pdf_screen"]])
 def test_wor_png_first_for_entire_queue(tmp_path,library,monkeypatch,formats):
@@ -134,7 +169,7 @@ def test_wor_png_first_for_entire_queue(tmp_path,library,monkeypatch,formats):
     for idx in (1,2):
         (source/f"{idx}.wor").write_text('!Workspace\n!Version 700\n!Charset WindowsCyrillic\nLayout\nSet CoordSys Layout Units "in"\nCreate Frame (0,0) (1,1)\n')
     node=model.find_node(load_manifest(Path(__file__).resolve().parents[1]/"config/tool_manifest.yaml"),"mapinfo_export")
-    vals=model.form_values(node,dict(action="export",trusted=True,to=formats,fgis_check=True,mapinfo_processes=1))
+    vals=model.form_values(node,dict(folders=str(source),export_mode="extended",bundle="folders",to=formats,fgis_check=True,mapinfo_processes=1))
     params=model.build_parameters(node,vals,source,target)
     events=[]
     ctx=SimpleNamespace(operation=SimpleNamespace(parameters=params),paths=SimpleNamespace(workspace=tmp_path/"scratch"),
@@ -208,7 +243,7 @@ def native_job(tmp_path, widths, **options):
         (src/f"{n}.wor").write_text('!Workspace\n!Version 700\n!Charset WindowsCyrillic\nLayout\n'
                                   f'Set CoordSys Layout Units "in"\nCreate Rect (0,0) ({w},1)\n')
     node=model.find_node(load_manifest(Path(__file__).resolve().parents[1]/"config/tool_manifest.yaml"),"mapinfo_export")
-    values=dict(action="export",trusted=True,export_mode="native",trim=False,fgis_check=True,
+    values=dict(folders=str(src),action="export",export_mode="native",trim=False,fgis_check=True,
                 mapinfo_processes=4,to=["png","pdf_screen"],bundle="all")
     values.update(options)
     params=model.build_parameters(node,model.form_values(node,values),src,tmp_path/"out")

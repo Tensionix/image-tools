@@ -491,6 +491,7 @@ def test_skill_catalogue_roundtrip(stand: Path) -> None:
     def load(step):
         return script["initial_steps"]({"steps":[step]}, sections)[0]
 
+    assert load({"id":"mapinfo_export","values":{"trusted":True,"action":"export"}})["values"]=={"action":"export"}
     for key in ("files", "folders"):
         values = {"source_mode":key, key:["P:/первый", "P:/второй"], "native_dpi":150, "tolerance":3, "rectangles":"1,1,2,2"}
         result = load({"id":"mapinfo_export", "values":values})["values"]

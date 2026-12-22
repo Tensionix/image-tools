@@ -1,7 +1,7 @@
 # Audion Build Licenses Scan Report
 
 - Project: **Audion Image Tools** (`audion-image-tools`)
-- Run: `20261222T013415Z_audion-image-tools_0509bc0a`
+- Run: `20261222T163550Z_audion-image-tools_ca3d1343`
 - Scan root (from the project root): `.`
 - Output (from the project root): `licenses`
 - Status: **REVIEW**
@@ -80,7 +80,7 @@
 | pip | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 26.3.1 | 26.3.1 |
 | pip-tools | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 7.7.0 | 7.7.0 |
 | pluggy | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 1.7.0 | 1.7.0 |
-| Pygments | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 2.21.0 | 2.21.0 |
+| Pygments | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 2.21.0 | 2.21.1 |
 | pymupdf | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 1.28.2 | 1.28.2 |
 | pyproject_hooks | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 1.3.3 | 1.3.3 |
 | pytest | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 9.2.0 | 9.2.0 |

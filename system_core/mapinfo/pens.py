@@ -37,9 +37,10 @@ def options():
     except (OSError, KeyError):
         match = ""
     info = " · " + match if match else ""
-    return [dict(value="auto", label="Auto · from project", label_ru="Авто · из проекта"),
+    return [dict(value=DEFAULT, label="MinEco 65", label_ru="MinEco 65"),
+            dict(value="auto", label="Auto · from project", label_ru="Авто · из проекта"),
             dict(value="active", label="Current MapInfo"+info, label_ru="Текущая MapInfo"+info),
-            *(dict(value=name, label=name, label_ru=name) for name in files)]
+            *(dict(value=name, label=name, label_ru=name) for name in files if name != DEFAULT)]
 
 
 def selected(name):
@@ -180,8 +181,8 @@ def classifier(folder):
     return "", "", None
 
 
-def resolve(folder, choice="auto"):
-    ini, source, inferred = classifier(folder)
+def resolve(folder, choice=DEFAULT):
+    ini, source, inferred = classifier(folder) if choice == "auto" else ("", "", None)
     files = libraries()
     if choice == "auto":
         name = next((f for f in files if f.casefold()==(inferred or DEFAULT).casefold()), inferred or DEFAULT)
@@ -200,7 +201,11 @@ def resolve(folder, choice="auto"):
 def preview(params):
     """Lightweight UI preview. No WOR commands or classifier paths are opened."""
     from .queue import lines
-    mode = params.get("source_mode", "header")
+    choice = params.get("pen", DEFAULT)
+    if choice != "auto":
+        style = resolve(Path("."), choice)
+        return dict(styles=[style["label"]], fallback=False, missing=not style["sha256"])
+    mode = params.get("source_mode", "folders")
     paths = lines(params.get(mode) if mode in ("files","folders") else params.get("input_path"))
     folders = set()
     for item in paths:
@@ -216,7 +221,6 @@ def preview(params):
                     folders.add(Path(root))
         else:
             folders.add(path)
-    choice = params.get("pen","auto")
     values = [resolve(folder,choice) for folder in sorted(folders)]
     if not values:
         values = [resolve(Path("."),choice)]

@@ -180,7 +180,7 @@ class Job:
                         self.log(desc["warning"])
                 folder=s.source.parent
                 if folder not in self.styles:
-                    self.styles[folder]=pens.resolve(folder,p.get("pen","auto"))
+                    self.styles[folder]=pens.resolve(folder,p.get("pen",pens.DEFAULT))
                 style=desc["pen"]=self.styles[folder]
                 note=" (по умолчанию)" if style["fallback"] else ""
                 self.log(f"PEN {style['label']}{note} · {style['classifier']}")
@@ -248,7 +248,7 @@ class Job:
         def render(g):
             pen=self.styles[s.source.parent]
             flags=sorted(self.data["export_flags"])
-            if pens.resolve(s.source.parent,self.p.get("pen","auto")) != pen:
+            if pens.resolve(s.source.parent,self.p.get("pen",pens.DEFAULT)) != pen:
                 raise ValueError("Настройки PEN изменились после проверки очереди")
             self.log(f"MapInfo PEN {pen['name']} {pen['sha256']} | Export {flags}")
             profile="a4-v15-3" if flags==["rop","truecolor"] else ["a4-v15-3",flags]
@@ -265,7 +265,7 @@ class Job:
                 lock.seek(0)
                 msvcrt.locking(lock.fileno(),msvcrt.LK_NBLCK,1)
                 result=assemble(batch,w,h)
-                if pens.resolve(s.source.parent,self.p.get("pen","auto")) != pen:
+                if pens.resolve(s.source.parent,self.p.get("pen",pens.DEFAULT)) != pen:
                     raise ValueError("MapInfo PEN changed during export")
                 if any(fingerprint(Path(file))!=(file,size,stamp) for file,size,stamp in doc.dependencies):
                     raise ValueError("Source tables changed during export")
@@ -310,8 +310,6 @@ class Job:
             return self.data
         if "block_reason" in self.data:
             raise ValueError(self.data["block_reason"])
-        if self.wor and self.p.get("trusted") is not True:
-            raise ValueError("WOR files contain executable MapBasic. Confirm trusted workspaces to export.")
         if self.wor and not ps32().is_file():
             raise ValueError("PowerShell x86 and MapInfo Professional 15 required")
         if self.wor:

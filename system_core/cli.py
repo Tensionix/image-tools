@@ -329,6 +329,9 @@ def read_values(args: argparse.Namespace, node) -> dict[str, Any]:
             raise ValueError("--params: a JSON object \"field name: value\" is expected")
         values.update(loaded)
     fields = {model.field_id(field): field for field in node.fields if model.field_id(field)}
+    # Accept old MapInfo commands and JSON presets without exposing the retired field.
+    if node.id == "mapinfo_export":
+        fields["trusted"] = {"id": "trusted", "type": "checkbox"}
     for item in args.set or []:
         name, separator, text = item.partition("=")
         name = name.strip()
@@ -342,6 +345,8 @@ def read_values(args: argparse.Namespace, node) -> dict[str, Any]:
             values[name] = model.coerce(fields[name], text)
         except ValueError as error:
             raise ValueError(f"--set {name}: {error}") from error
+    if node.id == "mapinfo_export":
+        values.pop("trusted", None)
     return values
 
 
@@ -451,6 +456,9 @@ def command_run(args: argparse.Namespace) -> int:
     args.params, args.result, args.cancel_file = own_file(args.params), own_file(args.result), own_file(args.cancel_file)
     try:
         given = read_values(args, node)
+        # An explicit --source alone still selects the source bar in older CLI commands.
+        if node.id == "mapinfo_export" and args.source and not {"source_mode", "folders", "files"} & given.keys():
+            given["source_mode"] = "header"
         source = workbench_path(args.source, paths.input, paths.root)
         target = workbench_path(args.target, paths.output, paths.root)
     except (OSError, ValueError) as error:

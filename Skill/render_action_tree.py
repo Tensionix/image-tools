@@ -174,6 +174,8 @@ def initial_steps(plan: dict, sections: list[dict]) -> list[dict]:
             raise ValueError(f"Действие шага {number} отсутствует в актуальном каталоге")
         values = step.get("values", {})
         fields = {field["id"]: field for field in actions[step["id"]]["fields"]}
+        if step["id"] == "mapinfo_export" and isinstance(values, dict) and "trusted" in values:
+            values = {key: value for key, value in values.items() if key != "trusted"}
         if not isinstance(values, dict) or values.keys() - fields.keys():
             raise ValueError(f"Параметры шага {number} не совпадают с каталогом")
         values = dict(values)
@@ -268,7 +270,7 @@ def render(out: Path, input_type: str, plan: Path | None, *, source: str = "", t
                     encoding="utf-8",capture_output=True,check=True,timeout=20,cwd=ROOT)
                 seed["pen_data"]=json.loads(reply.stdout)
                 seed["pen_params"]={key:params.get(key,default) for key,default in
-                    (("source_mode","header"),("files",""),("folders",""),("recursive",False))}
+                    (("source_mode","folders"),("files",""),("folders",""),("recursive",False))}
             except (OSError,ValueError,subprocess.SubprocessError):
                 pass
     if folders["source"] and (input_type in ("pdf", "all") or any(

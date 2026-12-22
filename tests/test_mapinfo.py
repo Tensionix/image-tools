@@ -40,7 +40,7 @@ def plan(tmp_path,**changes):
 def call(tmp_path,ok=True,**values):
     params=tmp_path/"params.json"
     result=tmp_path/"out.json"
-    params.write_text(json.dumps({"kind_input":"png","action":"export",**values}),encoding="utf-8")
+    params.write_text(json.dumps({"kind_input":"png",**values}),encoding="utf-8")
     run=subprocess.run([sys.executable,"-B",str(ROOT/"system_core/cli.py"),"run",
                         "--operation","mapinfo_export","--source",str(tmp_path/"source"),
                         "--target",str(tmp_path/"target"),"--params",str(params),"--result",str(result)],
@@ -64,6 +64,20 @@ def test_default_mapinfo_outputs(tmp_path):
     selected=call(tmp_path,to=["jpg"],jpg_quality=83)["data"]
     assert encoded==Path(selected["published"][0]).read_bytes()
     assert [o["format"] for o in selected["outputs"]]==["jpg"]
+
+
+def test_folder_default_one_pdf_per_png(tmp_path):
+    folder=tmp_path/"Генеральный план"
+    draw(folder/"01.png")
+    draw(folder/"02.png","red")
+    data=call(tmp_path,folders=[str(folder)])["data"]
+    outputs=[Path(f) for f in data["published"]]
+    assert len(outputs)==4
+    assert {f.name for f in outputs}=={"01.pdf","02.pdf","01.png","02.png"}
+    for f in outputs:
+        if f.suffix==".pdf":
+            with pikepdf.open(f) as doc:
+                assert len(doc.pages)==1
 
 
 def test_explicit_queue(tmp_path,monkeypatch):
@@ -90,7 +104,7 @@ def test_folder_roots(tmp_path,recursive,separate):
         for name in ("10","1","2","sub/2","nested/3"):
             draw(root/(name+".png"))
     p=plan(tmp_path,source_mode="folders",kind_input="png",folders=[str(x) for x in roots+[roots[0]/"sub"]],
-           recursive=recursive,separate=separate,to=["png","jpg","pdf_print"])
+           recursive=recursive,separate=separate,to=["png","jpg","pdf_print"],bundle="folders")
     sheets=queue.collect(p,lambda _:1)
     assert [s.stem for s in sheets[:3]]==["1","2","10"]
     assert len(sheets)==(10 if recursive else 7)
@@ -185,12 +199,22 @@ def test_classic_wor(tmp_path):
         workspace.inspect_wor(src)
 
 
-def test_untrusted_not_run(tmp_path):
+def test_wor_without_confirmation_keeps_workspace_checks(tmp_path):
     path=tmp_path/"source/a.wor"
     path.parent.mkdir()
     path.write_text('!Workspace\n!Version 700\n!Charset WindowsCyrillic\nLayout\nSet CoordSys Layout Units "in"\nCreate Frame (1,1) (3,4)\n')
-    assert "trusted" in call(tmp_path,False,kind_input="wor")["message"]
+    path.write_text(path.read_text()+'Run Application "other.mbx"\n')
+    assert "unsupported command" in call(tmp_path,False,kind_input="wor")["message"]
     assert not (tmp_path/"target").exists()
+
+def test_wor_legacy_arguments(tmp_path):
+    from system_core.cli import read_values
+    node=model.find_node(load_manifest(ROOT/"config/tool_manifest.yaml"),"mapinfo_export")
+    assert "trusted" not in {model.field_id(f) for f in node.fields}
+    preset=tmp_path/"params.json"
+    preset.write_text('{"trusted":true,"action":"export"}')
+    for args in [SimpleNamespace(params=preset,set=[]), SimpleNamespace(params=None,set=["trusted=true","action=export"])]:
+        assert read_values(args,node)=={"action":"export"}
 
 
 

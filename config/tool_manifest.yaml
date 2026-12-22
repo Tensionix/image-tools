@@ -3993,8 +3993,8 @@ operation_groups:
       - id: mapinfo_export
         title: "Workspaces and PNG"
         title_ru: "Рабочие наборы и PNG"
-        description: "Check the queue first. Export trusted classic MapInfo 15 layouts or process existing PNGs. Empty copy DPI inherits the sheet resolution."
-        description_ru: "Сначала проверь очередь. Экспортируй доверенные классические отчёты MapInfo 15 или обработай PNG. Пустое поле DPI копии сохраняет разрешение листа."
+        description: "Export classic MapInfo 15 layouts or process existing PNGs. Planning does not open MapInfo. Proof and export open the selected WOR files."
+        description_ru: "Экспорт классических отчётов MapInfo 15 и обработка PNG. План строится без запуска MapInfo. Превью и экспорт открывают выбранные WOR."
         service: "system_core.mapinfo.service:run"
         kind: "safe"
         fields:
@@ -4013,7 +4013,7 @@ operation_groups:
             group: "source"
             label: "Source mode"
             label_ru: "Источник данных"
-            default: "header"
+            default: "folders"
             options:
               - {"value":"header","label":"Source bar","label_ru":"Из поля источника"}
               - {"value":"files","label":"File list","label_ru":"Список путей"}
@@ -4082,21 +4082,12 @@ operation_groups:
             group: "run"
             label: "Action"
             label_ru: "Действие"
-            default: "plan"
+            default: "export"
             options:
               - {"value":"plan","label":"Check and list","label_ru":"Проверить и показать план"}
               - {"value":"proof","label":"Proof and crop picker","label_ru":"Превью и выбор областей"}
               - {"value":"export","label":"Export","label_ru":"Выполнить"}
             span: "full"
-          - id: "trusted"
-            type: "checkbox"
-            group: "run"
-            label: "I trust these workspaces and allow execution"
-            label_ru: "Доверяю этим WOR и разрешаю их запуск"
-            default: false
-            hint_ru: "Рабочие наборы содержат исполняемые команды MapBasic."
-            hint: "WOR files contain executable MapBasic statements."
-            visible_if: {"all":[{"field":"kind_input","equals":"wor"},{"field":"action","equals":["export","proof"]}]}
           - id: "resume"
             type: "checkbox"
             group: "run"
@@ -4122,8 +4113,9 @@ operation_groups:
             group: "parameters"
             label: "Line styles (*.pen)"
             label_ru: "Стили линий (*.pen)"
-            default: "auto"
+            default: "MAPINFOW_(MinEco_65).PEN"
             options:
+              - {"value":"MAPINFOW_(MinEco_65).PEN","label":"MinEco 65","label_ru":"MinEco 65"}
               - {"value":"auto","label":"Auto · from project","label_ru":"Авто · из проекта"}
               - {"value":"active","label":"Current MapInfo","label_ru":"Текущая MapInfo"}
             hint: "A different library temporarily replaces the profile PEN during export. Close MapInfo first."
@@ -4157,7 +4149,7 @@ operation_groups:
             group: "parameters"
             label: "Export mode"
             label_ru: "Режим экспорта"
-            default: "extended"
+            default: "native"
             options:
               - {"value":"native","label":"Standard MapInfo export (up to 20,000 px)","label_ru":"Штатный экспорт MapInfo (до 20 000 пикселей)"}
               - {"value":"extended","label":"Extended export with tile stitching","label_ru":"Расширенный экспорт со сшиванием фрагментов"}
@@ -4354,7 +4346,7 @@ operation_groups:
             group: "output"
             label: "PDF grouping"
             label_ru: "Сборка PDF"
-            default: "folders"
+            default: "files"
             options:
               - {"value":"folders","label":"By folder","label_ru":"По папкам"}
               - {"value":"files","label":"One per sheet","label_ru":"По одному на лист"}

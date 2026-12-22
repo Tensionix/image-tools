@@ -437,7 +437,7 @@ BUNDLED COMPONENTS
    Legal documents: L-d6b65e6c213a
 
 62. Pygments
-   Version: 2.21.0
+   Version: 2.21.1
    License: BSD-2-Clause
    Source type: site-packages
    Provider: not recorded
@@ -15451,7 +15451,7 @@ one at http://mozilla.org/MPL/2.0/.
 [L-ea74b9158f45] AUTHORS_1.txt
 SHA256: ea74b9158f4587191549080d5713701859bf6f7b61ce491020338128131847f3
 Components: Pygments
-Captured from: pygments-2.21.0/AUTHORS_1.txt
+Captured from: pygments-2.21.1/AUTHORS_1.txt
 --------------------------------------------------------------------------------
 Pygments is written and maintained by Georg Brandl <georg@python.org>.
 

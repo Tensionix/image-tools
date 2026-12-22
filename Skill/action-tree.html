@@ -369,7 +369,7 @@
       const operations = Object.fromEntries(sections.flatMap(section => section.actions.map(op => [op.id, op])));
 
       const guided = {
-        mapinfo_export: ["kind_input", "source_mode", "recursive", "separate", "export_dpi", "variants", "rect_unit", "rectangles_cm", "rectangles", "columns", "rows", "to", "bundle", "action", "trusted"],
+        mapinfo_export: ["kind_input", "source_mode", "recursive", "separate", "export_dpi", "variants", "rect_unit", "rectangles_cm", "rectangles", "columns", "rows", "to", "bundle", "action"],
         trim_border: ["safety_margin_mm"],
         smart_crop_white: ["safety_margin_mm"],
         split_half: ["mode", "orientation", "parts", "rows", "columns"],
@@ -1188,11 +1188,18 @@
             picker.append(option);
           }
           picker.value=values.pen;
-          picker.addEventListener("change",()=>{step.values.pen=picker.value;commit()});
+          const penHint=element("small","","«Авто · из проекта» подберёт стиль линий для каждого WOR по ProjectOptions.ini.");
+          penHint.style.cssText="grid-column:1/-1;color:var(--ap-muted)";
+          penHint.hidden=picker.value!==pen.default;
+          picker.addEventListener("change",()=>{
+            step.values.pen=picker.value;
+            penHint.hidden=picker.value!==pen.default;
+            commit();
+          });
           picker.style.flex="1 1 146px";
           controls.prepend(picker);
           bar.append(details,controls);
-          panel.append(bar,list);
+          panel.append(bar,list,penHint);
           const mode=available.find(f=>f.id==="export_mode");
           if(mode){
             function addChoices(line,field){

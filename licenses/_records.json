@@ -848,7 +848,7 @@
   },
   {
     "name": "Pygments",
-    "version": "2.21.0",
+    "version": "2.21.1",
     "license": "BSD-2-Clause",
     "source": "site-packages",
     "license_files": [

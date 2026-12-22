@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.20.2 — 2026-12-22
+
+- Default to MinEco 65, folder input, native adaptive export up to 20,000 pixels, and a separate screen PDF for each PNG. Run the queue by default and keep preview, planning and multi-page PDFs available.
+- Start MapInfo proof and export without a separate trust checkbox. Keep planning offline and continue checking unsupported workspace commands.
+- Accept the retired trusted option in existing MapInfo CLI commands and JSON presets.
+
 ## 3.20.1 — 2026-12-22
 
 - Restore lossless JPEG turns and mirroring for compatible JPEGs in the Full archive.
