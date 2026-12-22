@@ -59,8 +59,10 @@ Until `SOURCE` and `TARGET` are chosen, an operation reads `input\` and writes i
 - Each row has: choose a folder, for the source - choose one file, earlier paths, pin the path, open in Explorer.
 - `RESET` returns both paths to the folders of the program, `input\` and `output\`. The history of paths is cleared, the pinned ones stay, no file is touched.
 - `LIST` writes into the journal what lies in the source, with its subfolders.
-- `TO SOURCE` makes the result the source of the next operation: the source is cleared (into the Recycle Bin), then the contents of the target move into it.
-- `CLEAR` deletes the contents of the source, the target or both - into the Recycle Bin. The folders stay; before deleting, the window asks and names the paths.
+- `TO SOURCE` prepares the results for the next operation. **Use it only with working copies.** Once you confirm, the program deletes everything in the source folder, including subfolders and files that were never processed. It then moves everything from the target folder into the source folder, leaving the target folder empty. This command requires a folder as the source.
+- `CLEAR` deletes the contents of the source, the target or both. The folders themselves remain in place.
+
+**Check the paths in the confirmation dialog before deleting anything.** Both commands use the Recycle Bin when available. On drives without a Recycle Bin, deletion is permanent. If the files exceed the available space in the Recycle Bin, Windows may ask you to confirm permanent deletion separately.
 
 The program normally preserves the source folder structure in the target. Choose separate folders with neither inside the other, including through links. The **Trim → PDF per folder** preset writes all PDFs directly to the target. Only this preset allows the source's parent folder or drive root as the target.
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.20.3 — 2026-12-22
+
+- Clarify in both languages that TO SOURCE clears the entire source folder before moving the contents of the target into it. Explain when deletion can be permanent and recommend using working copies. No change to the command or its tooltip.
+
 ## 3.20.2 — 2026-12-22
 
 - Default to MinEco 65, folder input, native adaptive export up to 20,000 pixels, and a separate screen PDF for each PNG. Run the queue by default and keep preview, planning and multi-page PDFs available.

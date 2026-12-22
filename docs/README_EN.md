@@ -166,11 +166,19 @@ wheelhouse\   packages for offline install
 
 ### Source and Target
 
-**SOURCE** and **TARGET** are the two working paths, each with its history and
-its pins; SOURCE may be a single file. Under them: **RESET** returns both to the
-project `input` and `output` (the history is cleared, the pins stay, no file is
-touched); **LIST** writes into the journal what lies in SOURCE; **TO SOURCE**
-makes the result the source of the next operation; **CLEAR** deletes the
-contents of SOURCE, TARGET or both - into the Recycle Bin, after a question that
-names the paths. In Russian: **ИСТОЧНИК**, **НАЗНАЧЕНИЕ**, **СБРОСИТЬ**,
-**СПИСОК**, **В ИСТОЧНИК**, **ОЧИСТИТЬ**.
+**SOURCE** is the folder or file to process. **TARGET** is the output folder.
+Each field has its own history and pinned paths.
+
+Use **TO SOURCE** only with working copies. Once you confirm, the program
+**deletes everything in the source folder**, including subfolders, then moves
+everything from the target folder into the source folder. The target folder
+is left empty. This command requires a folder as the source.
+
+- **RESET** restores the `input` and `output` paths and clears the history. It keeps pinned paths and files.
+- **LIST** writes the contents of the source to the log.
+- **CLEAR** deletes the contents of one or both selected folders.
+
+Check the paths in the confirmation dialog before deleting anything. Files go
+to the Recycle Bin when available. On drives without a Recycle Bin, deletion is permanent.
+
+Russian labels are **ИСТОЧНИК**, **НАЗНАЧЕНИЕ**, **В ИСТОЧНИК**, **СБРОСИТЬ**, **СПИСОК**, **ОЧИСТИТЬ**.
