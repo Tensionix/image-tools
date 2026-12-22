@@ -5,17 +5,18 @@
   <a href="https://audion.dev/downloads/image-tools"><img alt="Windows" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0b6db8?style=flat-square&logo=windows&logoColor=white"></a>
   <a href="https://github.com/Tensionix/image-tools/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/Tensionix/image-tools?style=flat-square&label=release&color=2a7488"></a>
   <a href="https://github.com/Tensionix/image-tools/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/Tensionix/image-tools/total?style=flat-square&label=downloads&color=5fd08a"></a>
-  <a href="https://github.com/Tensionix/image-tools/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/github/license/Tensionix/image-tools?style=flat-square&color=5fd08a&logo=apache&logoColor=white&cacheSeconds=3600"></a>
+  <a href="https://github.com/Tensionix/image-tools/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/badge/license-AGPL--3.0--only-5fd08a?style=flat-square&color=5fd08a&cacheSeconds=3600"></a>
 </p>
 
-**Version 3.8.2** · 2026-12-16 · 203.5 MB
+**Version 3.20.0** · 2026-12-22 · 203.7 MB
 
-- [Direct download](https://audion.dev/get/image-tools/3.8.2/Audion_Image_Tools_v3.8.2_Full.zip) — unmetered, no rate limits
+- [Direct download](https://dl.audion.dev/image-tools/3.20.0/Audion_Image_Tools_v3.20.0_Full.zip) — unmetered, no rate limits
 - [Project page](https://audion.dev/downloads/image-tools) — every version and how to install
+- [GitHub release](https://github.com/Tensionix/image-tools/releases/tag/v3.20.0)
 
 <p align="center"><img src="docs/screenshot.png" alt="The program window" width="560"></p>
 
-`SHA-256: b1790cf9196b33576b5ec017f29cba3ee381f727c9ad4e5fa140e2abd0b8e0a7`
+`SHA-256: 495c5e91a66d7874c818a35c25cb8fd7871d8fd757525699105f41e9c3452b71`
 
 ---
 
