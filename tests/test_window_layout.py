@@ -35,7 +35,7 @@ def test_a_gap_in_the_layout_is_named() -> None:
 def test_the_sections_are_the_ten_in_navigation_order() -> None:
     layout, _operations = _both()
     told = window_layout.describe(layout)
-    assert [section["id"] for section in told["sections"]] == ["convert", "pdf", "mapinfo", "crop", "cut", "size", "dpi", "color", "photo_sheet", "sheets"]
+    assert [section["id"] for section in told["sections"]] == ["convert", "pdf", "mapinfo", "cad", "crop", "cut", "size", "dpi", "color", "photo_sheet", "sheets"]
     by_id = {section["id"]: section for section in told["sections"]}
     # Crop has its own section. Image and frame splitting are on Transform.
     assert by_id["crop"]["title_ru"] == "ТРАНСФОРМАЦИЯ"

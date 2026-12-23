@@ -36,6 +36,10 @@ public sealed class Settings
     /// <summary>The Target the window opens with; "" - `output` of the program.</summary>
     public string TargetFolder { get; set; } = "";
 
+    // Empty follows the application if its portable folder moves.
+    public string TrueViewFolder { get; set; } = "";
+    public string TrueViewExecutable { get; set; } = "";
+
     /// <summary>The Source the window opens with, a folder or one file; "" - `input` of the program.</summary>
     public string SourceFolder { get; set; } = "";
 
@@ -68,6 +72,8 @@ public sealed class Settings
         found.UiFont ??= "";
         found.LogFont ??= "";
         found.TargetFolder ??= "";
+        found.TrueViewFolder ??= "";
+        found.TrueViewExecutable ??= "";
         found.SourceFolder ??= "";
         found.UiShift = Math.Clamp(Math.Round(found.UiShift * 2) / 2, -1, 2);
         if (!(found.LogSize >= 9 && found.LogSize <= 14)) found.LogSize = UsualLogSize;

@@ -60,6 +60,13 @@ public static class Door
     /// <summary>The stop signal: the file appears - the operation stops at its next safe point.</summary>
     public static string StopFile => Path.Combine(Paths.Session, "stop.flag");
 
+    public static Launch TrueView(string folder, string cancelFile, string? archive) => new()
+    {
+        Exe = Paths.Python,
+        Args = Head.Concat(new[] { "trueview-download", "--target", folder, "--cancel-file", cancelFile })
+            .Concat(archive == null ? Array.Empty<string>() : new[] { "--archive", archive }).ToList()
+    };
+
     /// <summary>
     /// A word of a line as a console reads it back: quoted when it holds a space or a sign a
     /// console treats as its own; a backslash before a quote is doubled, or a path that ends in

@@ -95,6 +95,7 @@ sections:
       - {op: images_to_pdf, icon: file-input}
       - {op: trim_folders_pdf, icon: square-dashed}
       - {op: pdf_export, icon: file-output}
+      - {op: pdf_rasterize, icon: file-image}
       - {op: pdf_extract, icon: file-image}
       - {op: pdf_rotate_pages, icon: rotate-cw}
       - {op: pdf_merge, icon: combine}
@@ -116,6 +117,15 @@ sections:
     icon: layers
     images:
       - {op: mapinfo_export, icon: file-stack}
+
+  - id: cad
+    title: "CAD"
+    title_ru: "CAD"
+    about: "DWG sheets and PDF"
+    about_ru: "Листы DWG и PDF"
+    icon: frame
+    images:
+      - {op: cad_export, icon: ruler-dimension-line}
 
   - id: crop
     title: "TRANSFORM"

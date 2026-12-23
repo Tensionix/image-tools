@@ -10,20 +10,24 @@ namespace AudionImageTools.Core;
 
 internal static class PathDialogs
 {
-    internal static async Task<string?> OpenFolder(IStorageProvider storage, string title, string? current)
+    internal static async Task<IStorageFolder?> StartFolder(IStorageProvider storage, string? current)
     {
-        IStorageFolder? start = null;
         try
         {
             var directory = await Task.Run(() => Directory.Exists(current) ? current : Path.GetDirectoryName(current));
-            if (!string.IsNullOrEmpty(directory)) start = await storage.TryGetFolderFromPathAsync(directory);
+            if (!string.IsNullOrEmpty(directory)) return await storage.TryGetFolderFromPathAsync(directory);
         }
         catch { }
+        return null;
+    }
+
+    internal static async Task<string?> OpenFolder(IStorageProvider storage, string title, string? current)
+    {
         var picked = await storage.OpenFolderPickerAsync(new FolderPickerOpenOptions
         {
             Title = title,
             AllowMultiple = false,
-            SuggestedStartLocation = start,
+            SuggestedStartLocation = await StartFolder(storage, current),
         });
         return picked.Count == 0 ? null : picked[0].TryGetLocalPath();
     }

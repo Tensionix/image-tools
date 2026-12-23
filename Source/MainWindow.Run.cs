@@ -335,6 +335,17 @@ public partial class MainWindow
             Door.AskToStop();
             _runner.StopForClose();
         }
+        if (_mediaRunner.Running)
+        {
+            if (e.CloseReason == WindowCloseReason.WindowClosing)
+            {
+                e.Cancel = true;
+                _closeAfterMedia = true;
+                CancelMedia();
+                return;
+            }
+            _mediaRunner.StopForClose();
+        }
         SaveWindow();
         if (!_runner.Running) Paths.DropSession();
     }

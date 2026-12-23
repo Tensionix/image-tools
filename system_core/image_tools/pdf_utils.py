@@ -44,6 +44,35 @@ def _unique_path(path: Path) -> Path:
     raise RuntimeError(f'Could not allocate a unique output path for {path.name}')
 
 
+def _render_page(page, dpi: int, tile: int = 8192) -> Image.Image:
+    """Keep MuPDF transparency buffers bounded even on large CAD sheets."""
+    matrix = fitz.Matrix(dpi / 72, dpi / 72)
+    bounds = (page.rect * matrix).irect
+    # Building the RGB canvas directly bypasses Pillow's normal decoder guard.
+    pixels = bounds.width * bounds.height
+    if Image.MAX_IMAGE_PIXELS is not None and pixels > 2 * Image.MAX_IMAGE_PIXELS:
+        raise Image.DecompressionBombError(f'PDF page too large to render: {pixels} pixels')
+    if max(bounds.width, bounds.height) <= tile:
+        pix = page.get_pixmap(dpi=dpi, alpha=False)
+        return Image.frombytes('RGB', (pix.width, pix.height), pix.samples)
+
+    display = page.get_displaylist()
+    result = Image.new('RGB', (bounds.width, bounds.height))
+    for y in range(bounds.y0, bounds.y1, tile):
+        for x in range(bounds.x0, bounds.x1, tile):
+            right, bottom = min(x + tile, bounds.x1), min(y + tile, bounds.y1)
+            # Overlap antialiased edges, then paste only the exact pixel rectangle.
+            clip = fitz.Rect(x - 4, y - 4, right + 4, bottom + 4) * ~matrix
+            pix = display.get_pixmap(matrix=matrix, clip=clip, alpha=False)
+            if not fitz.IRect(pix.irect).contains(fitz.IRect(x, y, right, bottom)):
+                raise RuntimeError('Incomplete PDF render tile')
+            block = Image.frombytes('RGB', (pix.width, pix.height), pix.samples)
+            result.paste(block.crop((x - pix.x, y - pix.y, right - pix.x, bottom - pix.y)),
+                         (x - bounds.x0, y - bounds.y0))
+            del block, pix
+    return result
+
+
 def rasterize_pdf_to_images(
     input_path: Path,
     output_dir: Path,
@@ -60,9 +89,7 @@ def rasterize_pdf_to_images(
         stem = input_path.stem
         total_pages = len(doc)
         for idx, page in enumerate(doc, start=1):
-            pix = page.get_pixmap(dpi=dpi, alpha=False)
-            image = Image.open(io.BytesIO(pix.tobytes('png')))
-            image.load()
+            image = _render_page(page, dpi)
             target = output_dir / _page_stem(stem, idx, total_pages)
             out = save_image(
                 image,
@@ -101,9 +128,7 @@ def normalize_pdf_to_pdf(
         with fitz.open(str(input_path)) as doc:
             stem = input_path.stem
             for idx, page in enumerate(doc, start=1):
-                pix = page.get_pixmap(dpi=dpi, alpha=False)
-                image = Image.open(io.BytesIO(pix.tobytes('png')))
-                image.load()
+                image = _render_page(page, dpi)
                 normalized = normalize_profile(
                     image,
                     target_profile,

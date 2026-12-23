@@ -8,15 +8,14 @@
   <a href="https://github.com/Tensionix/image-tools/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/badge/license-AGPL--3.0--only-5fd08a?style=flat-square&color=5fd08a&cacheSeconds=3600"></a>
 </p>
 
-**Version 3.29.0** · 2026-12-23 · 75.5 MB
+**Version 3.29.0** · 2026-12-23 · 205.8 MB
 
-- [Direct download](https://dl.audion.dev/image-tools/3.29.0/Audion_Image_Tools_v3.29.0.zip) — unmetered, no rate limits
+- [Direct download](https://audion.dev/get/image-tools/3.29.0/Audion_Image_Tools_v3.29.0_Full.zip) — unmetered, no rate limits
 - [Project page](https://audion.dev/downloads/image-tools) — every version and how to install
-- [GitHub release](https://github.com/Tensionix/image-tools/releases/tag/v3.29.0)
 
 <p align="center"><img src="docs/screenshot.png" alt="The program window" width="560"></p>
 
-`SHA-256: 72a6f923bfd0791fce3e5a0f0866711ce991391ecb6fc0e05e25503a2ebf5798`
+`SHA-256: b54a6bc6b828f034fda15cfc7ddb0ede3307e2114cc573e8645e4c435495cdcc`
 
 ---
 
@@ -42,6 +41,8 @@ An **Audion** tool, published by [Tensionix](https://github.com/Tensionix).
 
 A portable toolkit for images: conversion, colour, sizing, cropping, watermarks,
 tiling, contact sheets - and PDF pages and the pictures inside DOCX, PPTX and PDF.
+
+**CAD** publishes DWG layouts to vector PDF with or without layers, PNG, TIFF, JPG and lossless raster PDF using DWG TrueView. Each PDF type can form one volume across drawings. Existing PDFs can be rasterized without Autodesk.
 
 ## Why It Exists
 

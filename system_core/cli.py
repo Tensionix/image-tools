@@ -457,7 +457,7 @@ def command_run(args: argparse.Namespace) -> int:
     try:
         given = read_values(args, node)
         # An explicit --source alone still selects the source bar in older CLI commands.
-        if node.id == "mapinfo_export" and args.source and not {"source_mode", "folders", "files"} & given.keys():
+        if node.id in {"mapinfo_export", "cad_export"} and args.source and not {"source_mode", "folders", "files"} & given.keys():
             given["source_mode"] = "header"
         source = workbench_path(args.source, paths.input, paths.root)
         target = workbench_path(args.target, paths.output, paths.root)
@@ -732,8 +732,28 @@ def build_parser() -> argparse.ArgumentParser:
     sheets.add_argument("--dpi", type=int, default=300)
     sheets.set_defaults(func=command_pdf_sheets)
 
+    media = commands.add_parser("trueview-download", help="Download Autodesk DWG TrueView 2025 EN x64 without installing")
+    media.add_argument("--target", default="", help="Destination folder (default: Autodesk DWG TrueView 2025 beside the program)")
+    media.add_argument("--cancel-file")
+    media.add_argument("--archive", help="Extract only DWGTrueView.exe from your own portable ZIP, offline")
+    media.set_defaults(func=command_trueview_download)
+    runtime = commands.add_parser("trueview-runtime", help="Check .NET Desktop Runtime 8 x64 for TrueView")
+    runtime.add_argument("--install", action="store_true", help="Install the missing runtime via WinGet")
+    runtime.set_defaults(func=command_trueview_runtime)
     commands.add_parser("version", help="The version number").set_defaults(func=command_version)
     return parser
+
+
+def command_trueview_runtime(args: argparse.Namespace) -> int:
+    from system_core import trueview
+    status = trueview.runtime_status(args.install)
+    print(json.dumps(status, ensure_ascii=False))
+    return 0 if status["version"] or not args.install else 1
+
+
+def command_trueview_download(args: argparse.Namespace) -> int:
+    from system_core import trueview
+    return trueview.command(args, ROOT)
 
 
 def main(argv: list[str] | None = None) -> int:

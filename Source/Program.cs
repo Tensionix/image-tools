@@ -15,6 +15,7 @@ class Program
     [STAThread]
     public static int Main(string[] args)
     {
+        if (args.Length > 0 && Is(args[0], "--cad-read")) return Core.CadReader.Run(args);
         if (args.Length > 0 && Is(args[0], "--pick-path"))
         {
             if (args.Length != 4 || !Core.FolderPickerRequest.Supports(args[1]) || string.IsNullOrWhiteSpace(args[3])) return 2;

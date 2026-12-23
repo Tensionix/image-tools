@@ -179,7 +179,7 @@ public sealed partial class Form
                 {
                     var scale = new TextBlock { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 4),
                         VerticalAlignment = VerticalAlignment.Center,
-                        Text = Lang.T("Единым листом · 300 → 200 → 150 → 125 → 100 DPI") };
+                        Text = Lang.T("300 → 200 → 150 → 125 → 100 DPI · при необходимости до 50 DPI") };
                     ToolTip.SetTip(scale, policy.Options.First(o => o.Key == "adaptive").Tip);
                     line.Children.Add(scale);
                 }

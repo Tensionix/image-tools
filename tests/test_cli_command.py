@@ -112,20 +112,22 @@ def test_describe_tells_the_whole_manifest(stand: Path) -> None:
     done = cli(stand, "describe")
     assert done.returncode == 0
     told = json.loads(done.stdout)
-    assert told["operations"] == 60 and told["language"] == "en"
+    assert told["operations"] == 62 and told["language"] == "en"
     assert told["version"] == json.loads((PROJECT / "config" / "version.json").read_text(encoding="utf-8"))["version"]
     size = next(node for node in told["nodes"] if node["id"] == "size")
     first = size["children"][0]
     routes = {field["id"]: field["route"] for field in first["fields"]}
     assert routes["input_path"] == "source" and routes["output_path"] == "target" and routes["scale_mode"] == ""
     assert cli(stand, "version").stdout.strip() == told["version"]
-    # The layout of the window comes with it: ten sections, the service of the header.
+    # The layout of the window comes with it, including the service of the header.
     layout = told["layout"]
     pdf = next(section for section in layout["sections"] if section["id"] == "pdf")
     preset = next(op for page in pdf["pages"] for op in page["operations"] if op["id"] == "trim_folders_pdf")
+    raster = next(op for page in pdf["pages"] for op in page["operations"] if op["id"] == "pdf_rasterize")
+    assert not raster["direct"]
     assert not preset["direct"] and not preset["fields"]
     assert [effect["text_ru"] for effect in preset["effects"]] == ["Без потерь", "Берём исходный DPI", "По PDF на папку"]
-    assert len(layout["sections"]) == 10 and [node["id"] for node in layout["service"]] == ["formats", "info", "doctor"]
+    assert len(layout["sections"]) == 11 and [node["id"] for node in layout["service"]] == ["formats", "info", "doctor"]
     # A page is an operation with its form; the Source and the Target are not fields of a form.
     page = next(section for section in layout["sections"] if section["id"] == "size")["pages"][0]
     form = page["operations"][0]

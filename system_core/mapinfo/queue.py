@@ -19,6 +19,7 @@ class Sheet:
     subdir: Path
     layout: int
     stem: str
+    title: str = ""
 
 
 @dataclass(frozen=True)
@@ -113,13 +114,23 @@ def unique(name, taken):
     return candidate
 
 
-def collect(p, inspect, check=lambda: None):
+def report_name(stem, number, count, title):
+    if count == 1:
+        return stem
+    label = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "_", title).strip(" .")
+    if not label:
+        label = f"Отчёт {number:02}"
+    return f"{stem[:180]}_{label[:max(40, 229-len(stem))].rstrip(' .')}"
+
+
+def collect(p, inspect, check=lambda: None, layout_title=None):
     suffix = ".png" if p["kind_input"] == "png" else ".wor"
     mode = p["source_mode"]
     entries = paths(p.get("files" if mode == "files" else "folders"), p["input_path"],
                     mode, suffix, Path(p["output_path"]))
     groups, used, seen, queue = {}, set(), set(), []
-    requested = numbers(p.get("layouts"))
+    all_layouts = suffix == ".wor" and p.get("all_layouts", False)
+    requested = numbers(p.get("layouts")) if suffix == ".wor" and not all_layouts else []
     for entry in entries:
         root = entry if entry.is_dir() else entry.parent
         if root not in groups:
@@ -135,13 +146,14 @@ def collect(p, inspect, check=lambda: None):
                 continue
             seen.add(key)
             count = inspect(path)
-            indexes = requested or range(1, count + 1)
+            indexes = range(1, count + 1) if all_layouts else (requested or [1])
             for index in indexes:
                 if index > count:
                     raise ValueError(f"{path}: layout {index} does not exist ({count} found)")
-                name = path.stem + (f"_{index:02}" if count > 1 else "")
-                queue.append(Sheet(path, root, groups[root], path.parent.relative_to(root), index, name))
-    selected = numbers(p.get("order"))
+                title = layout_title(path, index) if layout_title and suffix == ".wor" else ""
+                name = report_name(path.stem, index, count, title)
+                queue.append(Sheet(path, root, groups[root], path.parent.relative_to(root), index, name, title))
+    selected = [] if all_layouts else numbers(p.get("order"))
     if selected and max(selected) > len(queue):
         raise ValueError(f"Only {len(queue)} sheets available")
     if not queue:

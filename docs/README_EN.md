@@ -19,6 +19,8 @@
 A portable toolkit for images: conversion, colour, sizing, cropping, watermarks,
 tiling, contact sheets - and PDF pages and the pictures inside DOCX, PPTX and PDF.
 
+**CAD** publishes DWG layouts to vector PDF with or without layers, PNG, TIFF, JPG and lossless raster PDF using DWG TrueView. Each PDF type can form one volume across drawings. Existing PDFs can be rasterized without Autodesk.
+
 ## Why It Exists
 
 Working with images splits into two different jobs, and confusing them is

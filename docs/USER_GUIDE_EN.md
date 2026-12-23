@@ -12,6 +12,8 @@
 - [Main Folders](#main-folders)
 - [The Console Command](#the-console-command)
 - [Before Release](#before-release)
+- [PDF · Create raster PDF](#pdf--create-raster-pdf)
+- [CAD · DWG TrueView](#cad--dwg-trueview)
 - [MapInfo](#mapinfo)
 
 This is the English companion to `USER_GUIDE_RU.md`.
@@ -251,7 +253,107 @@ cleanup_project.cmd
 
 It asks `Y/N/Q`. `Y` clears working results, the portable environment, wheelhouse, downloaded archives, caches and temporary files. The window `App\`, the source scripts, folders, documentation, licenses and settings stay.
 
+## PDF · Create raster PDF
+
+Choose a PDF or folder and a separate destination. Select 150, 200 (default), 300 or 600 DPI. Autodesk is optional. The operation renders default visibility into lossless RGB while retaining paper dimensions, margins, rotation and page order. Hidden layers stay hidden. Text becomes pixels and file size can increase. Signed and encrypted PDFs are refused. Existing files are protected.
+
+## CAD · DWG TrueView
+
+Open **CAD** to the right of **MapInfo**. Choose the source bar, a list of DWG files or folders. Paste one path per line from Explorer with Ctrl+V. Quoted paths work. Folder mode searches subfolders and groups results by source folder by default. Use a separate output folder.
+
+**Show plan** reads layouts locally without starting TrueView. Review the selected sheets, dimensions and the JSON report for skipped items. **Framed sheets** uses a heuristic based on borders, title blocks, viewports and inserts. Use **All layouts** or **By name** to override selection. Enter one exact name per line in output order. Model space is excluded.
+
+**Export** defaults to vector PDF without layer controls. Select any combination of output formats. The PDF, PDF_LAYERS, PNG, TIFF, JPG and RASTER_PDF directories keep them separate.
+
+- **Vector PDF without layers** keeps the vector geometry supported by TrueView. Embedded images can remain raster.
+- **PDF with layers** requests layer controls from TrueView. With other formats it needs a second publishing pass. Missing layer data triggers an error.
+- Selecting PNG, lossless TIFF, JPG or **Lossless raster PDF** reveals the shared raster resolution. Choose 150, 200, 300 (default), 400 or 600 DPI. JPG has a separate quality setting.
+- Raster PDF stores the rendered page without additional compression loss. Text and lines become pixels. Higher DPI needs more memory.
+
+The default is one file per sheet. One sheet takes the DWG name. Multiple sheets take their layout names in a drawing folder. **Per DWG** creates one multipage document per selected PDF format. **One volume per PDF format** collects all drawings in file and layout order into Collection.pdf under each PDF format directory. A failed drawing blocks the volume. PNG, TIFF and JPG remain individual images. Existing output files are protected.
+
+Check text and symbols when skipping missing SHX files. Review warnings for unavailable references, paper size changes and any TrueView dialogs. Check the scale before printing.
+
+```cmd
+image_cli.cmd run --operation cad_export --source "D:\DWG" --target "D:\Export" --set to=pdf,png,jpg --set raster_dpi=300
+```
+
+### Viewer selection
+
+In **SETTINGS → CAD · DWG TrueView**, paste the program path on the left or click
+**Choose TrueView…** on the right. Select **dwgviewr.exe** for an installed copy
+or **DWGTrueView.exe** for a portable copy. Any folder name works.
+Hover over the field to see the full path.
+
+Image Tools remembers the path and reads the version from the EXE without running it.
+The badge does not verify authenticity. Choose the file again if it moves.
+Cancel keeps your previous path. Clear the field and reopen SETTINGS to restore automatic detection.
+
+With no saved path, Image Tools first looks for **DWGTrueView.exe** in **Autodesk DWG TrueView 2025**
+beside the Image Tools folder. When a portable copy is found, the field shows its full path and
+the badge shows its version. You can move both folders together. If no portable copy is found,
+Image Tools checks Windows for installed versions.
+
+**Find in Windows** repeats the search in the registry and Autodesk folders.
+Click a result to select its version and path. Your current choice is kept until you select another.
+
+### DWG TrueView 2025 · .NET check
+
+**Check .NET** looks for the system .NET Desktop Runtime 8 x64.
+If it is missing and WinGet is available, select **Install via WinGet**.
+Windows may ask for administrator rights. Check again after installation.
+Use `image_cli.cmd trueview-runtime` to check from the console and
+`image_cli.cmd trueview-runtime --install` to install the missing runtime.
+This check does not cover Autodesk resources or SHX fonts.
+
+### DWG TrueView 2025 · Download
+
+Enter a folder or browse for one in the separate download card.
+Leave the field empty to use **Autodesk DWG TrueView 2025** beside the Image Tools folder.
+The download folder is independent of the executable path.
+
+- **Download from Autodesk** retrieves both files (EXE and 7z) for Windows x64 in English.
+  Image Tools checks their formats and the EXE signature before saving the pair. Setup does not start.
+- **Autodesk website** opens the viewer page. If Autodesk returns HTTP 403, check which versions
+  are available on that page. It may no longer offer the 2025 release.
+- **Use your ZIP…** extracts only **DWGTrueView.exe** from the root of your own archive.
+  Only use a trusted archive. Image Tools does not verify its publisher, extract other files
+  or run the executable.
+
+Existing files are preserved. Choose a different folder if a name is already in use.
+Use **STOP** to cancel. **Open folder** becomes available after a successful transfer.
+TrueView is not bundled with Image Tools.
+
+To download into a custom folder from the command line, run
+
+    image_cli.cmd trueview-download --target "D:\Install\TrueView 2025"
+
+Omit --target to use the default folder. For a local ZIP add --archive "D:\Install\TrueView.zip".
+
 ## MapInfo
+
+### Multiple layouts in a WOR
+
+**All layouts in each WOR** is off by default. An empty layout selection exports the first layout of each workspace. Enter numbers such as `1, 3` to select specific layouts.
+
+Turn the switch on to export all layouts in workspace order, including test layouts. The layout number and queue order fields are hidden. Choose fixed DPI for the same resolution throughout the project. The default creates one file per layout in each selected format. PDF grouping is independent.
+
+Single-layout files keep the workspace name. Other files use `Workspace_Layout title`. Missing titles use the layout number. Invalid filename characters are replaced and duplicate names get a suffix. Review the plan before publishing.
+
+```cmd
+image_cli.cmd run --operation mapinfo_export --source "D:\WOR" --target "D:\Export" --set all_layouts=true --set native_dpi_mode=fixed --set native_dpi=300 --set to=pdf_screen,png
+```
+
+#### Asking in chat
+
+With the Image Tools skill enabled, type a request directly in chat. Replace the sample paths with your own.
+
+- “Count all layouts in each WOR under D:\WOR, including subfolders. Give me a breakdown by file and a total. Skip the export.”
+- “Export every layout in every WOR in D:\WOR. Save a separate screen PDF and PNG for each layout in D:\Export.”
+- “Export all villages in D:\WOR\Zoning.wor as separate print PDFs to D:\Export.”
+- “Export every route section in D:\WOR\Power.wor as PNG to D:\Export. Use a fixed 150 DPI for every sheet.”
+
+“All WOR files” selects the first layout in each file by default. Ask for “all layouts in every WOR” to include every sheet.
 
 ### Choosing a WOR export mode
 
@@ -260,7 +362,7 @@ Open **MapInfo → Workspaces and PNG**. Use classic MapInfo 15 WOR reports with
 1. Folder list is selected by default. Paste folder paths from Explorer, one per line, or switch to File list for specific files. Include subfolders only when needed. Keep each job in its own output folder outside the input tree. Preview and export open the selected WOR files without a separate confirmation. These files can contain MapBasic commands.
 2. Check the list, select the reports and layout numbers, and arrange them in output order. Export is selected by default. Choose **Plan** for an optional review before exporting.
 3. Choose **Extended export with stitching** for large sheets at a specific DPI. **Auto** keeps the requested DPI and splits large reports into tiles up to 19,500 pixels per side. You can also force whole sheets or tiles.
-4. **Standard MapInfo export** with **Adaptive** DPI is the default. It produces a single image per report. **Adaptive** tries 300, 200, 150, 125 and 100 DPI in order. With A4 margins, neither dimension may exceed 20,000 pixels. After a memory failure or crash it retries the sheet at a lower setting within 240 megapixels. Switch to extended mode if none fits.
+4. **Standard MapInfo export** with **Adaptive** DPI is the default. It produces a single image per report. **Adaptive** tries 300, 200, 150, 125 and 100 DPI in order. The upper limit is 300 DPI even for small layouts. The export window includes the last full page of the zero-margin A4 grid. If either side still exceeds 20,000 pixels at 100 DPI, the engine picks the highest fitting integer from 99 down to 50 DPI. After a memory failure or crash it retries the sheet at a lower setting within 240 megapixels. Switch to extended mode if none fits.
 5. For uniform resolution, choose **Fixed** in standard mode. Start at 150 DPI, select another preset or enter 50–1200 DPI. A single oversized sheet blocks the queue. Memory failures stop the job without silently reducing the resolution.
 6. Preview a proof, check the frame, legend and scale, then export. The crop picker applies the same coordinates to the selected sheets. Wait until the log confirms all source PNGs are complete before editing inputs.
 

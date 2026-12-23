@@ -9,763 +9,770 @@ Repeated legal texts are included once and referenced by document ID.
 
 BUNDLED COMPONENTS
 --------------------------------------------------------------------------------
-1. Audion launcher
+1. ACadSharp
+   Version: 3.8.67
+   License: MIT
+   Source type: dotnet-package
+   Provider: DomCr
+   Legal documents: L-ed3c18a10587
+
+2. Audion launcher
    Version: bundled
    License: Audion own code
    Source type: audion-first-party
    Provider: not recorded
    Legal documents: L-f9aa24d322c0
 
-2. Avalonia
+3. Avalonia
    Version: 12.1.4
    License: MIT
    Source type: dotnet-package
    Provider: Avalonia Team
    Legal documents: L-17d462d275b1
 
-3. Avalonia.Angle.Windows.Natives
+4. Avalonia.Angle.Windows.Natives
    Version: 2.1.27548.20260419
    License: BSD-3-Clause
    Source type: dotnet-package
    Provider: Avalonia Team
    Legal documents: L-bf4da21bd20b
 
-4. Avalonia.Desktop
+5. Avalonia.Desktop
    Version: 12.1.4
    License: MIT
    Source type: dotnet-package
    Provider: Avalonia Team
    Legal documents: L-17d462d275b1
 
-5. Avalonia.Fonts.Inter
+6. Avalonia.Fonts.Inter
    Version: 12.1.4
    License: MIT
    Source type: dotnet-package
    Provider: Avalonia Team
    Legal documents: L-17d462d275b1
 
-6. Avalonia.FreeDesktop
+7. Avalonia.FreeDesktop
    Version: 12.1.4
    License: MIT
    Source type: dotnet-package
    Provider: Avalonia Team
    Legal documents: L-17d462d275b1
 
-7. Avalonia.FreeDesktop.AtSpi
+8. Avalonia.FreeDesktop.AtSpi
    Version: 12.1.4
    License: MIT
    Source type: dotnet-package
    Provider: Avalonia Team
    Legal documents: L-17d462d275b1
 
-8. Avalonia.HarfBuzz
+9. Avalonia.HarfBuzz
    Version: 12.1.4
    License: MIT
    Source type: dotnet-package
    Provider: Avalonia Team
    Legal documents: L-17d462d275b1
 
-9. Avalonia.Native
+10. Avalonia.Native
    Version: 12.1.4
    License: MIT
    Source type: dotnet-package
    Provider: Avalonia Team
    Legal documents: L-17d462d275b1
 
-10. Avalonia.Remote.Protocol
+11. Avalonia.Remote.Protocol
    Version: 12.1.4
    License: MIT
    Source type: dotnet-package
    Provider: Avalonia Team
    Legal documents: L-17d462d275b1
 
-11. Avalonia.Skia
+12. Avalonia.Skia
    Version: 12.1.4
    License: MIT
    Source type: dotnet-package
    Provider: Avalonia Team
    Legal documents: L-17d462d275b1
 
-12. Avalonia.Themes.Fluent
+13. Avalonia.Themes.Fluent
    Version: 12.1.4
    License: MIT
    Source type: dotnet-package
    Provider: Avalonia Team
    Legal documents: L-17d462d275b1
 
-13. Avalonia.Win32
+14. Avalonia.Win32
    Version: 12.1.4
    License: MIT
    Source type: dotnet-package
    Provider: Avalonia Team
    Legal documents: L-17d462d275b1
 
-14. Avalonia.X11
+15. Avalonia.X11
    Version: 12.1.4
    License: MIT
    Source type: dotnet-package
    Provider: Avalonia Team
    Legal documents: L-17d462d275b1
 
-15. build
+16. build
    Version: 1.6.1
    License: MIT
    Source type: site-packages
    Provider: not recorded
    Legal documents: L-aaf9a29ca590
 
-16. click
+17. click
    Version: 8.5.1
    License: BSD-3-Clause
    Source type: site-packages
    Provider: not recorded
    Legal documents: L-9a8ad106a394
 
-17. colorama
+18. colorama
    Version: 0.4.6
    License: License :: OSI Approved :: BSD License
    Source type: site-packages
    Provider: not recorded
    Legal documents: L-cac35c02686e
 
-18. HarfBuzzSharp
+19. HarfBuzzSharp
    Version: 8.3.1.3
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-4319f2fc2c63
 
-19. HarfBuzzSharp.NativeAssets.Win32
+20. HarfBuzzSharp.NativeAssets.Win32
    Version: 8.3.1.3
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-4319f2fc2c63, L-eb2375b37d75
 
-20. Humanizer.Core
+21. Humanizer.Core
    Version: 2.14.1
    License: MIT
    Source type: dotnet-package
    Provider: Mehdi Khalili, Claire Novotny
    Legal documents: L-1b57d7a9abb6
 
-21. img2pdf
+22. img2pdf
    Version: 0.6.3
    License: License :: OSI Approved :: GNU Lesser General Public License v3 (LGPLv3)
    Source type: site-packages
    Provider: not recorded
    Legal documents: L-6557adc4bc1d, L-605e9047a563 (supplied)
 
-22. iniconfig
+23. iniconfig
    Version: 2.3.1
    License: MIT
    Source type: site-packages
    Provider: not recorded
    Legal documents: L-3409fa91f7ac
 
-23. Inter
+24. Inter
    Version: 3.019
    License: OFL-1.1
    Source type: embedded-asset
    Provider: The Inter Project Authors
    Legal documents: L-5cfd4b1a4302
 
-24. JetBrains Mono
+25. JetBrains Mono
    Version: 2.211
    License: OFL-1.1
    Source type: embedded-asset
    Provider: The JetBrains Mono Project Authors
    Legal documents: L-c1ab7c666206
 
-25. Json.More.Net
+26. Json.More.Net
    Version: 2.1.1
    License: MIT
    Source type: dotnet-package
    Provider: Greg Dennis
    Legal documents: L-baebca030909
 
-26. JsonPointer.Net
+27. JsonPointer.Net
    Version: 5.3.1
    License: MIT
    Source type: dotnet-package
    Provider: Greg Dennis
    Legal documents: L-baebca030909
 
-27. JsonSchema.Net
+28. JsonSchema.Net
    Version: 7.4.0
    License: MIT
    Source type: dotnet-package
    Provider: Greg Dennis
    Legal documents: L-baebca030909
 
-28. lxml
+29. lxml
    Version: 6.2.1
    License: BSD-3-Clause
    Source type: site-packages
    Provider: not recorded
    Legal documents: L-8fc2b5681335, L-388fa99f3bde
 
-29. Markdig.Signed
+30. Markdig.Signed
    Version: 0.44.0
    License: BSD-2-Clause
    Source type: dotnet-package
    Provider: Alexandre Mutel
    Legal documents: L-9606385fa9e0
 
-30. MicroCom.Runtime
+31. MicroCom.Runtime
    Version: 0.11.6
    License: MIT
    Source type: dotnet-package
    Provider: MicroCom.Runtime
    Legal documents: L-b55cda818ffa
 
-31. Microsoft.ApplicationInsights
+32. Microsoft.ApplicationInsights
    Version: 2.23.0
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-76475c17c79b
 
-32. Microsoft.Bcl.AsyncInterfaces
+33. Microsoft.Bcl.AsyncInterfaces
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-c6926930d018
 
-33. Microsoft.CodeAnalysis.Common
+34. Microsoft.CodeAnalysis.Common
    Version: 5.0.0
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-af2fe9392f06
 
-34. Microsoft.CodeAnalysis.CSharp
+35. Microsoft.CodeAnalysis.CSharp
    Version: 5.0.0
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-af2fe9392f06
 
-35. Microsoft.Extensions.ObjectPool
+36. Microsoft.Extensions.ObjectPool
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-6f255652633e
 
-36. Microsoft.Management.Infrastructure.CimCmdlets
+37. Microsoft.Management.Infrastructure.CimCmdlets
    Version: 7.6.7
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-882c3d656c34
 
-37. Microsoft.NETCore.App.Runtime.win-x64
+38. Microsoft.NETCore.App.Runtime.win-x64
    Version: 10.0.16
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-cfc21f5e8bd6, L-5ed09a1ca2a4
 
-38. Microsoft.PowerShell.Commands.Diagnostics
+39. Microsoft.PowerShell.Commands.Diagnostics
    Version: 7.6.7
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-882c3d656c34
 
-39. Microsoft.PowerShell.Commands.Management
+40. Microsoft.PowerShell.Commands.Management
    Version: 7.6.7
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-882c3d656c34
 
-40. Microsoft.PowerShell.Commands.Utility
+41. Microsoft.PowerShell.Commands.Utility
    Version: 7.6.7
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-882c3d656c34
 
-41. Microsoft.PowerShell.ConsoleHost
+42. Microsoft.PowerShell.ConsoleHost
    Version: 7.6.7
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-882c3d656c34
 
-42. Microsoft.PowerShell.CoreCLR.Eventing
+43. Microsoft.PowerShell.CoreCLR.Eventing
    Version: 7.6.7
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-882c3d656c34
 
-43. Microsoft.PowerShell.MarkdownRender
+44. Microsoft.PowerShell.MarkdownRender
    Version: 7.2.1
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-882c3d656c34
 
-44. Microsoft.PowerShell.Native
+45. Microsoft.PowerShell.Native
    Version: 700.0.2
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-882c3d656c34
 
-45. Microsoft.PowerShell.SDK
+46. Microsoft.PowerShell.SDK
    Version: 7.6.7
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-882c3d656c34
 
-46. Microsoft.PowerShell.Security
+47. Microsoft.PowerShell.Security
    Version: 7.6.7
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-882c3d656c34
 
-47. Microsoft.Security.Extensions
+48. Microsoft.Security.Extensions
    Version: 1.4.0
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-882c3d656c34
 
-48. Microsoft.Win32.Registry.AccessControl
+49. Microsoft.Win32.Registry.AccessControl
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-c6926930d018
 
-49. Microsoft.Win32.SystemEvents
+50. Microsoft.Win32.SystemEvents
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-c6926930d018
 
-50. Microsoft.Windows.Compatibility
+51. Microsoft.Windows.Compatibility
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-5f1c08dad55c
 
-51. Microsoft.WSMan.Management
+52. Microsoft.WSMan.Management
    Version: 7.6.7
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-882c3d656c34
 
-52. Microsoft.WSMan.Runtime
+53. Microsoft.WSMan.Runtime
    Version: 7.6.7
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-882c3d656c34
 
-53. Newtonsoft.Json
+54. Newtonsoft.Json
    Version: 13.0.4
    License: MIT
    Source type: dotnet-package
    Provider: James Newton-King
    Legal documents: L-d7f83bbea326
 
-54. numpy
+55. numpy
    Version: 2.5.5
    License: BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0
    Source type: site-packages
    Provider: not recorded
    Legal documents: L-4a765ceefcdd, L-1900269b4c2f, L-a7a1034ce101, L-f419e9908876, L-a85ca13fdf90, L-b8b1fae5894c, L-d7e9361b9533, L-9d4098846018, L-c17011467b4f, L-6f5828a57223, L-ef21afaad4bb, L-a14cc25e10d4, L-82606ac1b37d, L-5f6ed77cd032, L-f7b14309e5f5, L-211e7d737d61, L-3f2c1ffa7638
 
-55. packaging
+56. packaging
    Version: 26.4
    License: Apache-2.0 OR BSD-2-Clause
    Source type: site-packages
    Provider: not recorded
    Legal documents: L-cad1ef5bd340, L-b70e7e9b742f, L-bb28c48e3e07
 
-56. pikepdf
-   Version: 10.18.5
+57. pikepdf
+   Version: 10.18.6
    License: MPL-2.0
    Source type: site-packages
    Provider: not recorded
    Legal documents: L-1f256ecad192, L-50e6751797c5, L-845efc77857d, L-0be42a401909, L-605e9047a563, L-657443fd2340, L-51fff42ed29e, L-ba6bceebcba0, L-d796a2cbecdc, L-86057e027dad, L-28e85c5aa4af, L-75815e3bf648, L-116b4e8ee088
 
-57. pillow
+58. pillow
    Version: 13.0.0
    License: MIT-CMU
    Source type: site-packages
    Provider: not recorded
    Legal documents: L-3160b208998d
 
-58. pillow_heif
+59. pillow_heif
    Version: 1.9.0
    License: BSD-3-Clause
    Source type: site-packages
    Provider: not recorded
    Legal documents: L-9e2635f155b0, L-9f02c84b28a2
 
-59. pip
+60. pip
    Version: 26.3.1
    License: MIT
    Source type: site-packages
    Provider: not recorded
    Legal documents: L-deed7c17a431, L-b80816b0d530, L-a8ad31b1c3f4, L-e93716da6b9c, L-1a9a4f0e3d47, L-a9d66f1d526d, L-81932e77fef4, L-cad1ef5bd340, L-f388fd38cad1, L-33be7b7e8fa4, L-808e10c8a6ab, L-130e3a64d5fd, L-29e0fd62e929, L-b70e7e9b742f, L-86da0f01aeae, L-1b22b049b526, L-86eeee87be2a, L-bb28c48e3e07, L-634300a669d4, L-9e9824923444, L-f8998e1ed315
 
-60. pip-tools
+61. pip-tools
    Version: 7.7.0
    License: BSD-3-Clause
    Source type: site-packages
    Provider: not recorded
    Legal documents: L-075f22737ed9
 
-61. pluggy
+62. pluggy
    Version: 1.7.0
    License: MIT
    Source type: site-packages
    Provider: not recorded
    Legal documents: L-d6b65e6c213a
 
-62. Pygments
+63. Pygments
    Version: 2.21.1
    License: BSD-2-Clause
    Source type: site-packages
    Provider: not recorded
    Legal documents: L-a9d66f1d526d, L-ea74b9158f45
 
-63. pymupdf
+64. pymupdf
    Version: 1.28.2
    License: Dual Licensed - GNU AFFERO GPL 3.0 or Artifex Commercial License
    Source type: site-packages
    Provider: not recorded
    Legal documents: L-35a118c0313e, L-0531b3942432 (supplied)
 
-64. pyproject_hooks
+65. pyproject_hooks
    Version: 1.3.3
    License: MIT
    Source type: site-packages
    Provider: not recorded
    Legal documents: L-1b22b049b526
 
-65. pytest
+66. pytest
    Version: 9.2.0
    License: MIT
    Source type: site-packages
    Provider: not recorded
    Legal documents: L-ca836a5f9ecc
 
-66. Python Embedded
+67. Python Embedded
    Version: 3.12.x
    License: PSF License Version 2 and bundled third-party notices
    Source type: baseline-runtime
    Provider: not recorded
    Legal documents: L-f6fa51e9cc3f
 
-67. PyYAML
+68. PyYAML
    Version: 6.0.5
    License: MIT
    Source type: site-packages
    Provider: not recorded
    Legal documents: L-8d3928f9dc44
 
-68. rawpy
+69. rawpy
    Version: 0.28.0
    License: MIT
    Source type: site-packages
    Provider: not recorded
    Legal documents: L-2cc0e98a169e, L-af2955ab33fd
 
-69. runtime.native.System.Data.SqlClient.sni
+70. runtime.native.System.Data.SqlClient.sni
    Version: 4.4.0
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-cfc21f5e8bd6, L-43af03efb295
 
-70. runtime.win-x64.runtime.native.System.Data.SqlClient.sni
+71. runtime.win-x64.runtime.native.System.Data.SqlClient.sni
    Version: 4.4.0
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-52bd2f19fdfd
 
-71. setuptools
+72. setuptools
    Version: 84.2.1
    License: MIT
    Source type: site-packages
    Provider: not recorded
    Legal documents: L-86da0f01aeae, L-6557adc4bc1d, L-b80816b0d530, L-5a57cb4db85e, L-cad1ef5bd340, L-30c236186791, L-b70e7e9b742f, L-29e0fd62e929, L-9755a1851966, L-09f1c8c9e941, L-bb28c48e3e07, L-458502e12d97, L-2dddf0881829, L-09c9bcea95ca
 
-72. SkiaSharp
+73. SkiaSharp
    Version: 3.119.4
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-4319f2fc2c63
 
-73. SkiaSharp.NativeAssets.Win32
+74. SkiaSharp.NativeAssets.Win32
    Version: 3.119.4
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-4319f2fc2c63, L-eb2375b37d75
 
-74. System.CodeDom
+75. System.CodeDom
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-c6926930d018
 
-75. System.ComponentModel.Composition
+76. System.ComponentModel.Composition
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-c6926930d018
 
-76. System.ComponentModel.Composition.Registration
+77. System.ComponentModel.Composition.Registration
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-c6926930d018
 
-77. System.Configuration.ConfigurationManager
+78. System.Configuration.ConfigurationManager
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-c6926930d018
 
-78. System.Data.Odbc
+79. System.Data.Odbc
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-c6926930d018
 
-79. System.Data.OleDb
+80. System.Data.OleDb
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-c6926930d018
 
-80. System.Data.SqlClient
+81. System.Data.SqlClient
    Version: 4.9.1
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-0d3ce3c026c1
 
-81. System.Diagnostics.EventLog
+82. System.Diagnostics.EventLog
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-c6926930d018
 
-82. System.Diagnostics.PerformanceCounter
+83. System.Diagnostics.PerformanceCounter
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-c6926930d018
 
-83. System.DirectoryServices
+84. System.DirectoryServices
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-c6926930d018
 
-84. System.DirectoryServices.AccountManagement
+85. System.DirectoryServices.AccountManagement
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-c6926930d018
 
-85. System.DirectoryServices.Protocols
+86. System.DirectoryServices.Protocols
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-c6926930d018
 
-86. System.Drawing.Common
+87. System.Drawing.Common
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-cfc21f5e8bd6, L-8750e8af0d78
 
-87. System.IO.Packaging
+88. System.IO.Packaging
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-c6926930d018
 
-88. System.IO.Ports
+89. System.IO.Ports
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-c6926930d018
 
-89. System.Management
+90. System.Management
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-c6926930d018
 
-90. System.Management.Automation
+91. System.Management.Automation
    Version: 7.6.7
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-882c3d656c34
 
-91. System.Net.Http.WinHttpHandler
+92. System.Net.Http.WinHttpHandler
    Version: 10.0.16
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-5ed09a1ca2a4
 
-92. System.Reflection.Context
+93. System.Reflection.Context
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-c6926930d018
 
-93. System.Runtime.Caching
+94. System.Runtime.Caching
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-c6926930d018
 
-94. System.Security.Cryptography.Pkcs
+95. System.Security.Cryptography.Pkcs
    Version: 10.0.13
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-c6926930d018
 
-95. System.Security.Cryptography.ProtectedData
+96. System.Security.Cryptography.ProtectedData
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-c6926930d018
 
-96. System.Security.Cryptography.Xml
+97. System.Security.Cryptography.Xml
    Version: 10.0.13
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-c6926930d018
 
-97. System.Security.Permissions
+98. System.Security.Permissions
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-c6926930d018
 
-98. System.ServiceModel.Http
+99. System.ServiceModel.Http
    Version: 10.0.652802
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-cfc21f5e8bd6, L-f6edb4d00a27
 
-99. System.ServiceModel.NetFramingBase
+100. System.ServiceModel.NetFramingBase
    Version: 10.0.652802
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-cfc21f5e8bd6, L-f6edb4d00a27
 
-100. System.ServiceModel.NetTcp
+101. System.ServiceModel.NetTcp
    Version: 10.0.652802
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-cfc21f5e8bd6, L-f6edb4d00a27
 
-101. System.ServiceModel.Primitives
+102. System.ServiceModel.Primitives
    Version: 10.0.652802
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-cfc21f5e8bd6, L-f6edb4d00a27
 
-102. System.ServiceModel.Syndication
+103. System.ServiceModel.Syndication
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-c6926930d018
 
-103. System.ServiceProcess.ServiceController
+104. System.ServiceProcess.ServiceController
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-c6926930d018
 
-104. System.Speech
+105. System.Speech
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-c6926930d018
 
-105. System.Web.Services.Description
+106. System.Web.Services.Description
    Version: 8.1.2
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-cfc21f5e8bd6, L-f6edb4d00a27
 
-106. System.Windows.Extensions
+107. System.Windows.Extensions
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-c6926930d018
 
-107. Tmds.DBus.Protocol
+108. Tmds.DBus.Protocol
    Version: 0.94.1
    License: MIT
    Source type: dotnet-package
    Provider: Tom Deseyn
    Legal documents: L-db2c46998b8b
 
-108. tqdm
+109. tqdm
    Version: 4.70.2
    License: MPL-2.0 AND MIT
    Source type: site-packages
    Provider: not recorded
    Legal documents: L-fcff87c3a47c
 
-109. wheel
+110. wheel
    Version: 0.48.0
    License: MIT
    Source type: site-packages
@@ -1959,7 +1966,7 @@ SOFTWARE.
 [L-0be42a401909] README_1md
 SHA256: 0be42a401909f54caf44ec78f90fd3b4af0da4aacf1a540d9652d924120fe60b
 Components: pikepdf
-Captured from: pikepdf-10.18.5/README_1md
+Captured from: pikepdf-10.18.6/README_1md
 --------------------------------------------------------------------------------
 <!-- SPDX-FileCopyrightText: 2026 James R. Barlow -->
 <!-- SPDX-License-Identifier: MPL-2.0 -->
@@ -2106,7 +2113,7 @@ THE SOFTWARE.
 [L-116b4e8ee088] microsoft-visual-cpp-runtime_1txt
 SHA256: 116b4e8ee0885dbc69828206586d7ecf05abe1bd66aaad26b4db7b22840d5012
 Components: pikepdf
-Captured from: pikepdf-10.18.5/microsoft-visual-cpp-runtime_1txt
+Captured from: pikepdf-10.18.6/microsoft-visual-cpp-runtime_1txt
 --------------------------------------------------------------------------------
 Microsoft Visual C++ Runtime Files
 ==================================
@@ -2390,7 +2397,7 @@ THE SOFTWARE.
 [L-1f256ecad192] LICENSE_1txt
 SHA256: 1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5
 Components: pikepdf
-Captured from: pikepdf-10.18.5/LICENSE_1txt
+Captured from: pikepdf-10.18.6/LICENSE_1txt
 --------------------------------------------------------------------------------
 Mozilla Public License Version 2.0
 ==================================
@@ -2807,7 +2814,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 [L-28e85c5aa4af] GCC-exception-3.1_1txt
 SHA256: 28e85c5aa4af9b4f1dfe6b4817aa3eefb3eaaee7fd735045016f29ccf50276a1
 Components: pikepdf
-Captured from: pikepdf-10.18.5/GCC-exception-3.1_1txt
+Captured from: pikepdf-10.18.6/GCC-exception-3.1_1txt
 --------------------------------------------------------------------------------
 GCC RUNTIME LIBRARY EXCEPTION
 
@@ -5227,7 +5234,7 @@ Captured from: numpy-2.5.5/LICENSE_3.txt
 [L-50e6751797c5] qpdf_1txt
 SHA256: 50e6751797c50dedd75ef1b8a0d9e42f5f8472e9fbce91f34718e9f97b0c780a
 Components: pikepdf
-Captured from: pikepdf-10.18.5/qpdf_1txt
+Captured from: pikepdf-10.18.6/qpdf_1txt
 --------------------------------------------------------------------------------
 Apache License
                            Version 2.0, January 2004
@@ -5436,7 +5443,7 @@ Apache License
 [L-51fff42ed29e] pdfminer.six_1txt
 SHA256: 51fff42ed29ec6a162046ebd9bbc755bfc45e86ab7f7284970e36cd7fa94d99f
 Components: pikepdf
-Captured from: pikepdf-10.18.5/pdfminer.six_1txt
+Captured from: pikepdf-10.18.6/pdfminer.six_1txt
 --------------------------------------------------------------------------------
 pdfminer.six Latin encoding table (src/pikepdf/pdfa/_latin_enc.py)
 ==================================================================
@@ -7271,7 +7278,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 [L-605e9047a563] GPL-3.0_1txt
 SHA256: 605e9047a563c5c8396ffb18232aa4304ec56586aee537c45064c6fb425e44ad
 Components: img2pdf, pikepdf
-Captured from: pikepdf-10.18.5/GPL-3.0_1txt
+Captured from: pikepdf-10.18.6/GPL-3.0_1txt
 --------------------------------------------------------------------------------
 GNU GENERAL PUBLIC LICENSE
                        Version 3, 29 June 2007
@@ -8154,7 +8161,7 @@ Library.
 [L-657443fd2340] openssl_1txt
 SHA256: 657443fd2340ed2d45d44ceb57df718bc810abcc060a9032f93759c4afab9fa2
 Components: pikepdf
-Captured from: pikepdf-10.18.5/openssl_1txt
+Captured from: pikepdf-10.18.6/openssl_1txt
 --------------------------------------------------------------------------------
 Apache License
                            Version 2.0, January 2004
@@ -9495,7 +9502,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 [L-75815e3bf648] libjpeg-turbo-README.ijg_1txt
 SHA256: 75815e3bf6484201a3c3d17a1bbf10f2e8e3237f84df10a2357ea896db2a81d6
 Components: pikepdf
-Captured from: pikepdf-10.18.5/libjpeg-turbo-README.ijg_1txt
+Captured from: pikepdf-10.18.6/libjpeg-turbo-README.ijg_1txt
 --------------------------------------------------------------------------------
 libjpeg-turbo note:  This file has been modified by The libjpeg-turbo Project
 to include only information relevant to libjpeg-turbo, to wordsmith certain
@@ -10286,7 +10293,7 @@ See <http://creativecommons.org/publicdomain/zero/1.0/>.
 [L-845efc77857d] zlib_1txt
 SHA256: 845efc77857d485d91fb3e0b884aaa929368c717ae8186b66fe1ed2495753243
 Components: pikepdf
-Captured from: pikepdf-10.18.5/zlib_1txt
+Captured from: pikepdf-10.18.6/zlib_1txt
 --------------------------------------------------------------------------------
 Copyright notice:
 
@@ -10316,7 +10323,7 @@ Copyright notice:
 [L-86057e027dad] CC-BY-4.0-veraPDF_1txt
 SHA256: 86057e027dad20f02ed574e6bd856fc56539b6fd0b7085925f46384eefa02c00
 Components: pikepdf
-Captured from: pikepdf-10.18.5/CC-BY-4.0-veraPDF_1txt
+Captured from: pikepdf-10.18.6/CC-BY-4.0-veraPDF_1txt
 --------------------------------------------------------------------------------
 veraPDF validation profile rules (src/pikepdf/pdfa/data/verapdf_rules.json)
 ===========================================================================
@@ -13164,7 +13171,7 @@ express Statement of Purpose.
 [L-ba6bceebcba0] libjpeg-turbo_1txt
 SHA256: ba6bceebcba0fdd35488477c2cca8c4632ce82c74dbfbc87d886ce6fc4433579
 Components: pikepdf
-Captured from: pikepdf-10.18.5/libjpeg-turbo_1txt
+Captured from: pikepdf-10.18.6/libjpeg-turbo_1txt
 --------------------------------------------------------------------------------
 libjpeg-turbo Licenses
 ======================
@@ -15271,7 +15278,7 @@ SOFTWARE.
 [L-d796a2cbecdc] sRGB-icc-profile_1txt
 SHA256: d796a2cbecdcaa24aec533278d72f12fd29187310fde3dce66d8f23749ba516e
 Components: pikepdf
-Captured from: pikepdf-10.18.5/sRGB-icc-profile_1txt
+Captured from: pikepdf-10.18.6/sRGB-icc-profile_1txt
 --------------------------------------------------------------------------------
 sRGB ICC profile (src/pikepdf/pdfa/data/sRGB.icc)
 =================================================
@@ -18473,6 +18480,39 @@ mozzconf.h is distributed under the MPL 1.1/GPL 2.0/LGPL 2.1 tri-license.
 ################################################################################
 # END: zlib
 ################################################################################
+
+================================================================================
+
+[L-ed3c18a10587] LICENSE (MIT, as named by the package)
+SHA256: ed3c18a105875746f03615303637d893ca2b37e2973940fdee9c57c94f6ea601
+Components: ACadSharp
+Captured from: nuget/ACadSharp/3.8.67/ACadSharp.nuspec
+--------------------------------------------------------------------------------
+Copyright (c) 2026 Albert Domenech
+Authors: DomCr
+Licence named by the package: MIT
+Source: https://github.com/DomCR/ACadSharp (commit 66e5ca98e93e)
+
+The package ships no licence file of its own. It names its licence by the expression
+above; the terms of that licence follow.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
 
 ================================================================================
 

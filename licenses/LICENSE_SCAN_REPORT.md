@@ -1,12 +1,12 @@
 # Audion Build Licenses Scan Report
 
 - Project: **Audion Image Tools** (`audion-image-tools`)
-- Run: `20261222T173646Z_audion-image-tools_67d38ff4`
+- Run: `20261223T132506Z_audion-image-tools_57da5120`
 - Scan root (from the project root): `.`
 - Output (from the project root): `licenses`
 - Status: **REVIEW**
-- Components: 109
-- Bundled: 109
+- Components: 110
+- Bundled: 110
 - Optional runtime: 0
 
 ## Issues
@@ -19,6 +19,7 @@
 
 | Component | Change | Old | New |
 |---|---|---:|---:|
+| ACadSharp | `NEW_COMPONENT_APPROVED_PROFILE` | - | 3.8.67 |
 | Audion launcher | `UNCHANGED` | bundled | bundled |
 | Avalonia | `UNCHANGED` | 12.1.4 | 12.1.4 |
 | Avalonia.Angle.Windows.Natives | `UNCHANGED` | 2.1.27548.20260419 | 2.1.27548.20260419 |
@@ -74,7 +75,7 @@
 | Newtonsoft.Json | `UNCHANGED` | 13.0.4 | 13.0.4 |
 | numpy | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 2.5.5 | 2.5.5 |
 | packaging | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 26.4 | 26.4 |
-| pikepdf | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 10.18.5 | 10.18.5 |
+| pikepdf | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 10.18.5 | 10.18.6 |
 | pillow | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 13.0.0 | 13.0.0 |
 | pillow_heif | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 1.9.0 | 1.9.0 |
 | pip | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 26.3.1 | 26.3.1 |

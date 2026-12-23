@@ -128,6 +128,7 @@ public partial class MainWindow
         foreach (var (look, name) in new[] { ("codedark", "AUDION CODE DARK"), ("vault", "AUDION VAULT DARK"), ("dark", "AUDION DARK"), ("light", "AUDION LIGHT") })
             themes.Children.Add(Chip(name, _settings.Look == look, "", () => SetTheme(look)));
         Add(themes);
+        TrueViewCard(left);
 
         var installed = new HashSet<string>(FontManager.Current.SystemFonts.Select(font => font.Name), StringComparer.OrdinalIgnoreCase) { "Inter", "JetBrains Mono" };
         Open(right, "ШРИФТ ОКНА");
@@ -140,10 +141,12 @@ public partial class MainWindow
             _settings.LogSize, 9, 14, size => _settings.LogSize = size);
 
         var reset = new Button { Content = Lang.T("К УМОЛЧАНИЯМ"), Classes = { "small" }, HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 10, 0, 0) };
-        ToolTip.SetTip(reset, Lang.T("Вернуть папку загрузок, тему, шрифты и размеры к значениям программы."));
+        ToolTip.SetTip(reset, Lang.T("Сбросить пути TrueView, папку загрузок, тему, шрифты и размеры."));
         reset.Click += (_, _) =>
         {
             _settings.UiFont = _settings.LogFont = "";
+            if (!_mediaRunner.Running) _settings.TrueViewFolder = "";
+            _settings.TrueViewExecutable = "";
             _settings.UiShift = 0;
             _settings.LogSize = Settings.UsualLogSize;
             ApplyFonts();

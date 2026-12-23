@@ -14,7 +14,7 @@ from pathlib import Path, PureWindowsPath
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATE = Path(__file__).with_name("action-tree.html")
 SEED_MARKER = "__AUDION_IMAGE_TOOLS_SEED__"
-INPUT_TYPES = ("image", "pdf", "mapinfo", "office", "all")
+INPUT_TYPES = ("image", "pdf", "mapinfo", "cad", "office", "all")
 PICKERS = {"source-folder": "source", "target-folder": "target"}
 FIELD_KEYS = (
     "id", "kind", "default", "min", "max", "step", "whole", "required", "min_selected", "accept_single",
@@ -74,8 +74,8 @@ def action_sections(catalogue: dict) -> list[dict]:
                     # The PDF section puts its page commands alongside the image-to-PDF converter.
                     from_images = operation["id"] in {"images_to_pdf", "trim_folders_pdf"}
                     media = ["pdf"] if section["id"] == "pdf" and not from_images else ["image"]
-                if section["id"] == "mapinfo":
-                    media = ["mapinfo"]
+                if section["id"] in {"mapinfo", "cad"}:
+                    media = [section["id"]]
                 action = {
                     "id": operation["id"],
                     "name": operation["title_ru"] or operation["title"],
@@ -95,14 +95,14 @@ def action_sections(catalogue: dict) -> list[dict]:
         title = section["title_ru"] or section["title"]
         sections.append({
             "id": section["id"],
-            "label": title if title in {"DPI", "PDF"} else ("MapInfo" if section["id"] == "mapinfo" else title.lower().capitalize()),
+            "label": title if title in {"DPI", "PDF", "CAD"} else ("MapInfo" if section["id"] == "mapinfo" else title.lower().capitalize()),
             "icon": section.get("icon") or "folder",
             "actions": actions,
         })
     if office_actions:
         office_actions.sort(key=lambda action: action["id"] != "docs_shrink")
         ids = [section["id"] for section in sections]
-        after = "mapinfo" if "mapinfo" in ids else "pdf"
+        after = next((key for key in ("cad", "mapinfo", "pdf") if key in ids), "pdf")
         sections.insert(ids.index(after) + 1 if after in ids else len(ids), {
             "id": "office",
             "label": "DOCX и PPTX",
@@ -184,6 +184,11 @@ def initial_steps(plan: dict, sections: list[dict]) -> list[dict]:
                 sys.path.insert(0, str(ROOT))
             from system_core.core.operation_model import mapinfo_values
             values = mapinfo_values(values)
+        if step["id"] == "pdf_rasterize" and type(values.get("dpi")) is int:
+            values["dpi"] = str(values["dpi"])
+        if step["id"] == "cad_export" and type(values.get("raster_dpi")) is int:
+            values["raster_dpi"] = str(values["raster_dpi"])
+        if step["id"] in {"mapinfo_export", "cad_export"}:
             for key in ("files", "folders"):
                 if isinstance(values.get(key), list):
                     if not all(isinstance(row, str) and not any(c in row for c in "\r\n\0") for row in values[key]):

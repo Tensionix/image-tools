@@ -8,6 +8,12 @@ record and does not replace review of the applicable license terms.
 
 BUNDLED COMPONENTS WITH SOURCE REFERENCES
 --------------------------------------------------------------------------------
+Component: ACadSharp
+Version/profile: 3.8.67
+Method: upstream_pin
+version: 3.8.67
+url: https://github.com/DomCR/ACadSharp
+
 Component: Avalonia
 Version/profile: 12.1.4
 Method: upstream_pin
@@ -291,10 +297,10 @@ version: 13.0.4
 url: https://github.com/JamesNK/Newtonsoft.Json
 
 Component: pikepdf
-Version/profile: 10.18.5
+Version/profile: 10.18.6
 Method: upstream_pin
-version: 10.18.5
-url: https://pypi.org/project/pikepdf/10.18.5/
+version: 10.18.6
+url: https://pypi.org/project/pikepdf/10.18.6/
 
 Component: pymupdf
 Version/profile: 1.28.2

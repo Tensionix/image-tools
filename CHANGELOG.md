@@ -1,5 +1,46 @@
 # Changelog
 
+## 3.29.0 — 2026-12-23
+
+- Add opt-in layered PDF, lossless TIFF and queue-wide PDF volumes to CAD. Render existing PDFs to lossless raster PDFs without Autodesk, preserving page geometry.
+
+## 3.28.0 — 2026-12-23
+
+- Bring CAD publishing, high-resolution PDF rendering and multi-layout MapInfo export together in the desktop app, CLI and Skill/Visualize. Adaptive MapInfo export uses the 20,000 px limit on each side of the export window, including the full last page of the A4 grid.
+
+## 3.27.0 — 2026-12-23
+
+- Keep adaptive MapInfo export capped at 300 DPI per layout. If 100 DPI exceeds the 20,000 px limit with the A4 grid, use the highest fitting whole DPI down to 50. Fixed and extended export settings stay unchanged.
+
+## 3.26.0 — 2026-12-23
+
+- Add a Visualize example for exporting every WOR layout to individual PDF and PNG files, with matching chat examples in the project skill.
+- Add an opt-in **All layouts in each WOR** switch in MapInfo, CLI and Visualize. An empty layout selection now exports only the first layout by default. Use `all_layouts=true` to restore the previous all-layout behaviour. Files from multi-layout workspaces use the workspace name followed by an underscore and the layout title.
+
+## 3.25.0 — 2026-12-23
+
+- Add CAD after MapInfo in the window, CLI and action tree. Inspect DWG layouts locally, publish PDFs without layer controls through TrueView and render PNG, JPEG or raster PDF copies.
+
+## 3.24.0 — 2026-12-23
+
+- Render large PDF pages in overlapping tiles to prevent blank PNG and JPEG exports on high-resolution CAD sheets.
+
+- Check the system .NET Desktop Runtime 8 x64 for DWG TrueView 2025 in SETTINGS and offer WinGet installation when missing. The trueview-runtime CLI command only installs on explicit request.
+
+## 3.23.0 — 2026-12-23
+
+- Discover installed DWG TrueView versions in Windows and offer them alongside manual selection of a portable executable. Keep the saved choice until the user selects a replacement.
+- Detect DWGTrueView.exe in the sibling Autodesk DWG TrueView 2025 folder when no path is saved. Use this folder as the default download destination in the window and CLI.
+
+## 3.22.0 — 2026-12-23
+
+- Add a persistent DWG TrueView executable path and native file picker in SETTINGS. Read the version badge from local file metadata without launching the viewer. Keep the download destination separate.
+
+## 3.21.0 — 2026-12-23
+
+- Add a DWG TrueView 2025 download card in SETTINGS and the trueview-download CLI command. Save both Autodesk files together in a chosen folder or beside Image Tools, without installing or launching them.
+- Allow local extraction of DWGTrueView.exe from the user's own ZIP. No third-party files are bundled.
+
 ## 3.20.3 — 2026-12-22
 
 - Clarify in both languages that TO SOURCE clears the entire source folder before moving the contents of the target into it. Explain when deletion can be permanent and recommend using working copies. No change to the command or its tooltip.

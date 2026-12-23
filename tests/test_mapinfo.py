@@ -182,6 +182,54 @@ def test_boundaries_and_junction(tmp_path):
         cut_path(np.ones((120,112),dtype=bool),check)
 
 
+def test_multiple_layouts_default_all_and_manual(tmp_path):
+    folder=tmp_path/"source"
+    folder.mkdir()
+    src=folder/"Зоны.wor"
+    header='!Workspace\n!Version 700\n!Charset WindowsCyrillic\n'
+    layouts=['Отчёт 1','Берёзовка','Тестовый вариант','Берёзовка','Лист: 5/А','']
+    bodies=[f'Layout\nSet CoordSys Layout Units "in"\nCreate Rect (0,0) ({n},2)\n'
+            f'Set Window FrontWindow() Title "{name}"\n' for n,name in enumerate(layouts,1)]
+    src.write_bytes((header+''.join(bodies)).encode("cp1251"))
+    doc=workspace.inspect_wor(src)
+    def collect(**kw):
+        p=plan(tmp_path,source_mode="header",**kw)
+        return queue.collect(p,lambda _:len(doc.layouts),layout_title=lambda _,i:doc.title(i))
+    assert not plan(tmp_path)["all_layouts"]
+    assert [s.layout for s in collect()]==[1]
+    assert [s.layout for s in collect(layouts="3, 1")]==[3,1]
+    p=plan(tmp_path,source_mode="header",all_layouts=True,layouts="2",order="1")
+    assert "layouts" not in p and "order" not in p
+    sheets=collect(all_layouts=True,layouts="2",order="1")
+    assert [s.layout for s in sheets]==list(range(1,7))
+    assert [s.title for s in sheets]==layouts
+    for s in sheets:
+        path=tmp_path/"part.wor"
+        doc.write(path,s.layout,300,0,0)
+        part=workspace.inspect_wor(path)
+        assert len(part.layouts)==1 and part.title(1)==s.title
+        assert part.extent(1,300)==doc.extent(s.layout,300)
+    outputs=queue.destinations(p,sheets)
+    assert len(outputs)==12 and len({out.path for out in outputs})==12
+    for ext in (".png",".pdf"):
+        assert [out.path.stem for out in outputs if out.path.suffix==ext]==[
+            "Зоны_Отчёт 1","Зоны_Берёзовка","Зоны_Тестовый вариант","Зоны_Берёзовка (2)",
+            "Зоны_Лист_ 5_А","Зоны_Отчёт 06"]
+    assert queue.report_name("Зоны",1,1,"Берёзовка")=="Зоны"
+    png=plan(tmp_path,kind_input="png",all_layouts=True,order="1")
+    assert "all_layouts" not in png and png["order"]=="1"
+
+
+def test_layout_titles_keep_order_for_a_long_route(tmp_path):
+    folder=tmp_path/"source"
+    folder.mkdir()
+    (folder/"Трасса.wor").touch()
+    p=plan(tmp_path,source_mode="header",all_layouts=True)
+    sheets=queue.collect(p,lambda _:50,layout_title=lambda _,i:f"Участок {i:02}")
+    assert [s.stem for s in sheets]==[f"Трасса_Участок {n:02}" for n in range(1,51)]
+    assert len(queue.destinations(p,sheets))==100
+
+
 def test_classic_wor(tmp_path):
     src=tmp_path/"тест.wor"
     (tmp_path/"Город.tab").touch()

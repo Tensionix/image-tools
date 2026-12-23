@@ -1,5 +1,18 @@
 [
   {
+    "name": "ACadSharp",
+    "version": "3.8.67",
+    "license": "MIT",
+    "source": "dotnet-package",
+    "license_files": [
+      "licenses/THIRD_PARTY_NOTICES.txt"
+    ],
+    "license_fingerprint": "479100aeb1bf8f55b94df4f354abdc56d18316488312918cdcb7b7645f4be52d",
+    "legal_document_hashes": [
+      "ed3c18a105875746f03615303637d893ca2b37e2973940fdee9c57c94f6ea601"
+    ]
+  },
+  {
     "name": "Audion launcher",
     "version": "bundled",
     "license": "Audion own code",
@@ -737,7 +750,7 @@
   },
   {
     "name": "pikepdf",
-    "version": "10.18.5",
+    "version": "10.18.6",
     "license": "MPL-2.0",
     "source": "site-packages",
     "license_files": [

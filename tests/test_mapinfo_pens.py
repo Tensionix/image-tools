@@ -208,13 +208,36 @@ def test_wor_png_first_for_entire_queue(tmp_path,library,monkeypatch,formats):
 
 
 
-@pytest.mark.parametrize("width,expected",[(20,300),(80,200),(100,150),(140,125),(161,100),(210,None)])
+@pytest.mark.parametrize("width,expected",[(20,300),(80,200),(100,150),(140,125),(161,100),(210,94),(420,None)])
 def test_native_step(width,expected):
     doc=workspace.Workspace("","",[f"Create Rect (0,0) ({width},3)"],[],"ascii","")
     choices=list(workspace.native_steps(doc,1))
     assert (choices[0][2].dpi if choices else None)==expected
     for w,h,g in choices:
         assert g.count==1 and w<=g.size[0]<=20000 and h<=g.size[1]<=20000
+
+
+def test_adaptive_mixed_layouts_capped_per_report(tmp_path,library):
+    job=native_job(tmp_path,[1],action="plan",all_layouts=True,native_dpi="600",bundle="files")
+    layouts=[(594,420),(841,594),(4000,900),(5000,900),(900,5000)]
+    wor=tmp_path/"in"/"1.wor"
+    wor.write_text('!Workspace\n!Version 700\n!Charset WindowsCyrillic\n'+''.join(
+        f'Layout\nSet CoordSys Layout Units "in"\nCreate Rect (0,0) ({w/25.4},{h/25.4})\n'
+        for w,h in layouts))
+    sheets=job.run()["sheets"]
+    assert [s["render_dpi"] for s in sheets]==[300,300,100,98,98]
+    assert all(max(s["device_pixels"])<=20000 and s["grid"]==[1,1] for s in sheets)
+    doc=workspace.inspect_wor(wor)
+    for n in (4,5):
+        assert max(doc.extent(n,100))<20000
+        assert max(workspace.geometry(*doc.extent(n,99),99,"native").size)>20000
+
+
+def test_adaptive_low_dpi_recovery():
+    doc=workspace.Workspace("","",["Create Rect (0,0) (210,210)"],[],"ascii","")
+    first,retry=[g for _,_,g in workspace.native_steps(doc,1)]
+    assert 50<=retry.dpi<first.dpi<100
+    assert not workspace.fits_recovery(first) and workspace.fits_recovery(retry)
 
 
 def test_recovery_only_after_failed_render():

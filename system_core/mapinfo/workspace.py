@@ -35,14 +35,24 @@ class Workspace:
     encoding: str
     digest: str
 
-    def extent(self, number, dpi):
+    def title(self, number):
+        """Only literal layout window titles. Never evaluate MapBasic expressions."""
+        titles = re.findall(
+            r'(?im)^[ \t]*(?:Set[ \t]+Window[ \t]+FrontWindow\(\)[ \t]+|[ \t]+)'
+            r'Title[ \t]+"((?:[^"\n]|"")*)"[ \t]*$', self.layouts[number-1])
+        return titles[-1].replace('""', '"').strip() if titles else ""
+
+    def bounds_inches(self, number):
         coords = list(coordinates(self.layouts[number-1]))
         if not coords:
             raise ValueError(f"No layout coordinates for report {number}")
         x, y = zip(*coords)
         if min(x) < 0 or min(y) < 0 or max(x+y) > 500:
             raise ValueError("Check layout origin and size (supported range 0..500 inches)")
-        return math.ceil(max(x)*dpi)+2, math.ceil(max(y)*dpi)+2
+        return max(x), max(y)
+
+    def extent(self, number, dpi):
+        return layout_pixels(self.bounds_inches(number), dpi)
 
     def write(self, dest, number, dpi, x, y, partial=False, correction=0):
         rows = []
@@ -125,7 +135,13 @@ class Grid:
         return len(self.xs)*len(self.ys)
 
 
-NATIVE_DPI = (300, 200, 150, 125, 100)
+def layout_pixels(bounds, dpi):
+    return tuple(math.ceil(side*dpi)+2 for side in bounds)
+
+
+ADAPTIVE_MAX_DPI = 300
+ADAPTIVE_MIN_DPI = 50
+NATIVE_DPI = (ADAPTIVE_MAX_DPI, 200, 150, 125, 100)
 NATIVE_SIDE = 20_000
 TILE_SIDE = 19_500
 RECOVERY_PIXELS = 240_000_000
@@ -133,13 +149,23 @@ RECOVERY_PIXELS = 240_000_000
 
 def native_steps(doc, layout):
     """Use the padded device surface, including the last partial A4 page."""
-    for dpi in NATIVE_DPI:
-        width, height = doc.extent(layout, dpi)
+    bounds = doc.bounds_inches(layout)
+    # Probe geometry only. Below the normal steps keep the best fit and, if
+    # needed, one smaller recovery surface. Never render every integer DPI.
+    last = None
+    for dpi in (*NATIVE_DPI, *range(NATIVE_DPI[-1]-1, ADAPTIVE_MIN_DPI-1, -1)):
+        width, height = layout_pixels(bounds, dpi)
         if max(width,height) > NATIVE_SIDE:
             continue
         grid = geometry(width,height,dpi,"native")
-        if max(grid.size) <= NATIVE_SIDE:
-            yield width,height,grid
+        if max(grid.size) > NATIVE_SIDE:
+            continue
+        if dpi < NATIVE_DPI[-1] and last is not None and not fits_recovery(grid):
+            continue
+        yield width,height,grid
+        last = grid
+        if dpi <= NATIVE_DPI[-1] and fits_recovery(grid):
+            return
 
 
 def fits_recovery(grid):

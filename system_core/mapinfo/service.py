@@ -23,7 +23,8 @@ from .delivery import Delivery, LocalSheets, Page, dimensions, native_label
 from .queue import collect, destinations, regions
 from .report import proof, write_report
 from .stitch import assemble, content, read_png, SeamError
-from .workspace import geometry, inspect_wor, fingerprint, native_steps, fits_recovery, NATIVE_SIDE
+from .workspace import (geometry, inspect_wor, fingerprint, native_steps, fits_recovery,
+                        NATIVE_SIDE, ADAPTIVE_MIN_DPI, ADAPTIVE_MAX_DPI)
 
 
 def dpi_value(p, fixed=False):
@@ -88,7 +89,7 @@ class Job:
         self.wor=self.p["kind_input"]=="wor"
         self.native=self.wor and self.p.get("export_mode")=="native"
         self.fixed_native=self.native and self.p.get("native_dpi_mode")=="fixed"
-        self.dpi=300 if self.native and not self.fixed_native else dpi_value(self.p,self.fixed_native)
+        self.dpi=ADAPTIVE_MAX_DPI if self.native and not self.fixed_native else dpi_value(self.p,self.fixed_native)
         self.renders={}
         self.completed_renders={}
         self.abort=threading.Event()
@@ -121,7 +122,7 @@ class Job:
         if self.native:
             choices=list(native_steps(doc,s.layout))
             if not choices:
-                raise ValueError(f"{s.stem}: даже при 100 DPI окно превышает 20 000 px. Выбери расширенный экспорт.")
+                raise ValueError(f"{s.stem}: даже при {ADAPTIVE_MIN_DPI} DPI окно превышает 20 000 px. Выбери расширенный экспорт.")
             return choices
         w,h=doc.extent(s.layout,self.dpi)
         return [(w,h,geometry(w,h,self.dpi,self.p["method"],self.period()))]
@@ -142,8 +143,15 @@ class Job:
         if self.wor:
             self.styles={}
             self.data["export_flags"]=p.get("export_flags",["rop","truecolor"])
-        self.sheets=collect(p,self.inspect,self.check)
+        self.sheets=collect(p,self.inspect,self.check,lambda path,n:self.docs[path].title(n))
         if self.wor:
+            self.data["all_layouts"]=bool(p.get("all_layouts"))
+            if self.data["all_layouts"]:
+                self.log(f"Все отчёты в WOR · {len(self.sheets)}")
+            elif not str(p.get("layouts") or "").strip():
+                for path,doc in self.docs.items():
+                    if len(doc.layouts)>1:
+                        self.log(f"{path.name} · выбран первый из {len(doc.layouts)}. Для остальных включи «Все отчёты в WOR».")
             limit=p.get("mapinfo_processes",parallel.recommended())
             if isinstance(limit,bool) or not 1<=int(limit)<=8 or float(limit)!=int(limit):
                 raise ValueError("Процессы MapInfo · от 1 до 8")
@@ -170,13 +178,14 @@ class Job:
             desc={"file":str(s.source),"layout":s.layout,"group":s.group,"pixels":[w,h],
                   "dpi":dpi,"mm":[round(w*25.4/dpi[0],2),round(h*25.4/dpi[1],2)],"grid":grid}
             if self.wor:
+                desc["layout_title"]=s.title
                 self.describe_render(desc,self.renders[s][0])
                 if self.native:
                     desc["recovery_dpi"]=[option.dpi for _,_,option in self.renders[s][1:] if fits_recovery(option)]
                     self.log(f"Штатный экспорт · {s.stem} · {g.dpi} DPI · окно {g.size[0]} × {g.size[1]} px")
                     if self.fixed_native and max(w,h,*g.size)>NATIVE_SIDE:
                         blocked.append(i)
-                        desc["warning"]=f"Лист №{i} · окно с полями A4 превышает 20 000 px при {g.dpi} DPI."
+                        desc["warning"]=f"Лист №{i} · окно экспорта MapInfo превышает 20 000 px при {g.dpi} DPI."
                         self.log(desc["warning"])
                 folder=s.source.parent
                 if folder not in self.styles:
@@ -193,7 +202,7 @@ class Job:
                                          "sheets":[i+1 for i in out.pages]})
             self.log(f"-> {out.path}")
         if blocked:
-            message=(f"При {self.dpi} DPI лимит 20 000 px с полями A4 превышен. "
+            message=(f"При {self.dpi} DPI окно экспорта MapInfo превышает 20 000 px. "
                      f"Листы № {', '.join(map(str,blocked))}. Для сохранения DPI выбери расширенный экспорт.")
             self.data.update(blocked_sheets=blocked,block_reason=message)
             self.log(message)

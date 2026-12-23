@@ -245,6 +245,10 @@ def form_values(node: Any, values: dict[str, Any] | None = None) -> dict[str, An
     filled = {field_id(field): field_default(field) for field in node.fields if field_id(field)}
     if values:
         filled.update(mapinfo_values(values) if node.id == "mapinfo_export" else values)
+        if node.id == "pdf_rasterize" and type(filled.get("dpi")) is int:
+            filled["dpi"] = str(filled["dpi"])
+        if node.id == "cad_export" and type(filled.get("raster_dpi")) is int:
+            filled["raster_dpi"] = str(filled["raster_dpi"])
     for field in node.fields:
         if field.get("accept_single"):
             key = field_id(field)

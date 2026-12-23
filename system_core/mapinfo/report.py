@@ -52,7 +52,8 @@ def write_report(folder,data):
     for idx,s in enumerate(data["sheets"]):
         w,h=s.get("cropped_pixels",s["pixels"])
         dx,dy=s["dpi"]
-        parts.append(f'<section><h2>{idx+1}. {escape(Path(s["file"]).name)} · отчёт {s["layout"]}</h2><small>{escape(s["file"])}</small>')
+        title = " · " + escape(s["layout_title"]) if s.get("layout_title") else ""
+        parts.append(f'<section><h2>{idx+1}. {escape(Path(s["file"]).name)} · отчёт {s["layout"]}{title}</h2><small>{escape(s["file"])}</small>')
         parts.append(f'<p>{w} × {h} px · {dx:g} × {dy:g} DPI · {25.4*w/dx:.1f} × {25.4*h/dy:.1f} мм · сетка {s["grid"][0]} × {s["grid"][1]}</p>')
         if p.get("export_mode")=="native":
             if "warning" in s:

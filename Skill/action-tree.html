@@ -263,6 +263,7 @@
               <option value="image">Изображения</option>
               <option value="pdf">PDF</option>
               <option value="mapinfo">MapInfo</option>
+              <option value="cad">CAD · DWG</option>
               <option value="office">DOCX / PPTX</option>
               <option value="all">Весь каталог</option>
             </select>
@@ -369,6 +370,7 @@
       const operations = Object.fromEntries(sections.flatMap(section => section.actions.map(op => [op.id, op])));
 
       const guided = {
+        cad_export: ["source_mode", "folders", "files", "selection", "layout_names", "to", "bundle", "raster_dpi", "action"],
         mapinfo_export: ["kind_input", "source_mode", "recursive", "separate", "export_dpi", "variants", "rect_unit", "rectangles_cm", "rectangles", "columns", "rows", "to", "bundle", "action"],
         trim_border: ["safety_margin_mm"],
         smart_crop_white: ["safety_margin_mm"],
@@ -393,7 +395,7 @@
         parts: { choices: [[2, "Две части"]], alternate: "Другое количество" },
         target_mm: { choices: [[1050, "1050 мм"]], alternate: "Другой размер" }
       };
-      const filters = { mapinfo: ["mapinfo"], image: ["image"], pdf: ["pdf"], office: ["docx", "pptx"], all: ["image", "pdf", "docx", "pptx", "mapinfo"] };
+      const filters = { mapinfo: ["mapinfo"], cad: ["cad"], image: ["image"], pdf: ["pdf"], office: ["docx", "pptx"], all: ["image", "pdf", "docx", "pptx", "mapinfo", "cad"] };
       function element(tag, className, content) {
         const node = document.createElement(tag);
         if (className) node.className = className;
@@ -428,7 +430,7 @@
       }
 
       function initialBranch(inputType) {
-        return inputType === "mapinfo" ? "mapinfo" : inputType === "office" ? officeSection?.id ?? "" : "";
+        return ["mapinfo","cad"].includes(inputType) ? inputType : inputType === "office" ? officeSection?.id ?? "" : "";
       }
 
       let state = {
@@ -470,6 +472,16 @@
       function effectBadges(step) {
         const row = element("span", "ap-effects");
         const values = effectiveValues(step);
+        if (step.id === "pdf_rasterize") row.append(element("span", "ap-effect", "Размер листа сохраняется · " + values.dpi + " DPI"));
+        if (step.id === "cad_export") {
+          if (values.action === "plan") row.append(element("span", "ap-effect", "Без запуска TrueView"));
+          else {
+            if (asList(values.to).includes("pdf")) row.append(element("span", "ap-effect", "PDF без слоёв"));
+            if (asList(values.to).includes("pdf_layers")) row.append(element("span", "ap-effect", "PDF со слоями"));
+            if (values.bundle === "queue" && asList(values.to).some(x => ["pdf","pdf_layers","raster_pdf"].includes(x))) row.append(element("span", "ap-effect", "Общий том"));
+            if (asList(values.to).some(x => !["pdf","pdf_layers"].includes(x))) row.append(element("span", "ap-effect", values.raster_dpi + " DPI"));
+          }
+        }
         if (step.id === "mapinfo_export") {
           if (values.kind_input === "wor") {
             let style, warn = false;
@@ -486,6 +498,9 @@
             const help=id=>operations[step.id].fields.find(f=>f.id===id)?.help;
             row.append(explain(element("span", "ap-effect " + (warn ? "resize" : "keep"), "Стиль линий · " + style),help("pen")));
             row.append(explain(element("span", "ap-effect", "Процессы MapInfo · " + values.mapinfo_processes),help("mapinfo_processes")));
+            const scope = values.all_layouts ? "Все отчёты в WOR" :
+              String(values.layouts || "").trim() ? "Отчёты · " + values.layouts : "Первый отчёт в WOR";
+            row.append(explain(element("span", "ap-effect", scope),help("all_layouts")));
             if (values.export_mode === "native") {
               row.append(explain(element("span", "ap-effect keep", "Единым листом · до 20 000 px"),help("export_mode")));
               if (values.native_label_300) row.append(explain(element("span","ap-effect","Метка 300 DPI · сохраняем пиксели"),help("native_label_300")));
@@ -712,7 +727,8 @@
       }
 
       function detail(step) {
-        const values = step.values;
+        const values = ["cad_export","pdf_rasterize"].includes(step.id) ? effectiveValues(step) : step.values;
+        if (step.id === "pdf_rasterize") return "Без потерь · " + values.dpi + " DPI";
         const operation = operations[step.id];
         if (operation.direct) return "Быстрое действие";
         if (step.id === "trim_folders_pdf") return "Обрезка без отступа · страницы по номерам (1, 2, 10)";
@@ -742,6 +758,10 @@
           const mode=p.kind_input==="png"?"Готовые PNG":p.export_mode==="native"?"Штатный экспорт · "+nativeMode:
             "Расширенный экспорт · "+(p.export_dpi==="custom"?p.custom_dpi:p.export_dpi)+" DPI";
           return [mode,crop,asList(p.to).map(v=>({pdf_screen:"PDF для экрана",pdf_print:"PDF для печати"})[v]||v.toUpperCase()).join(", ")].join(" · ");
+        }
+        if (step.id === "cad_export") {
+          const pick = {framed:"С рамками", all:"Все листы", names:"По именам"}[values.selection];
+          return [pick, values.action === "plan" ? "Показать план" : asList(values.to).map(v => v === "raster_pdf" ? "Растровый PDF" : v === "pdf_layers" ? "PDF со слоями" : v.toUpperCase()).join(", ")].join(" · ");
         }
         return selected.join(" · ") || "Выбор параметров";
       }
@@ -1083,13 +1103,33 @@
         if (guide.dataset.empty !== String(empty)) {
           guide.open = empty;
           guide.dataset.empty = String(empty);
-          guide.querySelector("summary").replaceChildren(hairline("chevron-right"), empty ? "Обработка изображений" : "Как работать");
         }
+        const cad = state.source === "cad";
+        const mapinfo = state.source === "mapinfo";
+        const heading = mapinfo ? "Экспорт отчётов MapInfo" : cad ? "Публикация листов DWG" : "Обработка изображений";
+        guide.querySelector("summary").replaceChildren(hairline("chevron-right"), empty ? heading : "Как работать");
+        guide.querySelectorAll("p")[1].textContent = cad
+          ? "Вставь список DWG или папок. Проверь вкладки с рамками в плане. Для публикации выбери TrueView в SETTINGS. DPI относится к PNG, TIFF, JPG и растровому PDF."
+          : mapinfo ? "Можно написать в чат «Выгрузи все отчёты из каждого WOR в этой папке. На каждый отчёт сделай отдельный PDF и PNG». По умолчанию берётся первый отчёт каждого WOR."
+          : "Конвертируй снимки, готовь макеты к печати и работай с изображениями в PDF, DOCX и PPTX.";
         intro.hidden = !empty;
         if (!empty) return;
         const examples = intro.querySelector(".au-examples");
         examples.replaceChildren(exampleButton);
         const visible = new Set(sections.flatMap(visibleActions).map(op => op.id));
+        if (visible.has("mapinfo_export")) {
+          examples.append(button("Все отчёты WOR → PDF + PNG", "ap-choice", () => {
+            if (state.steps.length) return;
+            state.steps = [makeStep("mapinfo_export", {
+              kind_input: "wor", source_mode: state.folders.source ? "header" : "folders",
+              recursive: false, separate: true, all_layouts: true, action: "export",
+              export_mode: "native", native_dpi_mode: "adaptive", variants: ["sheet"],
+              to: ["pdf_screen", "png"], bundle: "files"
+            })];
+            openStep(0);
+            updatePlan();
+          }));
+        }
         if (visible.has("trim_folders_pdf")) {
           const id = "trim_folders_pdf";
           examples.prepend(button(operations[id].name, "ap-choice", () => {
@@ -1101,7 +1141,7 @@
         }
         exampleButton.hidden = !["trim_border", "split_half", "plotter_size"].every(id => visible.has(id));
         for (const [label, ids] of [
-          ["Экспорт MapInfo", ["mapinfo_export"]], ["Фото для сайта", ["exact_size", "convert_images"]], ["Картинки в PDF", ["images_to_pdf"]],
+          ["Экспорт MapInfo", ["mapinfo_export"]], ["Листы DWG в PDF", ["cad_export"]], ["Фото для сайта", ["exact_size", "convert_images"]], ["Картинки в PDF", ["images_to_pdf"]],
           ["Извлечь из PDF", ["pdf_extract"]], ["Сжать документ", ["docs_fit_size"]]
         ]) {
           if (!ids.every(id => visible.has(id))) continue;
@@ -1248,7 +1288,7 @@
                   row.append(explain(spin,custom.help));
                 }
               }else{
-                row.append(explain(element("span","ap-muted","Единым листом · 300 → 200 → 150 → 125 → 100 DPI"),policy.help));
+                row.append(explain(element("span","ap-muted","300 → 200 → 150 → 125 → 100 DPI · при необходимости до 50 DPI"),policy.help));
               }
               panel.append(row);
               const warning=element("span","ap-effect resize","Масштаб изображения изменится");
@@ -1262,6 +1302,15 @@
               panel.append(line);
             }
           }
+        }
+        const reports=available.find(f=>f.id==="all_layouts");
+        if(reports){
+          const item=checkbox(reports.label,values.all_layouts,on=>{
+            step.values.all_layouts=on;
+            if(on && ["layouts","order"].includes(state.question)) state.question="source_mode";
+            renderPlan();
+          });
+          panel.append(explain(item,reports.help));
         }
         const check=available.find(f=>f.id==="fgis_check");
         if(check){
@@ -1414,7 +1463,7 @@
         if (step.file_params) prompt.append(individualSettings(step));
         if (step.id === "mapinfo_export") prompt.append(mapInfoSettings(step,available));
         const fields = available.filter(field => (step.id !== "plotter_size" || field.id !== "side") &&
-          (step.id !== "mapinfo_export" || !["pen","export_flags","fgis_check","mapinfo_processes","export_mode","native_dpi_mode","native_dpi","native_custom_dpi","native_label_300"].includes(field.id)));
+          (step.id !== "mapinfo_export" || !["pen","export_flags","fgis_check","all_layouts","mapinfo_processes","export_mode","native_dpi_mode","native_dpi","native_custom_dpi","native_label_300"].includes(field.id)));
         const field = fields.find(field => field.id === state.question);
         if (!field) {
           prompt.append(element("h3", "ap-ready", operations[step.id].name + " · в цепочке"));

@@ -3013,6 +3013,27 @@ operation_groups:
     description_ru: "PDF-сценарии для изображений: отрендерить страницы в растры, извлечь встроенные картинки или собрать PDF из подготовленных изображений."
     fields: *module_io_fields
     children:
+      - id: pdf_rasterize
+        title: "Create raster PDF"
+        title_ru: "Создать растровый PDF"
+        description: "Render visible PDF pages without Autodesk. Keep paper size, margins and rotation. Text becomes pixels."
+        description_ru: "Рендер видимых страниц без Autodesk. Размер листа, поля и поворот сохраняются. Текст станет изображением."
+        service: "system_core.documents.pdf_rasterize:run"
+        kind: "safe"
+        fields:
+          - id: dpi
+            type: radio
+            group: output
+            label: Raster DPI
+            label_ru: DPI растра
+            default: "200"
+            options:
+              - {value: "150", label: "150"}
+              - {value: "200", label: "200"}
+              - {value: "300", label: "300"}
+              - {value: "600", label: "600"}
+            hint: "Lossless RGB. One PDF per source. Higher DPI increases file size."
+            hint_ru: "RGB без потерь. Один PDF на исходный файл. Чем выше DPI, тем больше объём данных."
       - id: pdf_export
         title: "PDF export"
         title_ru: "Экспорт страниц PDF"
@@ -4058,19 +4079,27 @@ operation_groups:
             label: "Group results by input folder"
             label_ru: "Разложить результаты по исходным папкам"
             default: true
+          - id: "all_layouts"
+            type: "checkbox"
+            group: "source"
+            label: "All layouts in each WOR"
+            label_ru: "Все отчёты в WOR"
+            default: false
+            visible_if: {"field":"kind_input","equals":"wor"}
           - id: "layouts"
             type: "text"
             group: "source"
             label: "Layout numbers per WOR"
             label_ru: "Номера отчётов в WOR"
             default: ""
-            placeholder: "1, 2, 3"
-            hint: "Empty selects all layouts."
-            hint_ru: "Пусто — все отчёты."
-            visible_if: {"field":"kind_input","equals":"wor"}
+            placeholder: "1"
+            hint: "Empty selects the first layout. Enter 1, 3 for a subset."
+            hint_ru: "Пусто — только первый отчёт. Для выборочного экспорта укажи, например, 1, 3."
+            visible_if: {"all":[{"field":"kind_input","equals":"wor"},{"field":"all_layouts","equals":false}]}
           - id: "order"
             type: "text"
             group: "source"
+            hidden_if: {"all":[{"field":"kind_input","equals":"wor"},{"field":"all_layouts","equals":true}]}
             label: "Select and order items"
             label_ru: "Выбор и порядок позиций"
             default: ""
@@ -4623,6 +4652,171 @@ operation_groups:
             max: 512
             step: 1
             visible_if: {"field":"kind_input","equals":"wor"}
+
+  - id: cad
+    title: "CAD"
+    title_ru: "CAD"
+    description: "DWG sheet publishing"
+    description_ru: "Публикация листов DWG"
+    fields: *module_io_fields
+    children:
+      - id: cad_export
+        title: "DWG sheets · TrueView"
+        title_ru: "Листы DWG · TrueView"
+        description: "Plan without TrueView. Select the viewer in Settings. Publish PDFs with or without layers and render raster copies."
+        description_ru: "План без запуска TrueView. Выбор программы в SETTINGS. PDF со слоями и без, растровые копии."
+        service: "system_core.cad.service:run"
+        kind: "safe"
+        fields:
+          - id: "source_mode"
+            type: "radio"
+            group: "source"
+            label: "Source mode"
+            label_ru: "Источник данных"
+            default: "folders"
+            options:
+              - {"value":"header","label":"Source bar","label_ru":"Из поля источника"}
+              - {"value":"files","label":"DWG file list","label_ru":"Список DWG-файлов"}
+              - {"value":"folders","label":"DWG folders","label_ru":"Папки с DWG-файлами"}
+            span: "full"
+          - id: "files"
+            type: "textarea"
+            group: "source"
+            label: "File paths"
+            label_ru: "Пути к DWG-файлам"
+            default: ""
+            required: true
+            rows: 7
+            span: "full"
+            placeholder: "Ctrl+V"
+            hint: "One full path per line. Quotes are optional. Drag the bottom right corner to resize."
+            hint_ru: "По одному полному пути на строку. Можно с кавычками. Потяни за правый нижний угол для изменения размера."
+            visible_if: {"field":"source_mode","equals":"files"}
+          - id: "folders"
+            type: "textarea"
+            group: "source"
+            label: "Folder paths"
+            label_ru: "Пути к папкам с DWG"
+            default: ""
+            required: true
+            rows: 7
+            span: "full"
+            placeholder: "Ctrl+V"
+            hint: "One full path per line. Quotes are optional. Drag the bottom right corner to resize."
+            hint_ru: "По одному полному пути на строку. Можно с кавычками. Потяни за правый нижний угол для изменения размера."
+            visible_if: {"field":"source_mode","equals":"folders"}
+          - id: "recursive"
+            type: "checkbox"
+            group: "source"
+            label: "Search subfolders for DWG files"
+            label_ru: "Искать DWG во вложенных папках"
+            default: true
+            visible_if: {"field":"source_mode","equals":["header","folders"]}
+          - id: "separate"
+            type: "checkbox"
+            group: "source"
+            label: "Group results by input folder"
+            label_ru: "Разложить результаты по исходным папкам"
+            default: true
+          - id: action
+            type: radio
+            group: run
+            label: Action
+            label_ru: Действие
+            default: export
+            options:
+              - {value: plan, label: Show plan, label_ru: Показать план}
+              - {value: export, label: Export, label_ru: Выполнить}
+            hint: "Plan lists layouts without starting TrueView. Set the TrueView path in Settings."
+            hint_ru: "План покажет вкладки без запуска TrueView. Путь к TrueView задаётся в SETTINGS."
+          - id: selection
+            type: radio
+            group: run
+            label: Paper space
+            label_ru: Вкладки DWG
+            default: framed
+            options:
+              - {value: framed, label: Framed sheets, label_ru: С рамками}
+              - {value: all, label: All layouts, label_ru: Все листы}
+              - {value: names, label: By name, label_ru: По именам}
+            hint: "Heuristic based on viewports, title blocks and frames. Model space is always excluded."
+            hint_ru: "Поиск по видовым экранам, рамкам и штампам. Вкладка модели всегда исключена. Проверь отбор в плане."
+          - id: layout_names
+            type: textarea
+            group: run
+            label: Layout names
+            label_ru: Имена вкладок
+            rows: 3
+            span: full
+            default: ""
+            required: true
+            visible_if: {field: selection, equals: names}
+            hint: One exact name per line in output order.
+            hint_ru: "По одному точному имени в строке, в нужном порядке."
+          - id: to
+            type: checkboxes
+            group: format
+            label: Output formats
+            label_ru: Форматы вывода
+            required: true
+            default: [pdf]
+            min_selected: 1
+            options:
+              - {value: pdf, label: Vector PDF without layers, label_ru: Векторный PDF без слоёв}
+              - {value: png, label: PNG, label_ru: PNG}
+              - {value: jpg, label: JPG, label_ru: JPG}
+              - {value: raster_pdf, label: Lossless raster PDF, label_ru: Растровый PDF без потерь}
+              - {value: pdf_layers, label: PDF with layers, label_ru: PDF со слоями}
+              - {value: tiff, label: Lossless TIFF, label_ru: TIFF без потерь}
+            hint: "Layered PDF uses a separate TrueView pass. Raster copies share one render per sheet."
+            hint_ru: "PDF со слоями требует отдельного прохода TrueView. Для всех растровых копий лист рендерится один раз."
+          - id: bundle
+            type: radio
+            group: output
+            label: PDF grouping
+            label_ru: Сборка PDF
+            default: single
+            options:
+              - {value: single, label: Per sheet, label_ru: Отдельно по листам}
+              - {value: drawing, label: Per DWG, label_ru: Один PDF на DWG}
+              - {value: queue, label: One volume per PDF format, label_ru: Общий том на всю очередь}
+            visible_if: {field: to, contains_any: [pdf, pdf_layers, raster_pdf]}
+            hint: "A separate volume per PDF type, in drawing and layout order. PNG, TIFF and JPG stay separate."
+            hint_ru: "Отдельный том на каждый тип PDF в порядке чертежей и вкладок. PNG, TIFF и JPG остаются по листам."
+          - id: raster_dpi
+            type: radio
+            group: output
+            label: Raster DPI
+            label_ru: DPI растра
+            default: "300"
+            options:
+              - {value: "150", label: "150"}
+              - {value: "200", label: "200"}
+              - {value: "300", label: "300"}
+              - {value: "400", label: "400"}
+              - {value: "600", label: "600"}
+            visible_if: {field: to, contains_any: [png, jpg, tiff, raster_pdf]}
+            hint: "Raster copies only. At 600 DPI a sheet uses four times as many pixels as at 300 DPI."
+            hint_ru: "Только для растровых копий. При 600 DPI в четыре раза больше пикселей, чем при 300 DPI."
+          - id: jpeg_quality
+            type: number
+            group: output
+            label: JPG quality
+            label_ru: Качество JPG
+            default: 90
+            min: 1
+            max: 100
+            step: 1
+            visible_if: {field: to, contains: jpg}
+          - id: ignore_shx
+            type: checkbox
+            group: advanced
+            label: Skip missing SHX fonts
+            label_ru: Пропускать отсутствующие SHX
+            default: true
+            hint: "Missing symbols and text may be lost. Review the job warnings."
+            hint_ru: "При пропуске могут исчезнуть символы и надписи. Предупреждения останутся в отчёте."
+            visible_if: {field: action, equals: export}
 
   - id: diagnostics
     title: "Diagnostics"

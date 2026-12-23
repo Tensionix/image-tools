@@ -61,6 +61,7 @@ public static class SelfTest
             ("values sent", ValuesSent),
             ("run line", RunLine),
             ("source", SourceOfARun),
+            ("TrueView", TrueViewInstallations),
             ("colours", Colours),
             ("error stream", ErrorStream),
         })
@@ -77,6 +78,31 @@ public static class SelfTest
             }
             catch { }
         return report.Failed.Count == 0;
+    }
+
+    static void TrueViewInstallations(Report report)
+    {
+        const string first = @"C:\Autodesk\2025\dwgviewr.exe";
+        const string second = @"D:\CAD Tools\2026\dwgviewr.exe";
+        var candidates = new[] { second, "\"" + first + "\"", first.ToUpperInvariant(),
+            @"C:\stale\dwgviewr.exe", @"C:\other\dwgviewr.exe", @"C:\denied\dwgviewr.exe",
+            @"\\remote\apps\dwgviewr.exe", "dwgviewr.exe", @"C:\Autodesk\Setup.exe" };
+        int reads = 0;
+        var found = TrueView.Match(candidates, path =>
+        {
+            reads++;
+            return path switch
+            {
+                first => "2025",
+                second => "2026",
+                @"C:\stale\dwgviewr.exe" => null,
+                @"C:\denied\dwgviewr.exe" => throw new UnauthorizedAccessException(),
+                _ => ""
+            };
+        });
+        report.Check("TrueView: local installations once each, stale and unrelated entries skipped",
+            reads == 5 && found.Count == 2 && found[0] == new TrueView.Installation(first, "2025")
+            && found[1] == new TrueView.Installation(second, "2026"), $"reads {reads}, found {found.Count}");
     }
 
     // ------------------------------------------------------------ what the console command tells of the program

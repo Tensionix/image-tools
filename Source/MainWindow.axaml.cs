@@ -97,6 +97,7 @@ public partial class MainWindow : Window
         // What the markup holds is written in Russian: walked once, into the language in use.
         Lang.Walk(this);
         Closing += OnClosing;
+        ConnectMediaRunner();
         Opened += async (_, _) =>
         {
             // A place set before the window is shown is not kept: it came up at the corner of the
@@ -556,9 +557,11 @@ public partial class MainWindow : Window
 
     void SaveWindow()
     {
-        if (WindowState != WindowState.Normal) return;
-        _settings.Width = Width;
-        _settings.Height = Height;
+        if (WindowState == WindowState.Normal)
+        {
+            _settings.Width = Width;
+            _settings.Height = Height;
+        }
         _settings.Save();
     }
 }
