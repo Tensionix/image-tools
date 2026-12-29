@@ -8,15 +8,15 @@
   <a href="https://github.com/Tensionix/image-tools/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/badge/license-AGPL--3.0--only-5fd08a?style=flat-square&color=5fd08a&cacheSeconds=3600"></a>
 </p>
 
-**Version 3.29.1** · 2026-12-29 · 205.7 MB
+**Version 3.29.1** · 2026-12-29 · 75.5 MB
 
-- [Direct download](https://dl.audion.dev/image-tools/3.29.1/Audion_Image_Tools_v3.29.1_Full.zip) — unmetered, no rate limits
+- [Direct download](https://dl.audion.dev/image-tools/3.29.1/Audion_Image_Tools_v3.29.1.zip) — unmetered, no rate limits
 - [Project page](https://audion.dev/downloads/image-tools) — every version and how to install
 - [GitHub release](https://github.com/Tensionix/image-tools/releases/tag/v3.29.1)
 
 <p align="center"><img src="docs/screenshot.png" alt="The program window" width="560"></p>
 
-`SHA-256: 8e8e4d1e7e87a1836f2335c0663980835ba402d1d45267efb4840e3824357e9a`
+`SHA-256: 158a9ca20fec35119db2782a60e721326df4a4e2c16ac397081dcbb33c116a86`
 
 ---
 
