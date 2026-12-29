@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.29.1 — 2026-12-29
+
+- Fix MapInfo export of layouts containing Create Region polygons. Validate contour sizes, shift vertices and label centers together for tiled exports, and keep off-page points and rectangles out of sheet measurements.
+
 ## 3.29.0 — 2026-12-23
 
 - Add opt-in layered PDF, lossless TIFF and queue-wide PDF volumes to CAD. Render existing PDFs to lossless raster PDFs without Autodesk, preserving page geometry.

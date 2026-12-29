@@ -9,7 +9,7 @@ tqdm
 # Image core
 Pillow
 pillow-heif
-numpy
+numpy==2.5.5
 
 # Optional extended adapters
 rawpy
@@ -19,7 +19,7 @@ rawpy
 # is used here. Below 2 until their terms are known.
 PyMuPDF<2
 img2pdf
-pikepdf
+pikepdf==10.18.6
 lxml
 
 # Test layer

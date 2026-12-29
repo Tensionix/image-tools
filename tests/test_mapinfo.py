@@ -247,6 +247,107 @@ def test_classic_wor(tmp_path):
         workspace.inspect_wor(src)
 
 
+def layout_file(tmp_path, body):
+    src = tmp_path/"layout.wor"
+    header = '!Workspace\n!Version 700\n!Charset WindowsCyrillic\nLayout\nSet CoordSys Layout Units "in"\n'
+    src.write_bytes((header + body).encode("cp1251"))
+    return src
+
+
+@pytest.mark.parametrize("partial", [False, True])
+def test_region_tile_moves_contours_and_only_the_region_center(tmp_path, partial):
+    src = layout_file(tmp_path, """Create Frame (1,1) (5,4)
+  Create Region  2
+  5
+(1,1)
+(80,1)
+(80,12)
+(1,12)
+(1,1)
+  4
+(3, 2)
+(4, 3)
+(4, 2)
+(3, 2)
+    Pen (15,1,0)
+    Brush (2,16777215,6927206)
+    Center (40.725,5.5)
+  Create Text
+    "Center (7,5)"
+    (1,1) (2,2)
+  Set Layout Ruler On
+  Zoom 15 Center (30,20) Extents To Fit
+""")
+    original = src.read_bytes()
+    doc = workspace.inspect_wor(src)
+    assert doc.bounds_inches(1) == (80, 12)
+    tile = tmp_path/"tile.wor"
+    doc.write(tile, 1, 300, 9600, 600, partial=partial, correction=1)
+    result = tile.read_text("cp1251")
+    assert "Create Frame (-30.996666667,-1.000000000)" in result
+    assert "(48.000000000,10.000000000)" in result
+    assert result.count("(-29.000000000,0.000000000)") == 2
+    assert "Center (8.725000000,3.500000000)" in result
+    assert '"Center (7,5)"' in result
+    assert "Zoom 25 Center (10,13) Extents To Fit" in result
+    assert "Pen (15,1,0)\n    Brush (2,16777215,6927206)" in result
+    assert src.read_bytes() == original
+
+
+def test_multiple_regions_with_optional_center(tmp_path):
+    src = layout_file(tmp_path, """Create Region 1
+3
+(1,1)
+(3,1)
+(2,3)
+CREATE   REGION 1
+3
+(4,1)
+(7,1)
+(6,4)
+  center ( 5 , 2 )
+""")
+    doc = workspace.inspect_wor(src)
+    assert doc.bounds_inches(1) == (7, 4)
+    tile = tmp_path/"tile.wor"
+    doc.write(tile, 1, 200, 200, 0)
+    assert "center (4.000000000,2.000000000)" in tile.read_text("cp1251")
+
+
+@pytest.mark.parametrize("block", [
+    "0", "1\n2\n(1,1)\n(2,2)", "1\n4\n(1,1)\n(2,2)\n(2,1)",
+    "2\n3\n(1,1)\n(2,2)\n(2,1)", "1\n3\n(1,1)\n(bad,2)\n(2,1)",
+    "1\n3\n(1,1)\n(2,2)\n(2,1)\n(1,1)", "1\n3\n(1,1)\n(2,2)\n(2,1)\nCenter (1,)",
+])
+def test_bad_region_rejected_during_inspection(tmp_path, block):
+    with pytest.raises(ValueError, match="Create Region"):
+        workspace.inspect_wor(layout_file(tmp_path, "Create Region " + block))
+
+
+def test_region_does_not_allow_unknown_objects_or_commands(tmp_path):
+    body = "Create Region 1\n3\n(1,1)\n(2,2)\n(2,1)\n"
+    for extra, message in [("Create RegionX 1", "unsupported layout object"),
+                           ('Run Application "other.mbx"', "unsupported command")]:
+        with pytest.raises(ValueError, match=message):
+            workspace.inspect_wor(layout_file(tmp_path, body + extra))
+
+
+def test_off_page_point_and_rect_preserved_without_extending_bounds(tmp_path):
+    src = layout_file(tmp_path, """Create Point (-0.25,-0.125)
+    Symbol (35,0,12)
+Create Rect (-32,5) (-21,40)
+Create Rect (1,1) (5,4)
+""")
+    doc = workspace.inspect_wor(src)
+    assert doc.bounds_inches(1) == (5, 4)
+    tile = tmp_path/"tile.wor"
+    doc.write(tile, 1, 300, 0, 0)
+    assert "Create Point (-0.250000000,-0.125000000)" in tile.read_text("cp1251")
+    assert tile.read_text("cp1251").count("Create Rect") == 2
+    with pytest.raises(ValueError, match="origin"):
+        workspace.inspect_wor(layout_file(tmp_path, "Create Rect (-1,1) (5,4)")).bounds_inches(1)
+
+
 def test_wor_without_confirmation_keeps_workspace_checks(tmp_path):
     path=tmp_path/"source/a.wor"
     path.parent.mkdir()

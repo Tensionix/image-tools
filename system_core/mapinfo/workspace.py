@@ -7,8 +7,12 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
-POINT = re.compile(r'\(([-.\d]+)\s*,\s*([-.\d]+)\)')
-POSITION = re.compile(r'^\s*(?:Create\s+(?:Frame|Rect|Line|Point)\s+)?\([-.\d]+,', re.I)
+NUMBER = r'[-+]?(?:\d+(?:\.\d*)?|\.\d+)'
+POINT = re.compile(rf'\(\s*({NUMBER})\s*,\s*({NUMBER})\s*\)')
+POSITION = re.compile(rf'^\s*(?:Create\s+(Frame|Rect|Line|Point)\s+)?\(\s*{NUMBER}\s*,', re.I)
+REGION = re.compile(r'^\s*Create\s+Region\b(.*)$', re.I)
+UNSUPPORTED_OBJECT = re.compile(
+    r'^[ \t]*Create\b(?![ \t]+(?:frame|line|point|rect|pline|text|region)\b)', re.I | re.M)
 TABLE = re.compile(r'^\s*Open Table "([^"]+)"(.*)$', re.I)
 UNSAFE = re.compile(r'^\s*(?:delete|update|commit|drop|printwin|save|alter|pack|run|insert|export|'
                     r'kill|rename|write|call|register|import|add column|open file|set printer|'
@@ -22,8 +26,54 @@ def fingerprint(path):
 
 def coordinates(text):
     for line in text.splitlines():
-        if POSITION.match(line):
-            yield from ((float(x), float(y)) for x, y in POINT.findall(line))
+        position = POSITION.match(line)
+        if not position:
+            continue
+        points = [(float(x), float(y)) for x, y in POINT.findall(line)]
+        # Stray symbols and rectangles wholly before the page origin do not
+        # define the sheet. Keep them in the WOR so MapInfo clips the artwork.
+        if points and (position[1] or "").lower() in ("point", "rect"):
+            if all(x < 0 for x, _ in points) or all(y < 0 for _, y in points):
+                continue
+        yield from points
+
+
+def region_centers(lines):
+    """Validate classic WOR polygon blocks and locate their optional label centers."""
+    centers = set()
+    for index, line in enumerate(lines):
+        region = REGION.match(line)
+        if not region:
+            continue
+
+        def invalid(detail):
+            return ValueError(f"Invalid Create Region at layout line {index+1}: {detail}")
+
+        def count(value, minimum):
+            value = value.strip()
+            if not value.isdecimal() or len(value) > 10 or not minimum <= int(value) <= len(lines):
+                raise invalid("invalid contour or vertex count")
+            return int(value)
+
+        pos = index + 1
+        for _ in range(count(region[1], 1)):
+            if pos >= len(lines):
+                raise invalid("missing contour")
+            vertices = count(lines[pos], 3)
+            pos += 1
+            for _ in range(vertices):
+                if pos >= len(lines) or not POINT.fullmatch(lines[pos].strip()):
+                    raise invalid("missing or invalid vertex")
+                pos += 1
+        if pos < len(lines) and lines[pos].lstrip().startswith("("):
+            raise invalid("unexpected extra vertex")
+        while pos < len(lines) and re.match(r'^\s*(?:Pen|Brush)\b', lines[pos], re.I):
+            pos += 1
+        if pos < len(lines) and re.match(r'^\s*Center\b', lines[pos], re.I):
+            if not re.fullmatch(rf'\s*Center\s+{POINT.pattern}\s*', lines[pos], re.I):
+                raise invalid("invalid center")
+            centers.add(pos)
+    return centers
 
 
 @dataclass
@@ -57,9 +107,12 @@ class Workspace:
     def write(self, dest, number, dpi, x, y, partial=False, correction=0):
         rows = []
         first_frame = True
-        for line in self.layouts[number-1].splitlines():
-            if POSITION.match(line):
-                frame = line.lstrip().lower().startswith("create frame")
+        lines = self.layouts[number-1].splitlines()
+        centers = region_centers(lines)
+        for index, line in enumerate(lines):
+            position = POSITION.match(line)
+            if position or index in centers:
+                frame = position and (position[1] or "").lower() == "frame"
                 adjust = correction if first_frame and frame else 0
                 if frame:
                     first_frame = False
@@ -110,8 +163,9 @@ def inspect_wor(src: Path):
     for body in layouts:
         if not re.search(r'(?im)^\s*Set CoordSys Layout Units "in"', body):
             raise ValueError(f"{src.name}: expected layout coordinates in inches")
-        if re.search(r'(?im)^\s*Create\s+(?!(?:frame|line|point|rect|pline|text)\b)', body):
+        if UNSUPPORTED_OBJECT.search(body):
             raise ValueError(f"{src.name}: unsupported layout object")
+        region_centers(body.splitlines())
     return Workspace("\n".join(lines[:3]),prefix.rstrip(),layouts,deps,encoding,hashlib.sha256(data).hexdigest())
 
 
